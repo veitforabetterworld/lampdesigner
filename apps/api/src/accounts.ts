@@ -5,7 +5,6 @@ import { createPgAuthStore } from "@veit/auth-server/pg";
 import { createSecretBox } from "@veit/secret-box";
 import { db, pool } from "./db/client.js";
 import { users } from "./db/framework-tables.js";
-import { lamps } from "./db/schema.js";
 import { env } from "./env.js";
 import { HttpError } from "./http.js";
 import { mailSender, smtpMailer } from "./mail.js";
@@ -127,7 +126,7 @@ const accountColumns = {
   email_verified_at: users.emailVerifiedAt,
   is_admin: users.isAdmin,
   created_at: users.createdAt,
-  lamp_count: sql<number>`(SELECT count(*)::int FROM ${lamps} WHERE ${lamps.userId} = ${users.id})`,
+  lamp_count: sql<number>`(SELECT count(*)::int FROM lamps l WHERE l.user_id = "users"."id")`,
 };
 
 export async function listAccounts(): Promise<AccountRow[]> {
