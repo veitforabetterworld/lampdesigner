@@ -1,0 +1,22 @@
+.env
+.env.local
+*.log
+
+# Node
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+apps/web/.vite/
+
+.claude/settings.local.json
+
+# Aus branding/logo.svg erzeugt (veit-app-icons, läuft in dev/build)
+apps/web/public/app-*.svg
+apps/web/public/favicon.*
+apps/web/public/apple-touch-icon.png
+apps/web/public/icon-*.png
+
+# Lokaler Speicher der API (Vorschaubilder; auf dem Host STATE_DIR/storage)
+storage/
+admin-initial-password*

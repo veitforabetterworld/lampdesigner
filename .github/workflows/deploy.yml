@@ -1,0 +1,39 @@
+# Produktion auf dem Pi (Instanz lampdesigner, lampdesigner.veitgoetz.de): in der CI bauen, als Archiv per SSH auf den
+# Pi, dort veit-framework/scripts/deploy/release.sh (atomar, Sicherung, Migration, Health-Check, Rollback).
+# Auf dem Pi: /etc/veit/lampdesigner/instance.env (Vorlage deploy/instances/lampdesigner.env.example), Projektteil in
+# deploy/release.conf. Environment `pi`: SSH_HOST, SSH_USER, SSH_PRIVATE_KEY, SSH_KNOWN_HOSTS.
+name: Deploy (Pi)
+
+on:
+  push:
+    branches: [deploy]
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Denselben Commit neu ausrollen (release.sh --force)'
+        type: boolean
+        default: false
+      dry-run:
+        description: 'Nur prüfen, nichts ändern (release.sh --dry-run)'
+        type: boolean
+        default: false
+
+jobs:
+  deploy:
+    uses: veitforabetterworld/veit-framework/.github/workflows/reusable-deploy.yml@development
+    with:
+      instance: lampdesigner
+      environment: pi
+      install-command: pnpm install --frozen-lockfile
+      build-command: pnpm build:deps && pnpm build
+      force: ${{ inputs.force || false }}
+      dry-run: ${{ inputs.dry-run || false }}
+      archive-exclude: |
+        branding
+        apps/web/src
+        apps/web/node_modules
+    secrets:
+      SSH_HOST: ${{ secrets.SSH_HOST }}
+      SSH_USER: ${{ secrets.SSH_USER }}
+      SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+      SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}

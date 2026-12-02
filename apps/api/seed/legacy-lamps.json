@@ -1,0 +1,6355 @@
+[
+ {
+  "legacyId": "1475424825",
+  "name": "Hepta-Schale",
+  "createdAt": "2016-10-02T16:13:45.000Z",
+  "params": {
+   "version": 1,
+   "height": 45,
+   "radius": 0.01,
+   "border": 0.9,
+   "rot": 0,
+   "color": "#eeeeee",
+   "circles": [
+    {
+     "circle": {
+      "name": "cir_1",
+      "cnt": 1,
+      "rad": 0,
+      "rot": 0
+     },
+     "vase": {
+      "height": 0,
+      "radius": 0,
+      "radiusX": 0,
+      "radiusY": 0,
+      "border": 0,
+      "dome": 0,
+      "domeSteps": 4,
+      "rot": 0
+     },
+     "holes": {
+      "cntX": 25,
+      "cntY": 10,
+      "steps": 1,
+      "radX": 0,
+      "radY": 0,
+      "bRadX": 0,
+      "bRadY": 0,
+      "variety": 1
+     }
+    }
+   ],
+   "modulations": [
+    {
+     "type": "radius",
+     "force": 3000,
+     "cntX": 0,
+     "cntY": 0.3,
+     "start": 0.05,
+     "abs": false,
+     "wave": "sin",
+     "circle": "",
+     "cBar": false,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    },
+    {
+     "type": "radius",
+     "force": 100,
+     "cntX": 7,
+     "cntY": 1.5,
+     "start": -0.25,
+     "abs": false,
+     "wave": "sin",
+     "circle": "",
+     "cBar": false,
+     "modF": {
+      "force": 1,
+      "cntX": 0,
+      "cntY": 1,
+      "start": -0.25,
+      "abs": false,
+      "wave": "sin",
+      "circle": "",
+      "cBar": false,
+      "modF": null,
+      "modX": null,
+      "modY": null
+     },
+     "modX": null,
+     "modY": null
+    },
+    {
+     "type": "radius",
+     "force": 100,
+     "cntX": 3,
+     "cntY": -0.5,
+     "start": 0.2,
+     "abs": false,
+     "wave": "sin",
+     "circle": "",
+     "cBar": false,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    },
+    {
+     "type": "radius",
+     "force": 100,
+     "cntX": 2,
+     "cntY": 0,
+     "start": -0.375,
+     "abs": false,
+     "wave": "sin",
+     "circle": "",
+     "cBar": false,
+     "modF": {
+      "force": 1,
+      "cntX": 0,
+      "cntY": 1,
+      "start": 0.25,
+      "abs": false,
+      "wave": "sin",
+      "circle": "",
+      "cBar": false,
+      "modF": null,
+      "modX": null,
+      "modY": null
+     },
+     "modX": null,
+     "modY": null
+    }
+   ]
+  },
+  "ratings": [],
+  "preview": "1475424825.jpg"
+ },
+ {
+  "legacyId": "1477825249",
+  "name": "Spielfigur rot",
+  "createdAt": "2016-10-30T11:00:49.000Z",
+  "params": {
+   "version": 1,
+   "height": 30,
+   "radius": 5,
+   "border": 1.6,
+   "rot": 0,
+   "color": "#ff0000",
+   "circles": [
+    {
+     "circle": {
+      "name": "0",
+      "cnt": 1,
+      "rad": 0,
+      "rot": 0
+     },
+     "vase": {
+      "height": 0,
+      "radius": 0,
+      "radiusX": 0,
+      "radiusY": 0,
+      "border": 0,
+      "dome": 5,
+      "domeSteps": 8,
+      "rot": 0
+     },
+     "holes": {
+      "cntX": 20,
+      "cntY": 16,
+      "steps": 1,
+      "radX": 0.7,
+      "radY": 0,
+      "bRadX": 0.6,
+      "bRadY": 0,
+      "variety": 0
+     }
+    }
+   ],
+   "modulations": [
+    {
+     "type": "radius",
+     "force": 0.6,
+     "cntX": 0,
+     "cntY": 0.88,
+     "start": 0,
+     "abs": false,
+     "wave": "sin",
+     "circle": "",
+     "cBar": false,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    }
+   ]
+  },
+  "ratings": [],
+  "preview": "1477825249.jpg"
+ },
+ {
+  "legacyId": "1477829813",
+  "name": "Stab Vase",
+  "createdAt": "2016-10-30T12:16:53.000Z",
+  "params": {
+   "version": 1,
+   "height": 140,
+   "radius": 6,
+   "border": 1.6,
+   "rot": 0,
+   "color": "#00ffff",
+   "circles": [
+    {
+     "circle": {
+      "name": "0",
+      "cnt": 13,
+      "rad": 32,
+      "rot": 0
+     },
+     "vase": {
+      "height": 0.15,
+      "radius": -0.35,
+      "radiusX": 0,
+      "radiusY": 0,
+      "border": 0,
+      "dome": 8,
+      "domeSteps": 4,
+      "rot": 0
+     },
+     "holes": {
+      "cntX": 11,
+      "cntY": 40,
+      "steps": 1,
+      "radX": 0.7,
+      "radY": 0,
+      "bRadX": 0.6,
+      "bRadY": 0,
+      "variety": 0
+     }
+    }
+   ],
+   "modulations": [
+    {
+     "type": "radius",
+     "force": 0.65,
+     "cntX": 0,
+     "cntY": 0.62,
+     "start": 0.15,
+     "abs": false,
+     "wave": "sin",
+     "circle": "",
+     "cBar": false,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    },
+    {
+     "type": "offsetX",
+     "force": 20,
+     "cntX": 0,
+     "cntY": 1.02,
+     "start": 0,
+     "abs": false,
+     "wave": "sin",
+     "circle": "",
+     "cBar": false,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    }
+   ]
+  },
+  "ratings": [
+   {
+    "stars": 5,
+    "at": "2017-06-09T09:01:35.000Z"
+   }
+  ],
+  "preview": "1477829813.jpg"
+ },
+ {
+  "legacyId": "1477901582",
+  "name": "Herzlampe",
+  "createdAt": "2016-10-31T08:13:02.000Z",
+  "params": {
+   "version": 1,
+   "height": 135,
+   "radius": 15.29,
+   "border": 1.6,
+   "rot": 0,
+   "color": "#a9120e",
+   "circles": [
+    {
+     "circle": {
+      "name": "0",
+      "cnt": 1,
+      "rad": 0,
+      "rot": 0
+     },
+     "vase": {
+      "height": 0,
+      "radius": 0,
+      "radiusX": 0,
+      "radiusY": 0,
+      "border": 0,
+      "dome": 0,
+      "domeSteps": 4,
+      "rot": 0
+     },
+     "holes": {
+      "cntX": 16,
+      "cntY": 11,
+      "steps": 4,
+      "radX": 0.75,
+      "radY": 1,
+      "bRadX": 0.75,
+      "bRadY": 0.8,
+      "variety": 0.5
+     }
+    }
+   ],
+   "modulations": [
+    {
+     "type": "radius",
+     "force": 2,
+     "cntX": 0.5,
+     "cntY": 0.15,
+     "start": 0,
+     "abs": true,
+     "wave": "sin",
+     "circle": "",
+     "cBar": false,
+     "modF": {
+      "force": 1,
+      "cntX": 1,
+      "cntY": 0.3,
+      "start": 0.25,
+      "abs": false,
+      "wave": "sin",
+      "circle": "",
+      "cBar": false,
+      "modF": null,
+      "modX": null,
+      "modY": null
+     },
+     "modX": null,
+     "modY": null
+    },
+    {
+     "type": "radius",
+     "force": -1,
+     "cntX": 0.5,
+     "cntY": 0.15,
+     "start": -0.25,
+     "abs": true,
+     "wave": "sin",
+     "circle": "",
+     "cBar": false,
+     "modF": {
+      "force": 1.8,
+      "cntX": 1,
+      "cntY": 0.3,
+      "start": -0.25,
+      "abs": false,
+      "wave": "sin",
+      "circle": "",
+      "cBar": false,
+      "modF": null,
+      "modX": null,
+      "modY": null
+     },
+     "modX": null,
+     "modY": null
+    },
+    {
+     "type": "radius",
+     "force": -1.05,
+     "cntX": 1,
+     "cntY": 0.3,
+     "start": 0.25,
+     "abs": false,
+     "wave": "sin",
+     "circle": "",
+     "cBar": false,
+     "modF": null,
+     "modX": null,
+     "modY": {
+      "force": 0.5,
+      "cntX": 0,
+      "cntY": 1,
+      "start": 0,
+      "abs": false,
+      "wave": "sin",
+      "circle": "",
+      "cBar": false,
+      "modF": null,
+      "modX": null,
+      "modY": null
+     }
+    },
+    {
+     "type": "radius",
+     "force": 0.2,
+     "cntX": 0,
+     "cntY": 0.5,
+     "start": 0.25,
+     "abs": false,
+     "wave": "sin",
+     "circle": "",
+     "cBar": false,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    }
+   ]
+  },
+  "ratings": [],
+  "preview": "1477901582.jpg"
+ },
+ {
+  "legacyId": "1477910671",
+  "name": "Test 1",
+  "createdAt": "2016-10-31T10:44:31.000Z",
+  "params": {
+   "version": 1,
+   "height": 100,
+   "radius": 20,
+   "border": 1.6,
+   "rot": 0,
+   "color": "#2e9c46",
+   "circles": [
+    {
+     "circle": {
+      "name": "cir_8009",
+      "cnt": 1,
+      "rad": 0,
+      "rot": 0
+     },
+     "vase": {
+      "height": 0,
+      "radius": 0,
+      "radiusX": 0,
+      "radiusY": 0,
+      "border": 0,
+      "dome": 0,
+      "domeSteps": 4,
+      "rot": 0
+     },
+     "holes": {
+      "cntX": 20,
+      "cntY": 16,
+      "steps": 6,
+      "radX": 0.7,
+      "radY": 0,
+      "bRadX": 0.6,
+      "bRadY": 0,
+      "variety": 0
+     }
+    },
+    {
+     "circle": {
+      "name": "C_14657",
+      "cnt": 5,
+      "rad": 81,
+      "rot": 0
+     },
+     "vase": {
+      "height": 0,
+      "radius": 0,
+      "radiusX": 0,
+      "radiusY": 0,
+      "border": 0,
+      "dome": 10,
+      "domeSteps": 4,
+      "rot": 0
+     },
+     "holes": {
+      "cntX": 12,
+      "cntY": 16,
+      "steps": 1,
+      "radX": 0,
+      "radY": 0,
+      "bRadX": 0,
+      "bRadY": 0,
+      "variety": 0
+     }
+    }
+   ],
+   "modulations": [
+    {
+     "type": "radius",
+     "force": 0.55,
+     "cntX": 0,
+     "cntY": 0.96,
+     "start": 0,
+     "abs": false,
+     "wave": "sin",
+     "circle": "C_14657",
+     "cBar": true,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    }
+   ]
+  },
+  "ratings": [],
+  "preview": "1477910671.jpg"
+ },
+ {
+  "legacyId": "1477913089",
+  "name": "Rose",
+  "createdAt": "2016-10-31T11:24:49.000Z",
+  "params": {
+   "version": 1,
+   "height": 50,
+   "radius": 6,
+   "border": 0,
+   "rot": 0,
+   "color": "#480024",
+   "circles": [
+    {
+     "circle": {
+      "name": "Knospe",
+      "cnt": 1,
+      "rad": 0,
+      "rot": 0
+     },
+     "vase": {
+      "height": 0,
+      "radius": 0,
+      "radiusX": 0,
+      "radiusY": 0,
+      "border": 0,
+      "dome": 0,
+      "domeSteps": 1,
+      "rot": 0
+     },
+     "holes": {
+      "cntX": 10,
+      "cntY": 7,
+      "steps": 4,
+      "radX": 0.8,
+      "radY": 0.7,
+      "bRadX": 0.7,
+      "bRadY": 0.6,
+      "variety": 0.25
+     }
+    },
+    {
+     "circle": {
+      "name": "Blätter",
+      "cnt": 5,
+      "rad": 14,
+      "rot": 0
+     },
+     "vase": {
+      "height": -0.1,
+      "radius": 0,
+      "radiusX": -0.7,
+      "radiusY": 0.45,
+      "border": 0,
+      "dome": 6,
+      "domeSteps": 4,
+      "rot": 0
+     },
+     "holes": {
+      "cntX": 15,
+      "cntY": 40,
+      "steps": 1,
+      "radX": 0,
+      "radY": 0,
+      "bRadX": 0,
+      "bRadY": 0,
+      "variety": 0
+     }
+    },
+    {
+     "circle": {
+      "name": "Sprossen",
+      "cnt": 5,
+      "rad": 17,
+      "rot": 0.5
+     },
+     "vase": {
+      "height": -0.2,
+      "radius": -0.7,
+      "radiusX": 0,
+      "radiusY": 0,
+      "border": 0,
+      "dome": 2,
+      "domeSteps": 4,
+      "rot": 0
+     },
+     "holes": {
+      "cntX": 12,
+      "cntY": 16,
+      "steps": 1,
+      "radX": 0,
+      "radY": 0,
+      "bRadX": 0,
+      "bRadY": 0,
+      "variety": 0
+     }
+    }
+   ],
+   "modulations": [
+    {
+     "type": "radius",
+     "force": 1.2,
+     "cntX": 0,
+     "cntY": 0.4,
+     "start": 0.2,
+     "abs": false,
+     "wave": "sin",
+     "circle": "Knospe",
+     "cBar": false,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    },
+    {
+     "type": "radius",
+     "force": 0.8,
+     "cntX": 0,
+     "cntY": 0.37,
+     "start": 0.2,
+     "abs": false,
+     "wave": "sin",
+     "circle": "Knospe",
+     "cBar": true,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    },
+    {
+     "type": "radius",
+     "force": 0.2,
+     "cntX": 0,
+     "cntY": 0.37,
+     "start": 0.2,
+     "abs": false,
+     "wave": "sin",
+     "circle": "Sprossen",
+     "cBar": false,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    },
+    {
+     "type": "offsetX",
+     "force": 24,
+     "cntX": 0,
+     "cntY": 0.25,
+     "start": 0.05,
+     "abs": false,
+     "wave": "sin",
+     "circle": "Blätter",
+     "cBar": false,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    },
+    {
+     "type": "offsetX",
+     "force": 8,
+     "cntX": 0,
+     "cntY": 0.34,
+     "start": 0,
+     "abs": false,
+     "wave": "sin",
+     "circle": "Sprossen",
+     "cBar": false,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    }
+   ]
+  },
+  "ratings": [
+   {
+    "stars": 5,
+    "at": "2017-06-05T12:58:23.000Z"
+   }
+  ],
+  "preview": "1477913089.jpg"
+ },
+ {
+  "legacyId": "1479021646",
+  "name": "Sinuslampe",
+  "createdAt": "2016-11-13T07:20:46.000Z",
+  "params": {
+   "version": 1,
+   "height": 150,
+   "radius": 3,
+   "border": 0,
+   "rot": 0,
+   "color": "#4b3cd9",
+   "circles": [
+    {
+     "circle": {
+      "name": "Algen",
+      "cnt": 13,
+      "rad": 30,
+      "rot": 0
+     },
+     "vase": {
+      "height": 0,
+      "radius": 0,
+      "radiusX": 0,
+      "radiusY": 0,
+      "border": 0,
+      "dome": 3,
+      "domeSteps": 5,
+      "rot": 0
+     },
+     "holes": {
+      "cntX": 16,
+      "cntY": 30,
+      "steps": 1,
+      "radX": 0,
+      "radY": 0,
+      "bRadX": 0,
+      "bRadY": 0,
+      "variety": 0
+     }
+    },
+    {
+     "circle": {
+      "name": "AlgenKlein",
+      "cnt": 11,
+      "rad": 18,
+      "rot": 0.2
+     },
+     "vase": {
+      "height": -0.4,
+      "radius": -0.3,
+      "radiusX": 0,
+      "radiusY": 0,
+      "border": 0,
+      "dome": 3,
+      "domeSteps": 3,
+      "rot": 0
+     },
+     "holes": {
+      "cntX": 12,
+      "cntY": 16,
+      "steps": 1,
+      "radX": 0,
+      "radY": 0,
+      "bRadX": 0,
+      "bRadY": 0,
+      "variety": 0
+     }
+    }
+   ],
+   "modulations": [
+    {
+     "type": "radius",
+     "force": 0.5,
+     "cntX": 0,
+     "cntY": 0.55,
+     "start": 0.2,
+     "abs": false,
+     "wave": "sin",
+     "circle": "",
+     "cBar": false,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    },
+    {
+     "type": "offsetX",
+     "force": 16,
+     "cntX": 0,
+     "cntY": 1,
+     "start": 0.05,
+     "abs": false,
+     "wave": "sin",
+     "circle": "Algen",
+     "cBar": false,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    },
+    {
+     "type": "offsetX",
+     "force": 14,
+     "cntX": 0,
+     "cntY": 0.6,
+     "start": 0.1,
+     "abs": false,
+     "wave": "sin",
+     "circle": "AlgenKlein",
+     "cBar": false,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    },
+    {
+     "type": "offsetY",
+     "force": 4,
+     "cntX": 0,
+     "cntY": 2,
+     "start": 0.25,
+     "abs": false,
+     "wave": "sin",
+     "circle": "Algen",
+     "cBar": false,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    },
+    {
+     "type": "offsetY",
+     "force": -4,
+     "cntX": 0,
+     "cntY": 2,
+     "start": 0.25,
+     "abs": false,
+     "wave": "sin",
+     "circle": "AlgenKlein",
+     "cBar": false,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    }
+   ]
+  },
+  "ratings": [],
+  "preview": "1479021646.jpg"
+ },
+ {
+  "legacyId": "1480100820",
+  "name": "Bienenkorb-Lampe",
+  "createdAt": "2016-11-25T19:07:00.000Z",
+  "params": {
+   "version": 1,
+   "height": 40,
+   "radius": 5,
+   "border": 0.9,
+   "rot": 0,
+   "color": "#ff8000",
+   "circles": [
+    {
+     "circle": {
+      "name": "cir_1369947388",
+      "cnt": 1,
+      "rad": 0,
+      "rot": 0
+     },
+     "vase": {
+      "height": 0,
+      "radius": 0,
+      "radiusX": 0,
+      "radiusY": 0,
+      "border": 0,
+      "dome": 0,
+      "domeSteps": 4,
+      "rot": 0
+     },
+     "holes": {
+      "cntX": 25,
+      "cntY": 10,
+      "steps": 10,
+      "radX": 0.6,
+      "radY": 0.5,
+      "bRadX": 0.4,
+      "bRadY": 0.3,
+      "variety": 0.3
+     }
+    }
+   ],
+   "modulations": [
+    {
+     "type": "radius",
+     "force": 3,
+     "cntX": 0,
+     "cntY": -0.375,
+     "start": 0.35,
+     "abs": false,
+     "wave": "sin",
+     "circle": "",
+     "cBar": false,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    },
+    {
+     "type": "radius",
+     "force": 0.05,
+     "cntX": -1,
+     "cntY": 5,
+     "start": 0,
+     "abs": false,
+     "wave": "sin",
+     "circle": "",
+     "cBar": false,
+     "modF": {
+      "force": 1,
+      "cntX": 0,
+      "cntY": 0.5,
+      "start": 0.25,
+      "abs": false,
+      "wave": "sin",
+      "circle": "",
+      "cBar": false,
+      "modF": null,
+      "modX": null,
+      "modY": null
+     },
+     "modX": null,
+     "modY": null
+    },
+    {
+     "type": "radius",
+     "force": 0.1,
+     "cntX": 3,
+     "cntY": 2,
+     "start": 0,
+     "abs": false,
+     "wave": "sin",
+     "circle": "",
+     "cBar": false,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    }
+   ]
+  },
+  "ratings": [],
+  "preview": "1480100820.jpg"
+ },
+ {
+  "legacyId": "1480100967",
+  "name": "Penta-Hepta-Symbiose",
+  "createdAt": "2016-11-25T19:09:27.000Z",
+  "params": {
+   "version": 1,
+   "height": 80,
+   "radius": 27.5,
+   "border": 0.9,
+   "rot": 0,
+   "color": "#ff8000",
+   "circles": [
+    {
+     "circle": {
+      "name": "cir_239438168",
+      "cnt": 1,
+      "rad": 0,
+      "rot": 0
+     },
+     "vase": {
+      "height": 0,
+      "radius": 0,
+      "radiusX": 0,
+      "radiusY": 0,
+      "border": 0,
+      "dome": 0,
+      "domeSteps": 4,
+      "rot": 0
+     },
+     "holes": {
+      "cntX": 25,
+      "cntY": 10,
+      "steps": 6,
+      "radX": 0.6,
+      "radY": 0.5,
+      "bRadX": 0.4,
+      "bRadY": 0.3,
+      "variety": 0
+     }
+    }
+   ],
+   "modulations": [
+    {
+     "type": "radius",
+     "force": -0.125,
+     "cntX": 2.5,
+     "cntY": 0.5,
+     "start": 0,
+     "abs": true,
+     "wave": "sin",
+     "circle": "",
+     "cBar": false,
+     "modF": {
+      "force": 1,
+      "cntX": 0,
+      "cntY": 0.5,
+      "start": -0.25,
+      "abs": false,
+      "wave": "sin",
+      "circle": "",
+      "cBar": false,
+      "modF": null,
+      "modX": null,
+      "modY": null
+     },
+     "modX": null,
+     "modY": null
+    },
+    {
+     "type": "radius",
+     "force": -0.12,
+     "cntX": 3.5,
+     "cntY": 0.5,
+     "start": 0.033,
+     "abs": true,
+     "wave": "sin",
+     "circle": "",
+     "cBar": false,
+     "modF": {
+      "force": 1,
+      "cntX": 0,
+      "cntY": 0.5,
+      "start": 0.25,
+      "abs": false,
+      "wave": "sin",
+      "circle": "",
+      "cBar": false,
+      "modF": null,
+      "modX": null,
+      "modY": null
+     },
+     "modX": null,
+     "modY": null
+    }
+   ]
+  },
+  "ratings": [],
+  "preview": "1480100967.jpg"
+ },
+ {
+  "legacyId": "1480102558",
+  "name": "Lotus",
+  "createdAt": "2016-11-25T19:35:58.000Z",
+  "params": {
+   "version": 1,
+   "height": 60,
+   "radius": 13.02,
+   "border": 0.9,
+   "rot": 0,
+   "color": "#80ff80",
+   "circles": [
+    {
+     "circle": {
+      "name": "Knospe",
+      "cnt": 1,
+      "rad": 0,
+      "rot": 0
+     },
+     "vase": {
+      "height": 0.15,
+      "radius": -0.05,
+      "radiusX": 0,
+      "radiusY": 0,
+      "border": 0,
+      "dome": 0,
+      "domeSteps": 1,
+      "rot": 0
+     },
+     "holes": {
+      "cntX": 21,
+      "cntY": 16,
+      "steps": 1,
+      "radX": 0,
+      "radY": 0,
+      "bRadX": 0,
+      "bRadY": 0,
+      "variety": 0
+     }
+    },
+    {
+     "circle": {
+      "name": "Blätter_innen",
+      "cnt": 7,
+      "rad": 24,
+      "rot": 0
+     },
+     "vase": {
+      "height": -0.2,
+      "radius": -0.4,
+      "radiusX": -0.65,
+      "radiusY": 0,
+      "border": 0,
+      "dome": 10,
+      "domeSteps": 4,
+      "rot": 0
+     },
+     "holes": {
+      "cntX": 12,
+      "cntY": 16,
+      "steps": 1,
+      "radX": 0,
+      "radY": 0,
+      "bRadX": 0,
+      "bRadY": 0,
+      "variety": 0
+     }
+    },
+    {
+     "circle": {
+      "name": "Blätter_außen",
+      "cnt": 11,
+      "rad": 37,
+      "rot": 0
+     },
+     "vase": {
+      "height": -0.1,
+      "radius": 0,
+      "radiusX": -0.8,
+      "radiusY": -0.45,
+      "border": 0,
+      "dome": 10,
+      "domeSteps": 4,
+      "rot": 0
+     },
+     "holes": {
+      "cntX": 12,
+      "cntY": 16,
+      "steps": 1,
+      "radX": 0,
+      "radY": 0,
+      "bRadX": 0,
+      "bRadY": 0,
+      "variety": 0
+     }
+    }
+   ],
+   "modulations": [
+    {
+     "type": "radius",
+     "force": 0.75,
+     "cntX": 0,
+     "cntY": 0.54,
+     "start": 0.15,
+     "abs": false,
+     "wave": "sin",
+     "circle": "Knospe",
+     "cBar": false,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    },
+    {
+     "type": "radius",
+     "force": 0.75,
+     "cntX": 0,
+     "cntY": 0.48,
+     "start": 0.1,
+     "abs": false,
+     "wave": "sin",
+     "circle": "Knospe",
+     "cBar": true,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    },
+    {
+     "type": "offsetX",
+     "force": 25,
+     "cntX": 0,
+     "cntY": 0.24,
+     "start": 0,
+     "abs": false,
+     "wave": "sin",
+     "circle": "Knospe",
+     "cBar": true,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    }
+   ]
+  },
+  "ratings": [],
+  "preview": "1480102558.jpg"
+ },
+ {
+  "legacyId": "1484324145",
+  "name": "Phantasie Blume",
+  "createdAt": "2017-01-13T16:15:45.000Z",
+  "params": {
+   "version": 1,
+   "height": 100,
+   "radius": 10,
+   "border": 1.2,
+   "rot": 0,
+   "color": "#ff0000",
+   "circles": [
+    {
+     "circle": {
+      "name": "Nektar",
+      "cnt": 5,
+      "rad": 15,
+      "rot": 0
+     },
+     "vase": {
+      "height": 0,
+      "radius": -0.85,
+      "radiusX": 0,
+      "radiusY": 0,
+      "border": 0,
+      "dome": 10,
+      "domeSteps": 4,
+      "rot": 0
+     },
+     "holes": {
+      "cntX": 12,
+      "cntY": 16,
+      "steps": 1,
+      "radX": 0,
+      "radY": 0,
+      "bRadX": 0,
+      "bRadY": 0,
+      "variety": 0
+     }
+    },
+    {
+     "circle": {
+      "name": "Kelch",
+      "cnt": 1,
+      "rad": 0,
+      "rot": 0
+     },
+     "vase": {
+      "height": -0.2,
+      "radius": 0.8,
+      "radiusX": 0,
+      "radiusY": 0,
+      "border": 0,
+      "dome": 0,
+      "domeSteps": 1,
+      "rot": 0
+     },
+     "holes": {
+      "cntX": 16,
+      "cntY": 8,
+      "steps": 3,
+      "radX": 0.7,
+      "radY": 0.8,
+      "bRadX": 0.5,
+      "bRadY": 0.5,
+      "variety": 0.3333333
+     }
+    },
+    {
+     "circle": {
+      "name": "Blätter",
+      "cnt": 9,
+      "rad": 35,
+      "rot": 0.15
+     },
+     "vase": {
+      "height": -0.2,
+      "radius": -0.15,
+      "radiusX": -0.8,
+      "radiusY": 0,
+      "border": -0.4,
+      "dome": 10,
+      "domeSteps": 4,
+      "rot": 0
+     },
+     "holes": {
+      "cntX": 12,
+      "cntY": 16,
+      "steps": 1,
+      "radX": 0,
+      "radY": 0,
+      "bRadX": 0,
+      "bRadY": 0,
+      "variety": 0
+     }
+    }
+   ],
+   "modulations": [
+    {
+     "type": "radius",
+     "force": 1.25,
+     "cntX": 0,
+     "cntY": 0.26,
+     "start": 0.25,
+     "abs": false,
+     "wave": "sin",
+     "circle": "Nektar",
+     "cBar": false,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    },
+    {
+     "type": "radius",
+     "force": 0.8,
+     "cntX": 0,
+     "cntY": 0.52,
+     "start": 0.1,
+     "abs": false,
+     "wave": "sin",
+     "circle": "Kelch",
+     "cBar": false,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    },
+    {
+     "type": "radius",
+     "force": 0.5,
+     "cntX": 0,
+     "cntY": 0.46,
+     "start": 0.15,
+     "abs": false,
+     "wave": "sin",
+     "circle": "Blätter",
+     "cBar": false,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    },
+    {
+     "type": "offsetX",
+     "force": 11,
+     "cntX": 0,
+     "cntY": 0.86,
+     "start": 0.1,
+     "abs": false,
+     "wave": "sin",
+     "circle": "Nektar",
+     "cBar": false,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    },
+    {
+     "type": "offsetX",
+     "force": 9,
+     "cntX": 0,
+     "cntY": 0.8,
+     "start": 0,
+     "abs": false,
+     "wave": "sin",
+     "circle": "Blätter",
+     "cBar": false,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    }
+   ]
+  },
+  "ratings": [],
+  "preview": "1484324145.jpg"
+ },
+ {
+  "legacyId": "1484380443",
+  "name": "Feuer",
+  "createdAt": "2017-01-14T07:54:03.000Z",
+  "params": {
+   "version": 1,
+   "height": 50,
+   "radius": 1.6,
+   "border": 0.4,
+   "rot": 0,
+   "color": "#f43700",
+   "circles": [
+    {
+     "circle": {
+      "name": "C_19940",
+      "cnt": 5,
+      "rad": 11,
+      "rot": 0.3
+     },
+     "vase": {
+      "height": 0,
+      "radius": 0,
+      "radiusX": 0,
+      "radiusY": 0,
+      "border": 0,
+      "dome": 10,
+      "domeSteps": 4,
+      "rot": 0
+     },
+     "holes": {
+      "cntX": 8,
+      "cntY": 16,
+      "steps": 1,
+      "radX": 0,
+      "radY": 0,
+      "bRadX": 0,
+      "bRadY": 0,
+      "variety": 0
+     }
+    },
+    {
+     "circle": {
+      "name": "C_25017",
+      "cnt": 3,
+      "rad": 16,
+      "rot": 0.35
+     },
+     "vase": {
+      "height": -0.15,
+      "radius": 0,
+      "radiusX": 0,
+      "radiusY": 0,
+      "border": 0,
+      "dome": 10,
+      "domeSteps": 4,
+      "rot": 0
+     },
+     "holes": {
+      "cntX": 8,
+      "cntY": 16,
+      "steps": 1,
+      "radX": 0,
+      "radY": 0,
+      "bRadX": 0,
+      "bRadY": 0,
+      "variety": 0
+     }
+    },
+    {
+     "circle": {
+      "name": "C_12895",
+      "cnt": 6,
+      "rad": 16,
+      "rot": 0.2
+     },
+     "vase": {
+      "height": -0.25,
+      "radius": 0,
+      "radiusX": 0,
+      "radiusY": 0,
+      "border": 0,
+      "dome": 10,
+      "domeSteps": 4,
+      "rot": 0
+     },
+     "holes": {
+      "cntX": 12,
+      "cntY": 16,
+      "steps": 1,
+      "radX": 0,
+      "radY": 0,
+      "bRadX": 0,
+      "bRadY": 0,
+      "variety": 0
+     }
+    },
+    {
+     "circle": {
+      "name": "C_11654",
+      "cnt": 7,
+      "rad": 6,
+      "rot": 0.35
+     },
+     "vase": {
+      "height": -0.1,
+      "radius": 0,
+      "radiusX": 0,
+      "radiusY": 0,
+      "border": 0,
+      "dome": 10,
+      "domeSteps": 4,
+      "rot": 0
+     },
+     "holes": {
+      "cntX": 12,
+      "cntY": 16,
+      "steps": 1,
+      "radX": 0,
+      "radY": 0,
+      "bRadX": 0,
+      "bRadY": 0,
+      "variety": 0
+     }
+    },
+    {
+     "circle": {
+      "name": "C_29656",
+      "cnt": 4,
+      "rad": 0,
+      "rot": 0.75
+     },
+     "vase": {
+      "height": 0.05,
+      "radius": 0,
+      "radiusX": 0,
+      "radiusY": 0,
+      "border": 0,
+      "dome": 10,
+      "domeSteps": 4,
+      "rot": 0
+     },
+     "holes": {
+      "cntX": 12,
+      "cntY": 16,
+      "steps": 1,
+      "radX": 0,
+      "radY": 0,
+      "bRadX": 0,
+      "bRadY": 0,
+      "variety": 0
+     }
+    },
+    {
+     "circle": {
+      "name": "C_21331",
+      "cnt": 9,
+      "rad": 15,
+      "rot": 0.1
+     },
+     "vase": {
+      "height": -0.35,
+      "radius": 0,
+      "radiusX": 0,
+      "radiusY": 0,
+      "border": 0,
+      "dome": 10,
+      "domeSteps": 4,
+      "rot": 0
+     },
+     "holes": {
+      "cntX": 12,
+      "cntY": 16,
+      "steps": 1,
+      "radX": 0,
+      "radY": 0,
+      "bRadX": 0,
+      "bRadY": 0,
+      "variety": 0
+     }
+    }
+   ],
+   "modulations": [
+    {
+     "type": "offsetX",
+     "force": 10,
+     "cntX": 0,
+     "cntY": 0.4,
+     "start": 0,
+     "abs": false,
+     "wave": "sin",
+     "circle": "",
+     "cBar": false,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    },
+    {
+     "type": "offsetY",
+     "force": 10,
+     "cntX": 0,
+     "cntY": 0.4,
+     "start": -0.75,
+     "abs": false,
+     "wave": "sin",
+     "circle": "",
+     "cBar": false,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    }
+   ]
+  },
+  "ratings": [
+   {
+    "stars": 5,
+    "at": "2017-06-10T19:27:48.000Z"
+   }
+  ],
+  "preview": "1484380443.jpg"
+ },
+ {
+  "legacyId": "1484464677",
+  "name": "Bergkristall-Sinus",
+  "createdAt": "2017-01-15T07:17:57.000Z",
+  "params": {
+   "version": 1,
+   "height": 80,
+   "radius": 15,
+   "border": 0,
+   "rot": 0,
+   "color": "#aafbff",
+   "circles": [
+    {
+     "circle": {
+      "name": "1",
+      "cnt": 1,
+      "rad": 58,
+      "rot": 0.65
+     },
+     "vase": {
+      "height": 0.65,
+      "radius": 0.45,
+      "radiusX": 0,
+      "radiusY": 0,
+      "border": 0,
+      "dome": 19,
+      "domeSteps": 1,
+      "rot": 0
+     },
+     "holes": {
+      "cntX": 6,
+      "cntY": 1,
+      "steps": 1,
+      "radX": 0,
+      "radY": 0,
+      "bRadX": 0,
+      "bRadY": 0,
+      "variety": 0
+     }
+    },
+    {
+     "circle": {
+      "name": "2",
+      "cnt": 3,
+      "rad": 30,
+      "rot": 0.2
+     },
+     "vase": {
+      "height": 0.45,
+      "radius": 0,
+      "radiusX": 0,
+      "radiusY": 0,
+      "border": 0,
+      "dome": 16,
+      "domeSteps": 1,
+      "rot": 0
+     },
+     "holes": {
+      "cntX": 6,
+      "cntY": 1,
+      "steps": 1,
+      "radX": 0,
+      "radY": 0,
+      "bRadX": 0,
+      "bRadY": 0,
+      "variety": 0
+     }
+    },
+    {
+     "circle": {
+      "name": "3",
+      "cnt": 2,
+      "rad": 51,
+      "rot": 0.1
+     },
+     "vase": {
+      "height": 0.3,
+      "radius": 0.25,
+      "radiusX": 0,
+      "radiusY": 0,
+      "border": 0,
+      "dome": 19,
+      "domeSteps": 1,
+      "rot": 0
+     },
+     "holes": {
+      "cntX": 6,
+      "cntY": 1,
+      "steps": 1,
+      "radX": 0,
+      "radY": 0,
+      "bRadX": 0,
+      "bRadY": 0,
+      "variety": 0
+     }
+    },
+    {
+     "circle": {
+      "name": "4",
+      "cnt": 5,
+      "rad": 54,
+      "rot": 0
+     },
+     "vase": {
+      "height": -0.2,
+      "radius": -0.2,
+      "radiusX": 0,
+      "radiusY": 0,
+      "border": 0,
+      "dome": 13,
+      "domeSteps": 1,
+      "rot": 0
+     },
+     "holes": {
+      "cntX": 6,
+      "cntY": 1,
+      "steps": 1,
+      "radX": 0,
+      "radY": 0,
+      "bRadX": 0,
+      "bRadY": 0,
+      "variety": 0
+     }
+    },
+    {
+     "circle": {
+      "name": "5",
+      "cnt": 4,
+      "rad": 49,
+      "rot": 0.4
+     },
+     "vase": {
+      "height": 0,
+      "radius": 0,
+      "radiusX": 0,
+      "radiusY": 0,
+      "border": 0,
+      "dome": 13,
+      "domeSteps": 1,
+      "rot": 0
+     },
+     "holes": {
+      "cntX": 6,
+      "cntY": 1,
+      "steps": 1,
+      "radX": 0,
+      "radY": 0,
+      "bRadX": 0,
+      "bRadY": 0,
+      "variety": 0
+     }
+    },
+    {
+     "circle": {
+      "name": "6",
+      "cnt": 1,
+      "rad": 0,
+      "rot": 0.9
+     },
+     "vase": {
+      "height": 0.35,
+      "radius": 0.4,
+      "radiusX": 0,
+      "radiusY": 0,
+      "border": 0,
+      "dome": 21,
+      "domeSteps": 1,
+      "rot": 0
+     },
+     "holes": {
+      "cntX": 6,
+      "cntY": 1,
+      "steps": 1,
+      "radX": 0,
+      "radY": 0,
+      "bRadX": 0,
+      "bRadY": 0,
+      "variety": 0
+     }
+    },
+    {
+     "circle": {
+      "name": "8",
+      "cnt": 5,
+      "rad": 29,
+      "rot": 0.2
+     },
+     "vase": {
+      "height": -0.05,
+      "radius": 0.2,
+      "radiusX": 0,
+      "radiusY": 0,
+      "border": 0,
+      "dome": 15,
+      "domeSteps": 1,
+      "rot": 0
+     },
+     "holes": {
+      "cntX": 6,
+      "cntY": 1,
+      "steps": 1,
+      "radX": 0,
+      "radY": 0,
+      "bRadX": 0,
+      "bRadY": 0,
+      "variety": 0
+     }
+    },
+    {
+     "circle": {
+      "name": "9",
+      "cnt": 1,
+      "rad": 67,
+      "rot": 0.46
+     },
+     "vase": {
+      "height": 0.45,
+      "radius": 0.15,
+      "radiusX": 0,
+      "radiusY": 0,
+      "border": 0,
+      "dome": 19,
+      "domeSteps": 1,
+      "rot": 0
+     },
+     "holes": {
+      "cntX": 6,
+      "cntY": 1,
+      "steps": 1,
+      "radX": 0,
+      "radY": 0,
+      "bRadX": 0,
+      "bRadY": 0,
+      "variety": 0
+     }
+    }
+   ],
+   "modulations": [
+    {
+     "type": "offsetX",
+     "force": 30,
+     "cntX": 0,
+     "cntY": 0.34,
+     "start": -0.05,
+     "abs": false,
+     "wave": "sin",
+     "circle": "",
+     "cBar": false,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    },
+    {
+     "type": "offsetY",
+     "force": 40,
+     "cntX": 0,
+     "cntY": 0.08,
+     "start": 0,
+     "abs": false,
+     "wave": "sin",
+     "circle": "2",
+     "cBar": false,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    },
+    {
+     "type": "offsetY",
+     "force": -20,
+     "cntX": 0,
+     "cntY": 0.24,
+     "start": 0,
+     "abs": false,
+     "wave": "sin",
+     "circle": "9",
+     "cBar": false,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    }
+   ]
+  },
+  "ratings": [],
+  "preview": "1484464677.jpg"
+ },
+ {
+  "legacyId": "1484507885",
+  "name": "Mikado",
+  "createdAt": "2017-01-15T19:18:05.000Z",
+  "params": {
+   "version": 1,
+   "height": 175,
+   "radius": 3,
+   "border": 1,
+   "rot": 0,
+   "color": "#ffffff",
+   "circles": [
+    {
+     "circle": {
+      "name": "C_26212",
+      "cnt": 15,
+      "rad": 38,
+      "rot": 0
+     },
+     "vase": {
+      "height": -0.2,
+      "radius": 0,
+      "radiusX": 0,
+      "radiusY": 0,
+      "border": 0,
+      "dome": 10,
+      "domeSteps": 4,
+      "rot": 0
+     },
+     "holes": {
+      "cntX": 5,
+      "cntY": 10,
+      "steps": 1,
+      "radX": 0,
+      "radY": 0,
+      "bRadX": 0,
+      "bRadY": 0,
+      "variety": 0
+     }
+    },
+    {
+     "circle": {
+      "name": "C_14857",
+      "cnt": 11,
+      "rad": 14,
+      "rot": 0.2
+     },
+     "vase": {
+      "height": 0,
+      "radius": -0.2,
+      "radiusX": 0,
+      "radiusY": 0,
+      "border": 0,
+      "dome": 10,
+      "domeSteps": 4,
+      "rot": 0
+     },
+     "holes": {
+      "cntX": 5,
+      "cntY": 1,
+      "steps": 1,
+      "radX": 0,
+      "radY": 0,
+      "bRadX": 0,
+      "bRadY": 0,
+      "variety": 0
+     }
+    },
+    {
+     "circle": {
+      "name": "C_32543",
+      "cnt": 1,
+      "rad": 0,
+      "rot": 0
+     },
+     "vase": {
+      "height": -0.4,
+      "radius": -0.3,
+      "radiusX": 0,
+      "radiusY": 0,
+      "border": 0,
+      "dome": 10,
+      "domeSteps": 4,
+      "rot": 0
+     },
+     "holes": {
+      "cntX": 9,
+      "cntY": 20,
+      "steps": 1,
+      "radX": 0,
+      "radY": 0,
+      "bRadX": 0,
+      "bRadY": 0,
+      "variety": 0
+     }
+    }
+   ],
+   "modulations": [
+    {
+     "type": "radius",
+     "force": 0.45,
+     "cntX": 0,
+     "cntY": 0.46,
+     "start": 0.25,
+     "abs": false,
+     "wave": "lin",
+     "circle": "",
+     "cBar": false,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    },
+    {
+     "type": "offsetX",
+     "force": 20,
+     "cntX": 0,
+     "cntY": 0.4,
+     "start": 1.25,
+     "abs": false,
+     "wave": "lin",
+     "circle": "C_14857",
+     "cBar": false,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    },
+    {
+     "type": "offsetX",
+     "force": -10,
+     "cntX": 0,
+     "cntY": 0.4,
+     "start": -0.1,
+     "abs": false,
+     "wave": "sin",
+     "circle": "C_26212",
+     "cBar": false,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    },
+    {
+     "type": "offsetX",
+     "force": 15,
+     "cntX": 0,
+     "cntY": 0.6,
+     "start": 0.25,
+     "abs": false,
+     "wave": "sin",
+     "circle": "C_32543",
+     "cBar": false,
+     "modF": {
+      "force": -0.6,
+      "cntX": 0,
+      "cntY": 0.3,
+      "start": 0,
+      "abs": false,
+      "wave": "sin",
+      "circle": "",
+      "cBar": false,
+      "modF": null,
+      "modX": null,
+      "modY": null
+     },
+     "modX": null,
+     "modY": null
+    },
+    {
+     "type": "offsetY",
+     "force": 35,
+     "cntX": 0,
+     "cntY": 0.4,
+     "start": 0.3,
+     "abs": false,
+     "wave": "lin",
+     "circle": "C_26212",
+     "cBar": false,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    },
+    {
+     "type": "offsetY",
+     "force": -30,
+     "cntX": 0,
+     "cntY": 0.4,
+     "start": 0.3,
+     "abs": false,
+     "wave": "lin",
+     "circle": "C_14857",
+     "cBar": false,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    },
+    {
+     "type": "offsetY",
+     "force": 15,
+     "cntX": 0,
+     "cntY": 0.6,
+     "start": 0,
+     "abs": false,
+     "wave": "sin",
+     "circle": "C_32543",
+     "cBar": false,
+     "modF": {
+      "force": -0.6,
+      "cntX": 0,
+      "cntY": 0.3,
+      "start": 0,
+      "abs": false,
+      "wave": "sin",
+      "circle": "",
+      "cBar": false,
+      "modF": null,
+      "modX": null,
+      "modY": null
+     },
+     "modX": null,
+     "modY": null
+    }
+   ]
+  },
+  "ratings": [
+   {
+    "stars": 5,
+    "at": "2017-06-05T11:22:07.000Z"
+   },
+   {
+    "stars": 4,
+    "at": "2017-06-13T14:28:26.000Z"
+   }
+  ],
+  "preview": "1484507885.jpg"
+ },
+ {
+  "legacyId": "1484936744",
+  "name": "Netzröhre Stehlampe",
+  "createdAt": "2017-01-20T18:25:44.000Z",
+  "params": {
+   "version": 1,
+   "height": 1400,
+   "radius": 180,
+   "border": 5,
+   "rot": 0,
+   "color": "#eeeeee",
+   "circles": [
+    {
+     "circle": {
+      "name": "cir_583210293",
+      "cnt": 1,
+      "rad": 0,
+      "rot": 0
+     },
+     "vase": {
+      "height": 0,
+      "radius": 0,
+      "radiusX": 0,
+      "radiusY": 0,
+      "border": 0,
+      "dome": 0,
+      "domeSteps": 4,
+      "rot": 0
+     },
+     "holes": {
+      "cntX": 32,
+      "cntY": 24,
+      "steps": 4,
+      "radX": 0.8,
+      "radY": 1,
+      "bRadX": 0.8,
+      "bRadY": 0.85,
+      "variety": 0.5
+     }
+    }
+   ],
+   "modulations": [
+    {
+     "type": "radius",
+     "force": 0.1,
+     "cntX": 0,
+     "cntY": 2,
+     "start": -0.25,
+     "abs": false,
+     "wave": "sin",
+     "circle": "",
+     "cBar": false,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    },
+    {
+     "type": "radius",
+     "force": 0.3,
+     "cntX": 0,
+     "cntY": 0.5,
+     "start": 0,
+     "abs": false,
+     "wave": "sin",
+     "circle": "",
+     "cBar": false,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    },
+    {
+     "type": "radius",
+     "force": 0.1,
+     "cntX": 3,
+     "cntY": 1,
+     "start": -0.25,
+     "abs": false,
+     "wave": "sin",
+     "circle": "",
+     "cBar": false,
+     "modF": {
+      "force": 0.2,
+      "cntX": 0,
+      "cntY": 0.5,
+      "start": 0.5,
+      "abs": false,
+      "wave": "sin",
+      "circle": "",
+      "cBar": false,
+      "modF": null,
+      "modX": null,
+      "modY": null
+     },
+     "modX": null,
+     "modY": {
+      "force": 0.7,
+      "cntX": 0,
+      "cntY": 0.5,
+      "start": 0,
+      "abs": false,
+      "wave": "sin",
+      "circle": "",
+      "cBar": false,
+      "modF": null,
+      "modX": null,
+      "modY": null
+     }
+    },
+    {
+     "type": "radius",
+     "force": 0.1,
+     "cntX": 2,
+     "cntY": -0.5,
+     "start": 0.5,
+     "abs": false,
+     "wave": "sin",
+     "circle": "",
+     "cBar": false,
+     "modF": {
+      "force": 0.2,
+      "cntX": 0,
+      "cntY": 0.5,
+      "start": 0.5,
+      "abs": false,
+      "wave": "sin",
+      "circle": "",
+      "cBar": false,
+      "modF": null,
+      "modX": null,
+      "modY": null
+     },
+     "modX": null,
+     "modY": null
+    }
+   ]
+  },
+  "ratings": [
+   {
+    "stars": 3,
+    "at": "2017-06-04T18:03:16.000Z"
+   }
+  ],
+  "preview": "1484936744.jpg"
+ },
+ {
+  "legacyId": "1487605712",
+  "name": "Stehlampe",
+  "createdAt": "2017-02-20T15:48:32.000Z",
+  "params": {
+   "version": 1,
+   "height": 1500,
+   "radius": 200,
+   "border": 5,
+   "rot": 0,
+   "color": "#fcc43f",
+   "circles": [
+    {
+     "circle": {
+      "name": "Lampe",
+      "cnt": 1,
+      "rad": 0,
+      "rot": 0
+     },
+     "vase": {
+      "height": 0,
+      "radius": 0,
+      "radiusX": 0,
+      "radiusY": 0,
+      "border": 0,
+      "dome": 0,
+      "domeSteps": 1,
+      "rot": 0
+     },
+     "holes": {
+      "cntX": 40,
+      "cntY": 25,
+      "steps": 4,
+      "radX": 0.8,
+      "radY": 1,
+      "bRadX": 0.7,
+      "bRadY": 0.8,
+      "variety": 0.5
+     }
+    }
+   ],
+   "modulations": [
+    {
+     "type": "radius",
+     "force": 0.1,
+     "cntX": 0,
+     "cntY": 0.7,
+     "start": 0.2,
+     "abs": false,
+     "wave": "sin",
+     "circle": "Lampe",
+     "cBar": false,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    },
+    {
+     "type": "offsetX",
+     "force": 50,
+     "cntX": 1,
+     "cntY": 1,
+     "start": 0.55,
+     "abs": false,
+     "wave": "sin",
+     "circle": "",
+     "cBar": false,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    },
+    {
+     "type": "rot",
+     "force": 0.1,
+     "cntX": 0,
+     "cntY": 0.22,
+     "start": 0,
+     "abs": false,
+     "wave": "sin",
+     "circle": "",
+     "cBar": false,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    }
+   ]
+  },
+  "ratings": [],
+  "preview": "1487605712.jpg"
+ },
+ {
+  "legacyId": "1488530284",
+  "name": "Netzröhre",
+  "createdAt": "2017-03-03T08:38:04.000Z",
+  "params": {
+   "version": 1,
+   "height": 140,
+   "radius": 20,
+   "border": 1.6,
+   "rot": 0,
+   "color": "#0c5ec2",
+   "circles": [
+    {
+     "circle": {
+      "name": "cir_19802",
+      "cnt": 1,
+      "rad": 0,
+      "rot": 0
+     },
+     "vase": {
+      "height": 0,
+      "radius": 0,
+      "radiusX": 0,
+      "radiusY": 0,
+      "border": 0,
+      "dome": 0,
+      "domeSteps": 4,
+      "rot": 0
+     },
+     "holes": {
+      "cntX": 16,
+      "cntY": 12,
+      "steps": 4,
+      "radX": 0.8,
+      "radY": 1,
+      "bRadX": 0.8,
+      "bRadY": 0.85,
+      "variety": 0.5
+     }
+    }
+   ],
+   "modulations": [
+    {
+     "type": "radius",
+     "force": 0.1,
+     "cntX": 0,
+     "cntY": 2,
+     "start": -0.25,
+     "abs": false,
+     "wave": "sin",
+     "circle": "",
+     "cBar": false,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    },
+    {
+     "type": "radius",
+     "force": 0.3,
+     "cntX": 0,
+     "cntY": 0.5,
+     "start": 0,
+     "abs": false,
+     "wave": "sin",
+     "circle": "",
+     "cBar": false,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    },
+    {
+     "type": "radius",
+     "force": 0.1,
+     "cntX": 3,
+     "cntY": 1,
+     "start": -0.25,
+     "abs": false,
+     "wave": "sin",
+     "circle": "",
+     "cBar": false,
+     "modF": {
+      "force": 0.2,
+      "cntX": 0,
+      "cntY": 0.5,
+      "start": 0.5,
+      "abs": false,
+      "wave": "sin",
+      "circle": "",
+      "cBar": false,
+      "modF": null,
+      "modX": null,
+      "modY": null
+     },
+     "modX": null,
+     "modY": {
+      "force": 0.7,
+      "cntX": 0,
+      "cntY": 0.5,
+      "start": 0,
+      "abs": false,
+      "wave": "sin",
+      "circle": "",
+      "cBar": false,
+      "modF": null,
+      "modX": null,
+      "modY": null
+     }
+    },
+    {
+     "type": "radius",
+     "force": 0.1,
+     "cntX": 2,
+     "cntY": -0.5,
+     "start": 0.5,
+     "abs": false,
+     "wave": "sin",
+     "circle": "",
+     "cBar": false,
+     "modF": {
+      "force": 0.2,
+      "cntX": 0,
+      "cntY": 0.5,
+      "start": 0.5,
+      "abs": false,
+      "wave": "sin",
+      "circle": "",
+      "cBar": false,
+      "modF": null,
+      "modX": null,
+      "modY": null
+     },
+     "modX": null,
+     "modY": null
+    }
+   ]
+  },
+  "ratings": [],
+  "preview": "1488530284.jpg"
+ },
+ {
+  "legacyId": "1488530506",
+  "name": "Vase mit Bauch",
+  "createdAt": "2017-03-03T08:41:46.000Z",
+  "params": {
+   "version": 1,
+   "height": 100,
+   "radius": 20,
+   "border": 1.6,
+   "rot": 0,
+   "color": "#210046",
+   "circles": [
+    {
+     "circle": {
+      "name": "cir_10918",
+      "cnt": 1,
+      "rad": 0,
+      "rot": 0
+     },
+     "vase": {
+      "height": 0,
+      "radius": 0,
+      "radiusX": 0,
+      "radiusY": 0,
+      "border": 0,
+      "dome": 0,
+      "domeSteps": 4,
+      "rot": 0
+     },
+     "holes": {
+      "cntX": 20,
+      "cntY": 16,
+      "steps": 6,
+      "radX": 0.7,
+      "radY": 0,
+      "bRadX": 0.6,
+      "bRadY": 0,
+      "variety": 0
+     }
+    }
+   ],
+   "modulations": [
+    {
+     "type": "radius",
+     "force": 0.55,
+     "cntX": 0,
+     "cntY": 0.96,
+     "start": 0,
+     "abs": false,
+     "wave": "sin",
+     "circle": "",
+     "cBar": false,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    }
+   ]
+  },
+  "ratings": [],
+  "preview": "1488530506.jpg"
+ },
+ {
+  "legacyId": "1488530836",
+  "name": "Pentagon Schale",
+  "createdAt": "2017-03-03T08:47:16.000Z",
+  "params": {
+   "version": 1,
+   "height": 35,
+   "radius": 0.01,
+   "border": 1.6,
+   "rot": 0,
+   "color": "#009726",
+   "circles": [
+    {
+     "circle": {
+      "name": "cir_28150",
+      "cnt": 1,
+      "rad": 0,
+      "rot": 0
+     },
+     "vase": {
+      "height": 0,
+      "radius": 0,
+      "radiusX": 0,
+      "radiusY": 0,
+      "border": 0,
+      "dome": 0,
+      "domeSteps": 4,
+      "rot": 0
+     },
+     "holes": {
+      "cntX": 60,
+      "cntY": 36,
+      "steps": 6,
+      "radX": 0,
+      "radY": 0,
+      "bRadX": 0,
+      "bRadY": 0,
+      "variety": 0
+     }
+    }
+   ],
+   "modulations": [
+    {
+     "type": "radius",
+     "force": 3000,
+     "cntX": 0,
+     "cntY": 0.24,
+     "start": 0.05,
+     "abs": false,
+     "wave": "sin",
+     "circle": "",
+     "cBar": false,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    },
+    {
+     "type": "radius",
+     "force": -400,
+     "cntX": 2.5,
+     "cntY": 0,
+     "start": 0,
+     "abs": true,
+     "wave": "sin",
+     "circle": "",
+     "cBar": false,
+     "modF": {
+      "force": 1,
+      "cntX": 0,
+      "cntY": -0.4,
+      "start": -0.1,
+      "abs": false,
+      "wave": "sin",
+      "circle": "",
+      "cBar": false,
+      "modF": null,
+      "modX": null,
+      "modY": null
+     },
+     "modX": null,
+     "modY": null
+    }
+   ]
+  },
+  "ratings": [],
+  "preview": "1488530836.jpg"
+ },
+ {
+  "legacyId": "1488530985",
+  "name": "Kerze",
+  "createdAt": "2017-03-03T08:49:45.000Z",
+  "params": {
+   "version": 1,
+   "height": 100,
+   "radius": 8,
+   "border": 0.5,
+   "rot": 0,
+   "color": "#dfc055",
+   "circles": [
+    {
+     "circle": {
+      "name": "cir_29480",
+      "cnt": 1,
+      "rad": 0,
+      "rot": 0
+     },
+     "vase": {
+      "height": 0,
+      "radius": 0,
+      "radiusX": 0,
+      "radiusY": 0,
+      "border": 0,
+      "dome": 2,
+      "domeSteps": 7,
+      "rot": 0
+     },
+     "holes": {
+      "cntX": 100,
+      "cntY": 77,
+      "steps": 1,
+      "radX": 0.7,
+      "radY": 0,
+      "bRadX": 0.6,
+      "bRadY": 0,
+      "variety": 0
+     }
+    }
+   ],
+   "modulations": [
+    {
+     "type": "radius",
+     "force": 1,
+     "cntX": 0,
+     "cntY": 0.66,
+     "start": 0,
+     "abs": false,
+     "wave": "sin",
+     "circle": "",
+     "cBar": false,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    },
+    {
+     "type": "radius",
+     "force": 0.1,
+     "cntX": 6,
+     "cntY": 3,
+     "start": 0,
+     "abs": false,
+     "wave": "sin",
+     "circle": "",
+     "cBar": false,
+     "modF": {
+      "force": 1,
+      "cntX": 0,
+      "cntY": 1,
+      "start": -0.25,
+      "abs": false,
+      "wave": "sin",
+      "circle": "",
+      "cBar": false,
+      "modF": null,
+      "modX": null,
+      "modY": null
+     },
+     "modX": null,
+     "modY": null
+    }
+   ]
+  },
+  "ratings": [],
+  "preview": "1488530985.jpg"
+ },
+ {
+  "legacyId": "1488531074",
+  "name": "Herz Ausstechform",
+  "createdAt": "2017-03-03T08:51:14.000Z",
+  "params": {
+   "version": 1,
+   "height": 10,
+   "radius": 20,
+   "border": 1,
+   "rot": 0,
+   "color": "#fd44eb",
+   "circles": [
+    {
+     "circle": {
+      "name": "cir_7403",
+      "cnt": 1,
+      "rad": 0,
+      "rot": 0
+     },
+     "vase": {
+      "height": 0,
+      "radius": 0,
+      "radiusX": 0,
+      "radiusY": 0,
+      "border": 0,
+      "dome": 0,
+      "domeSteps": 4,
+      "rot": 0
+     },
+     "holes": {
+      "cntX": 42,
+      "cntY": 1,
+      "steps": 1,
+      "radX": 0,
+      "radY": 0,
+      "bRadX": 0,
+      "bRadY": 0,
+      "variety": 0
+     }
+    }
+   ],
+   "modulations": [
+    {
+     "type": "radius",
+     "force": 2,
+     "cntX": 0.5,
+     "cntY": 0,
+     "start": 0,
+     "abs": true,
+     "wave": "sin",
+     "circle": "",
+     "cBar": false,
+     "modF": {
+      "force": 1,
+      "cntX": 1,
+      "cntY": 0,
+      "start": 0.25,
+      "abs": false,
+      "wave": "sin",
+      "circle": "",
+      "cBar": false,
+      "modF": null,
+      "modX": null,
+      "modY": null
+     },
+     "modX": null,
+     "modY": null
+    },
+    {
+     "type": "radius",
+     "force": 0.85,
+     "cntX": 1,
+     "cntY": 0,
+     "start": -0.25,
+     "abs": false,
+     "wave": "sin",
+     "circle": "",
+     "cBar": false,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    },
+    {
+     "type": "radius",
+     "force": -1,
+     "cntX": 0.5,
+     "cntY": 0,
+     "start": -0.25,
+     "abs": true,
+     "wave": "sin",
+     "circle": "",
+     "cBar": false,
+     "modF": {
+      "force": 1,
+      "cntX": 1,
+      "cntY": 0,
+      "start": -0.25,
+      "abs": false,
+      "wave": "sin",
+      "circle": "",
+      "cBar": false,
+      "modF": null,
+      "modX": null,
+      "modY": null
+     },
+     "modX": null,
+     "modY": null
+    }
+   ]
+  },
+  "ratings": [],
+  "preview": "1488531074.jpg"
+ },
+ {
+  "legacyId": "1488555716",
+  "name": "Vierkant-Vase",
+  "createdAt": "2017-03-03T15:41:56.000Z",
+  "params": {
+   "version": 1,
+   "height": 100,
+   "radius": 20,
+   "border": 0.9,
+   "rot": 0,
+   "color": "#0080ff",
+   "circles": [
+    {
+     "circle": {
+      "name": "cir_456818859",
+      "cnt": 1,
+      "rad": 0,
+      "rot": 0.125
+     },
+     "vase": {
+      "height": 0,
+      "radius": 0,
+      "radiusX": 0,
+      "radiusY": 0,
+      "border": 0,
+      "dome": 0,
+      "domeSteps": 4,
+      "rot": 0
+     },
+     "holes": {
+      "cntX": 20,
+      "cntY": 10,
+      "steps": 1,
+      "radX": 0.7,
+      "radY": 0.45,
+      "bRadX": 0.6,
+      "bRadY": 0.5,
+      "variety": 0
+     }
+    }
+   ],
+   "modulations": [
+    {
+     "type": "radius",
+     "force": -0.25,
+     "cntX": 2,
+     "cntY": 0,
+     "start": 0,
+     "abs": true,
+     "wave": "sin",
+     "circle": "",
+     "cBar": false,
+     "modF": {
+      "force": 0.45,
+      "cntX": 0,
+      "cntY": -0.84,
+      "start": -0.5,
+      "abs": false,
+      "wave": "sin",
+      "circle": "",
+      "cBar": false,
+      "modF": null,
+      "modX": null,
+      "modY": null
+     },
+     "modX": null,
+     "modY": null
+    },
+    {
+     "type": "radius",
+     "force": -0.5,
+     "cntX": 0,
+     "cntY": -0.88,
+     "start": 0,
+     "abs": false,
+     "wave": "sin",
+     "circle": "",
+     "cBar": false,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    }
+   ]
+  },
+  "ratings": [],
+  "preview": "1488555716.jpg"
+ },
+ {
+  "legacyId": "1492593766",
+  "name": "Sinuslampe klein",
+  "createdAt": "2017-04-19T09:22:46.000Z",
+  "params": {
+   "version": 1,
+   "height": 100,
+   "radius": 2.6,
+   "border": 0,
+   "rot": 0,
+   "color": "#fef801",
+   "circles": [
+    {
+     "circle": {
+      "name": "Algen",
+      "cnt": 11,
+      "rad": 19,
+      "rot": 0
+     },
+     "vase": {
+      "height": 0,
+      "radius": 0,
+      "radiusX": 0,
+      "radiusY": 0,
+      "border": 0,
+      "dome": 3,
+      "domeSteps": 5,
+      "rot": 0
+     },
+     "holes": {
+      "cntX": 16,
+      "cntY": 30,
+      "steps": 1,
+      "radX": 0,
+      "radY": 0,
+      "bRadX": 0,
+      "bRadY": 0,
+      "variety": 0
+     }
+    }
+   ],
+   "modulations": [
+    {
+     "type": "radius",
+     "force": 0.5,
+     "cntX": 0,
+     "cntY": 0.55,
+     "start": 0.2,
+     "abs": false,
+     "wave": "sin",
+     "circle": "",
+     "cBar": false,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    },
+    {
+     "type": "offsetX",
+     "force": 11,
+     "cntX": 0,
+     "cntY": 1,
+     "start": 0.05,
+     "abs": false,
+     "wave": "sin",
+     "circle": "Algen",
+     "cBar": false,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    },
+    {
+     "type": "offsetY",
+     "force": 4,
+     "cntX": 0,
+     "cntY": 2,
+     "start": 0.25,
+     "abs": false,
+     "wave": "sin",
+     "circle": "Algen",
+     "cBar": false,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    }
+   ]
+  },
+  "ratings": [
+   {
+    "stars": 5,
+    "at": "2017-06-12T07:13:48.000Z"
+   },
+   {
+    "stars": 4,
+    "at": "2017-06-12T07:15:13.000Z"
+   },
+   {
+    "stars": 5,
+    "at": "2018-02-11T11:13:50.000Z"
+   }
+  ],
+  "preview": "1492593766.jpg"
+ },
+ {
+  "legacyId": "1496683753",
+  "name": "Sculpt-screw",
+  "createdAt": "2017-06-05T17:29:13.000Z",
+  "params": {
+   "version": 1,
+   "height": 100,
+   "radius": 20.1,
+   "border": 1.6,
+   "rot": 0,
+   "color": "#efc021",
+   "circles": [
+    {
+     "circle": {
+      "name": "C_22894",
+      "cnt": 1,
+      "rad": 0,
+      "rot": 0
+     },
+     "vase": {
+      "height": 0.25,
+      "radius": -0.15,
+      "radiusX": 1,
+      "radiusY": -0.05,
+      "border": 0,
+      "dome": 10,
+      "domeSteps": 4,
+      "rot": 0
+     },
+     "holes": {
+      "cntX": 20,
+      "cntY": 40,
+      "steps": 1,
+      "radX": 0,
+      "radY": 0,
+      "bRadX": 0,
+      "bRadY": 0,
+      "variety": 0
+     }
+    },
+    {
+     "circle": {
+      "name": "C_15047",
+      "cnt": 4,
+      "rad": 37,
+      "rot": 0
+     },
+     "vase": {
+      "height": -0.2,
+      "radius": 0,
+      "radiusX": -0.8,
+      "radiusY": 0.3,
+      "border": 0,
+      "dome": 20,
+      "domeSteps": 4,
+      "rot": 0
+     },
+     "holes": {
+      "cntX": 12,
+      "cntY": 16,
+      "steps": 1,
+      "radX": 0,
+      "radY": 0,
+      "bRadX": 0,
+      "bRadY": 0,
+      "variety": 0
+     }
+    }
+   ],
+   "modulations": [
+    {
+     "type": "radiusY",
+     "force": 1.45,
+     "cntX": 0,
+     "cntY": 0.52,
+     "start": 0,
+     "abs": false,
+     "wave": "sin",
+     "circle": "C_15047",
+     "cBar": false,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    },
+    {
+     "type": "offsetX",
+     "force": 15,
+     "cntX": 0,
+     "cntY": 0.38,
+     "start": 0,
+     "abs": false,
+     "wave": "sin",
+     "circle": "C_15047",
+     "cBar": false,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    },
+    {
+     "type": "rot",
+     "force": 0.15,
+     "cntX": 0,
+     "cntY": 1.44,
+     "start": 0,
+     "abs": false,
+     "wave": "sin",
+     "circle": "C_22894",
+     "cBar": false,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    }
+   ]
+  },
+  "ratings": [],
+  "preview": "1496683753.jpg"
+ },
+ {
+  "legacyId": "1496684253",
+  "name": "Netzröhre verschachtelt",
+  "createdAt": "2017-06-05T17:37:33.000Z",
+  "params": {
+   "version": 1,
+   "height": 140,
+   "radius": 20,
+   "border": 1.6,
+   "rot": 0,
+   "color": "#c609c6",
+   "circles": [
+    {
+     "circle": {
+      "name": "cir_19802",
+      "cnt": 1,
+      "rad": 0,
+      "rot": 0
+     },
+     "vase": {
+      "height": -0.05,
+      "radius": 0,
+      "radiusX": 0,
+      "radiusY": 0,
+      "border": 0,
+      "dome": 0,
+      "domeSteps": 4,
+      "rot": 0
+     },
+     "holes": {
+      "cntX": 16,
+      "cntY": 12,
+      "steps": 4,
+      "radX": 0.8,
+      "radY": 1,
+      "bRadX": 0.8,
+      "bRadY": 0.85,
+      "variety": 0.5
+     }
+    },
+    {
+     "circle": {
+      "name": "C_19284",
+      "cnt": 1,
+      "rad": 0,
+      "rot": 0
+     },
+     "vase": {
+      "height": 0,
+      "radius": -0.25,
+      "radiusX": 0,
+      "radiusY": 0,
+      "border": 0,
+      "dome": 0,
+      "domeSteps": 1,
+      "rot": 0
+     },
+     "holes": {
+      "cntX": 13,
+      "cntY": 12,
+      "steps": 4,
+      "radX": 0.8,
+      "radY": 1,
+      "bRadX": 0.8,
+      "bRadY": 0.85,
+      "variety": 0.5
+     }
+    },
+    {
+     "circle": {
+      "name": "C_19931",
+      "cnt": 1,
+      "rad": 0,
+      "rot": 0
+     },
+     "vase": {
+      "height": -0.1,
+      "radius": -0.55,
+      "radiusX": 0,
+      "radiusY": 0,
+      "border": 0,
+      "dome": 0,
+      "domeSteps": 1,
+      "rot": 0
+     },
+     "holes": {
+      "cntX": 12,
+      "cntY": 16,
+      "steps": 4,
+      "radX": 0.8,
+      "radY": 1,
+      "bRadX": 0.8,
+      "bRadY": 0.85,
+      "variety": 0.5
+     }
+    }
+   ],
+   "modulations": [
+    {
+     "type": "radius",
+     "force": 0.1,
+     "cntX": 0,
+     "cntY": 2,
+     "start": -0.25,
+     "abs": false,
+     "wave": "sin",
+     "circle": "",
+     "cBar": false,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    },
+    {
+     "type": "radius",
+     "force": 0.3,
+     "cntX": 0,
+     "cntY": 0.5,
+     "start": 0,
+     "abs": false,
+     "wave": "sin",
+     "circle": "",
+     "cBar": false,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    },
+    {
+     "type": "radius",
+     "force": 0.1,
+     "cntX": 3,
+     "cntY": 1,
+     "start": -0.25,
+     "abs": false,
+     "wave": "sin",
+     "circle": "",
+     "cBar": false,
+     "modF": {
+      "force": 0.2,
+      "cntX": 0,
+      "cntY": 0.5,
+      "start": 0.5,
+      "abs": false,
+      "wave": "sin",
+      "circle": "",
+      "cBar": false,
+      "modF": null,
+      "modX": null,
+      "modY": null
+     },
+     "modX": null,
+     "modY": {
+      "force": 0.7,
+      "cntX": 0,
+      "cntY": 0.5,
+      "start": 0,
+      "abs": false,
+      "wave": "sin",
+      "circle": "",
+      "cBar": false,
+      "modF": null,
+      "modX": null,
+      "modY": null
+     }
+    },
+    {
+     "type": "radius",
+     "force": 0.1,
+     "cntX": 2,
+     "cntY": -0.5,
+     "start": 0.5,
+     "abs": false,
+     "wave": "sin",
+     "circle": "",
+     "cBar": false,
+     "modF": {
+      "force": 0.2,
+      "cntX": 0,
+      "cntY": 0.5,
+      "start": 0.5,
+      "abs": false,
+      "wave": "sin",
+      "circle": "",
+      "cBar": false,
+      "modF": null,
+      "modX": null,
+      "modY": null
+     },
+     "modX": null,
+     "modY": null
+    }
+   ]
+  },
+  "ratings": [],
+  "preview": "1496684253.jpg"
+ },
+ {
+  "legacyId": "1496685849",
+  "name": "Tentakel groß",
+  "createdAt": "2017-06-05T18:04:09.000Z",
+  "params": {
+   "version": 1,
+   "height": 170,
+   "radius": 4,
+   "border": 1.6,
+   "rot": 0,
+   "color": "#047163",
+   "circles": [
+    {
+     "circle": {
+      "name": "1",
+      "cnt": 7,
+      "rad": 0,
+      "rot": 0
+     },
+     "vase": {
+      "height": 0.1,
+      "radius": 0,
+      "radiusX": 0,
+      "radiusY": 0,
+      "border": 0,
+      "dome": 5,
+      "domeSteps": 8,
+      "rot": 0
+     },
+     "holes": {
+      "cntX": 12,
+      "cntY": 52,
+      "steps": 1,
+      "radX": 0.7,
+      "radY": 0,
+      "bRadX": 0.6,
+      "bRadY": 0,
+      "variety": 0
+     }
+    }
+   ],
+   "modulations": [
+    {
+     "type": "radius",
+     "force": 0.6,
+     "cntX": 0,
+     "cntY": 0.46,
+     "start": 0.25,
+     "abs": false,
+     "wave": "sin",
+     "circle": "1",
+     "cBar": false,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    },
+    {
+     "type": "offsetX",
+     "force": 20,
+     "cntX": 0,
+     "cntY": 0.8,
+     "start": 0,
+     "abs": false,
+     "wave": "sin",
+     "circle": "1",
+     "cBar": false,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    },
+    {
+     "type": "offsetY",
+     "force": 15,
+     "cntX": 0,
+     "cntY": 0.8,
+     "start": 0,
+     "abs": false,
+     "wave": "cos",
+     "circle": "1",
+     "cBar": false,
+     "modF": {
+      "force": 2.3,
+      "cntX": 0,
+      "cntY": 0.42,
+      "start": 0.25,
+      "abs": false,
+      "wave": "sin",
+      "circle": "",
+      "cBar": false,
+      "modF": null,
+      "modX": null,
+      "modY": null
+     },
+     "modX": null,
+     "modY": null
+    }
+   ]
+  },
+  "ratings": [],
+  "preview": "1496685849.jpg"
+ },
+ {
+  "legacyId": "1496739913",
+  "name": "Sechskant-Vase",
+  "createdAt": "2017-06-06T09:05:13.000Z",
+  "params": {
+   "version": 1,
+   "height": 100,
+   "radius": 20,
+   "border": 0.9,
+   "rot": 0,
+   "color": "#f5920a",
+   "circles": [
+    {
+     "circle": {
+      "name": "cir_456818859",
+      "cnt": 1,
+      "rad": 0,
+      "rot": 0.125
+     },
+     "vase": {
+      "height": 0,
+      "radius": 0,
+      "radiusX": 0,
+      "radiusY": 0,
+      "border": 0,
+      "dome": 0,
+      "domeSteps": 4,
+      "rot": 0
+     },
+     "holes": {
+      "cntX": 24,
+      "cntY": 10,
+      "steps": 1,
+      "radX": 0.7,
+      "radY": 0.45,
+      "bRadX": 0.6,
+      "bRadY": 0.5,
+      "variety": 0
+     }
+    }
+   ],
+   "modulations": [
+    {
+     "type": "radius",
+     "force": -0.15,
+     "cntX": 3,
+     "cntY": 0,
+     "start": 0,
+     "abs": true,
+     "wave": "sin",
+     "circle": "",
+     "cBar": false,
+     "modF": {
+      "force": 0.5,
+      "cntX": 0,
+      "cntY": -0.84,
+      "start": -0.5,
+      "abs": false,
+      "wave": "sin",
+      "circle": "",
+      "cBar": false,
+      "modF": null,
+      "modX": null,
+      "modY": null
+     },
+     "modX": null,
+     "modY": null
+    },
+    {
+     "type": "radius",
+     "force": -0.5,
+     "cntX": 0,
+     "cntY": -0.92,
+     "start": 0,
+     "abs": false,
+     "wave": "sin",
+     "circle": "",
+     "cBar": false,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    }
+   ]
+  },
+  "ratings": [],
+  "preview": "1496739913.jpg"
+ },
+ {
+  "legacyId": "1496739938",
+  "name": "Tentakel klein",
+  "createdAt": "2017-06-06T09:05:38.000Z",
+  "params": {
+   "version": 1,
+   "height": 88,
+   "radius": 4,
+   "border": 1.6,
+   "rot": 0,
+   "color": "#05703e",
+   "circles": [
+    {
+     "circle": {
+      "name": "1",
+      "cnt": 6,
+      "rad": 0,
+      "rot": 0
+     },
+     "vase": {
+      "height": 0.1,
+      "radius": 0,
+      "radiusX": 0,
+      "radiusY": 0,
+      "border": 0,
+      "dome": 5,
+      "domeSteps": 8,
+      "rot": 0
+     },
+     "holes": {
+      "cntX": 12,
+      "cntY": 52,
+      "steps": 1,
+      "radX": 0.7,
+      "radY": 0,
+      "bRadX": 0.6,
+      "bRadY": 0,
+      "variety": 0
+     }
+    }
+   ],
+   "modulations": [
+    {
+     "type": "radius",
+     "force": 0.6,
+     "cntX": 0,
+     "cntY": 0.46,
+     "start": 0.25,
+     "abs": false,
+     "wave": "sin",
+     "circle": "1",
+     "cBar": false,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    },
+    {
+     "type": "offsetX",
+     "force": 15,
+     "cntX": 0,
+     "cntY": 0.8,
+     "start": 0,
+     "abs": false,
+     "wave": "sin",
+     "circle": "1",
+     "cBar": false,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    },
+    {
+     "type": "offsetY",
+     "force": 10,
+     "cntX": 0,
+     "cntY": 0.8,
+     "start": 0,
+     "abs": false,
+     "wave": "cos",
+     "circle": "1",
+     "cBar": false,
+     "modF": {
+      "force": 2,
+      "cntX": 0,
+      "cntY": 0.42,
+      "start": 0.25,
+      "abs": false,
+      "wave": "sin",
+      "circle": "",
+      "cBar": false,
+      "modF": null,
+      "modX": null,
+      "modY": null
+     },
+     "modX": null,
+     "modY": null
+    }
+   ]
+  },
+  "ratings": [
+   {
+    "stars": 5,
+    "at": "2017-06-10T06:56:33.000Z"
+   }
+  ],
+  "preview": "1496739938.jpg"
+ },
+ {
+  "legacyId": "1496749202",
+  "name": "Stiftebox",
+  "createdAt": "2017-06-06T11:40:02.000Z",
+  "params": {
+   "version": 1,
+   "height": 100,
+   "radius": 30.52,
+   "border": 0.9,
+   "rot": 0,
+   "color": "#a272f1",
+   "circles": [
+    {
+     "circle": {
+      "name": "cir_456818859",
+      "cnt": 1,
+      "rad": 0,
+      "rot": 0.125
+     },
+     "vase": {
+      "height": 0,
+      "radius": 0,
+      "radiusX": 0,
+      "radiusY": 0,
+      "border": 0,
+      "dome": 0,
+      "domeSteps": 4,
+      "rot": 0
+     },
+     "holes": {
+      "cntX": 16,
+      "cntY": 12,
+      "steps": 1,
+      "radX": 0,
+      "radY": 0,
+      "bRadX": 0,
+      "bRadY": 0,
+      "variety": 0
+     }
+    }
+   ],
+   "modulations": [
+    {
+     "type": "radius",
+     "force": 0.05,
+     "cntX": 0,
+     "cntY": 6,
+     "start": -0.25,
+     "abs": false,
+     "wave": "sin",
+     "circle": "",
+     "cBar": false,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    },
+    {
+     "type": "radius",
+     "force": 0.1,
+     "cntX": 8,
+     "cntY": 0,
+     "start": 0.1,
+     "abs": false,
+     "wave": "sin",
+     "circle": "",
+     "cBar": false,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    },
+    {
+     "type": "radius",
+     "force": -0.25,
+     "cntX": 2,
+     "cntY": 0,
+     "start": 0,
+     "abs": true,
+     "wave": "sin",
+     "circle": "",
+     "cBar": false,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    }
+   ]
+  },
+  "ratings": [],
+  "preview": "1496749202.jpg"
+ },
+ {
+  "legacyId": "1496749364",
+  "name": "Fünfstern-Lampe",
+  "createdAt": "2017-06-06T11:42:44.000Z",
+  "params": {
+   "version": 1,
+   "height": 120,
+   "radius": 24.79,
+   "border": 1,
+   "rot": 0,
+   "color": "#8000ff",
+   "circles": [
+    {
+     "circle": {
+      "name": "cir_758924306",
+      "cnt": 1,
+      "rad": 0,
+      "rot": 0
+     },
+     "vase": {
+      "height": 0,
+      "radius": 0,
+      "radiusX": 0,
+      "radiusY": 0,
+      "border": 0,
+      "dome": 0,
+      "domeSteps": 4,
+      "rot": 0
+     },
+     "holes": {
+      "cntX": 23,
+      "cntY": 17,
+      "steps": 5,
+      "radX": 0.75,
+      "radY": 0.95,
+      "bRadX": 0.75,
+      "bRadY": 0.75,
+      "variety": 0.6
+     }
+    }
+   ],
+   "modulations": [
+    {
+     "type": "radius",
+     "force": 0.1,
+     "cntX": 4,
+     "cntY": 1.42,
+     "start": 0,
+     "abs": false,
+     "wave": "sin",
+     "circle": "",
+     "cBar": false,
+     "modF": {
+      "force": 1,
+      "cntX": 0,
+      "cntY": 0.5,
+      "start": 0.2,
+      "abs": false,
+      "wave": "sin",
+      "circle": "",
+      "cBar": false,
+      "modF": null,
+      "modX": null,
+      "modY": null
+     },
+     "modX": null,
+     "modY": null
+    },
+    {
+     "type": "radius",
+     "force": 0.4,
+     "cntX": 0,
+     "cntY": 0.5,
+     "start": -0.1,
+     "abs": false,
+     "wave": "sin",
+     "circle": "",
+     "cBar": false,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    },
+    {
+     "type": "radius",
+     "force": -0.25,
+     "cntX": 2.5,
+     "cntY": -1.26,
+     "start": 0,
+     "abs": true,
+     "wave": "sin",
+     "circle": "",
+     "cBar": false,
+     "modF": {
+      "force": 1,
+      "cntX": 0,
+      "cntY": 0.5,
+      "start": -0.3,
+      "abs": false,
+      "wave": "sin",
+      "circle": "",
+      "cBar": false,
+      "modF": null,
+      "modX": null,
+      "modY": null
+     },
+     "modX": null,
+     "modY": null
+    }
+   ]
+  },
+  "ratings": [],
+  "preview": "1496749364.jpg"
+ },
+ {
+  "legacyId": "1496753621",
+  "name": "Seeigel",
+  "createdAt": "2017-06-06T12:53:41.000Z",
+  "params": {
+   "version": 1,
+   "height": 15,
+   "radius": 2,
+   "border": 1.6,
+   "rot": 0,
+   "color": "#864e02",
+   "circles": [
+    {
+     "circle": {
+      "name": "1",
+      "cnt": 1,
+      "rad": 0,
+      "rot": 0
+     },
+     "vase": {
+      "height": 0,
+      "radius": 0,
+      "radiusX": 0,
+      "radiusY": 0,
+      "border": 0,
+      "dome": 29,
+      "domeSteps": 8,
+      "rot": 0
+     },
+     "holes": {
+      "cntX": 20,
+      "cntY": 16,
+      "steps": 1,
+      "radX": 0.7,
+      "radY": 0,
+      "bRadX": 0.6,
+      "bRadY": 0,
+      "variety": 0
+     }
+    },
+    {
+     "circle": {
+      "name": "C_8673",
+      "cnt": 6,
+      "rad": 6,
+      "rot": 0.3
+     },
+     "vase": {
+      "height": 0,
+      "radius": 0,
+      "radiusX": 0,
+      "radiusY": 0,
+      "border": 0,
+      "dome": 28,
+      "domeSteps": 4,
+      "rot": 0
+     },
+     "holes": {
+      "cntX": 12,
+      "cntY": 16,
+      "steps": 1,
+      "radX": 0,
+      "radY": 0,
+      "bRadX": 0,
+      "bRadY": 0,
+      "variety": 0
+     }
+    },
+    {
+     "circle": {
+      "name": "C_30614",
+      "cnt": 12,
+      "rad": 12,
+      "rot": -0.1
+     },
+     "vase": {
+      "height": 0,
+      "radius": 0,
+      "radiusX": 0,
+      "radiusY": 0,
+      "border": 0,
+      "dome": 26,
+      "domeSteps": 4,
+      "rot": 0
+     },
+     "holes": {
+      "cntX": 12,
+      "cntY": 16,
+      "steps": 1,
+      "radX": 0,
+      "radY": 0,
+      "bRadX": 0,
+      "bRadY": 0,
+      "variety": 0
+     }
+    },
+    {
+     "circle": {
+      "name": "C_2662",
+      "cnt": 16,
+      "rad": 18,
+      "rot": 0.15
+     },
+     "vase": {
+      "height": -0.15,
+      "radius": 0,
+      "radiusX": 0,
+      "radiusY": 0,
+      "border": 0,
+      "dome": 23,
+      "domeSteps": 4,
+      "rot": 0
+     },
+     "holes": {
+      "cntX": 12,
+      "cntY": 16,
+      "steps": 1,
+      "radX": 0,
+      "radY": 0,
+      "bRadX": 0,
+      "bRadY": 0,
+      "variety": 0
+     }
+    },
+    {
+     "circle": {
+      "name": "C_7606",
+      "cnt": 24,
+      "rad": 24,
+      "rot": -0.2
+     },
+     "vase": {
+      "height": -0.35,
+      "radius": 0,
+      "radiusX": 0,
+      "radiusY": 0,
+      "border": 0,
+      "dome": 18,
+      "domeSteps": 4,
+      "rot": 0
+     },
+     "holes": {
+      "cntX": 12,
+      "cntY": 16,
+      "steps": 1,
+      "radX": 0,
+      "radY": 0,
+      "bRadX": 0,
+      "bRadY": 0,
+      "variety": 0
+     }
+    },
+    {
+     "circle": {
+      "name": "C_22479",
+      "cnt": 32,
+      "rad": 30,
+      "rot": 0.25
+     },
+     "vase": {
+      "height": -0.5,
+      "radius": 0,
+      "radiusX": 0,
+      "radiusY": 0,
+      "border": 0,
+      "dome": 10,
+      "domeSteps": 4,
+      "rot": 0
+     },
+     "holes": {
+      "cntX": 12,
+      "cntY": 16,
+      "steps": 1,
+      "radX": 0,
+      "radY": 0,
+      "bRadX": 0,
+      "bRadY": 0,
+      "variety": 0
+     }
+    }
+   ],
+   "modulations": [
+    {
+     "type": "offsetX",
+     "force": 4,
+     "cntX": 0,
+     "cntY": 0.14,
+     "start": -0.2,
+     "abs": false,
+     "wave": "sin",
+     "circle": "1",
+     "cBar": true,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    }
+   ]
+  },
+  "ratings": [],
+  "preview": "1496753621.jpg"
+ },
+ {
+  "legacyId": "1496754459",
+  "name": "Penta-Hepta-Symbiose versetzt",
+  "createdAt": "2017-06-06T13:07:39.000Z",
+  "params": {
+   "version": 1,
+   "height": 80,
+   "radius": 27.5,
+   "border": 0.9,
+   "rot": 0,
+   "color": "#ff8000",
+   "circles": [
+    {
+     "circle": {
+      "name": "cir_239438168",
+      "cnt": 1,
+      "rad": 0,
+      "rot": 0
+     },
+     "vase": {
+      "height": 0,
+      "radius": 0,
+      "radiusX": 0,
+      "radiusY": 0,
+      "border": 0,
+      "dome": 0,
+      "domeSteps": 4,
+      "rot": 0
+     },
+     "holes": {
+      "cntX": 25,
+      "cntY": 10,
+      "steps": 6,
+      "radX": 0.6,
+      "radY": 0.5,
+      "bRadX": 0.4,
+      "bRadY": 0.3,
+      "variety": 0.5
+     }
+    }
+   ],
+   "modulations": [
+    {
+     "type": "radius",
+     "force": -0.125,
+     "cntX": 2.5,
+     "cntY": 0.5,
+     "start": 0,
+     "abs": true,
+     "wave": "sin",
+     "circle": "",
+     "cBar": false,
+     "modF": {
+      "force": 1,
+      "cntX": 0,
+      "cntY": 0.5,
+      "start": -0.25,
+      "abs": false,
+      "wave": "sin",
+      "circle": "",
+      "cBar": false,
+      "modF": null,
+      "modX": null,
+      "modY": null
+     },
+     "modX": null,
+     "modY": null
+    },
+    {
+     "type": "radius",
+     "force": -0.12,
+     "cntX": 3.5,
+     "cntY": 0.5,
+     "start": 0.033,
+     "abs": true,
+     "wave": "sin",
+     "circle": "",
+     "cBar": false,
+     "modF": {
+      "force": 1,
+      "cntX": 0,
+      "cntY": 0.5,
+      "start": 0.25,
+      "abs": false,
+      "wave": "sin",
+      "circle": "",
+      "cBar": false,
+      "modF": null,
+      "modX": null,
+      "modY": null
+     },
+     "modX": null,
+     "modY": null
+    }
+   ]
+  },
+  "ratings": [],
+  "preview": "1496754459.jpg"
+ },
+ {
+  "legacyId": "1496837432",
+  "name": "Gartenzaun",
+  "createdAt": "2017-06-07T12:10:32.000Z",
+  "params": {
+   "version": 1,
+   "height": 140,
+   "radius": 5,
+   "border": 1.6,
+   "rot": 0,
+   "color": "#1603fc",
+   "circles": [
+    {
+     "circle": {
+      "name": "1",
+      "cnt": 7,
+      "rad": 0,
+      "rot": 0
+     },
+     "vase": {
+      "height": 0.15,
+      "radius": -0.35,
+      "radiusX": 0,
+      "radiusY": 0,
+      "border": 0,
+      "dome": 8,
+      "domeSteps": 4,
+      "rot": 0
+     },
+     "holes": {
+      "cntX": 6,
+      "cntY": 40,
+      "steps": 1,
+      "radX": 0.7,
+      "radY": 0,
+      "bRadX": 0.6,
+      "bRadY": 0,
+      "variety": 0
+     }
+    },
+    {
+     "circle": {
+      "name": "C_18525",
+      "cnt": 7,
+      "rad": 0,
+      "rot": 0
+     },
+     "vase": {
+      "height": 0.05,
+      "radius": -0.35,
+      "radiusX": 0,
+      "radiusY": 0,
+      "border": 0,
+      "dome": 8,
+      "domeSteps": 4,
+      "rot": 0
+     },
+     "holes": {
+      "cntX": 6,
+      "cntY": 40,
+      "steps": 1,
+      "radX": 0,
+      "radY": 0,
+      "bRadX": 0,
+      "bRadY": 0,
+      "variety": 0
+     }
+    }
+   ],
+   "modulations": [
+    {
+     "type": "radius",
+     "force": 0.4,
+     "cntX": 0,
+     "cntY": 0.62,
+     "start": 0.15,
+     "abs": false,
+     "wave": "sin",
+     "circle": "",
+     "cBar": false,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    },
+    {
+     "type": "offsetX",
+     "force": 30,
+     "cntX": 0,
+     "cntY": 1,
+     "start": 0,
+     "abs": false,
+     "wave": "cos",
+     "circle": "C_18525",
+     "cBar": false,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    },
+    {
+     "type": "offsetX",
+     "force": -30,
+     "cntX": 0,
+     "cntY": 1,
+     "start": 0,
+     "abs": false,
+     "wave": "cos",
+     "circle": "1",
+     "cBar": false,
+     "modF": {
+      "force": 0.65,
+      "cntX": 0,
+      "cntY": 0.48,
+      "start": 0.4,
+      "abs": false,
+      "wave": "sin",
+      "circle": "",
+      "cBar": false,
+      "modF": null,
+      "modX": null,
+      "modY": null
+     },
+     "modX": null,
+     "modY": null
+    },
+    {
+     "type": "offsetY",
+     "force": 30,
+     "cntX": 0,
+     "cntY": 1,
+     "start": 0,
+     "abs": false,
+     "wave": "sin",
+     "circle": "C_18525",
+     "cBar": false,
+     "modF": {
+      "force": 0.5,
+      "cntX": 0,
+      "cntY": 1,
+      "start": -0.5,
+      "abs": false,
+      "wave": "cos",
+      "circle": "",
+      "cBar": false,
+      "modF": null,
+      "modX": null,
+      "modY": null
+     },
+     "modX": null,
+     "modY": null
+    },
+    {
+     "type": "offsetY",
+     "force": 30,
+     "cntX": 0,
+     "cntY": 1,
+     "start": 0,
+     "abs": false,
+     "wave": "sin",
+     "circle": "1",
+     "cBar": false,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    }
+   ]
+  },
+  "ratings": [],
+  "preview": "1496837432.jpg"
+ },
+ {
+  "legacyId": "1496995467",
+  "name": "Seeigel",
+  "createdAt": "2017-06-09T08:04:27.000Z",
+  "params": {
+   "version": 1,
+   "height": 15,
+   "radius": 2,
+   "border": 1.6,
+   "rot": 0,
+   "color": "#864e02",
+   "circles": [
+    {
+     "circle": {
+      "name": "1",
+      "cnt": 1,
+      "rad": 0,
+      "rot": 0
+     },
+     "vase": {
+      "height": 0,
+      "radius": 0,
+      "radiusX": 0,
+      "radiusY": 0,
+      "border": 0,
+      "dome": 29,
+      "domeSteps": 8,
+      "rot": 0
+     },
+     "holes": {
+      "cntX": 20,
+      "cntY": 16,
+      "steps": 1,
+      "radX": 0.7,
+      "radY": 0,
+      "bRadX": 0.6,
+      "bRadY": 0,
+      "variety": 0
+     }
+    },
+    {
+     "circle": {
+      "name": "C_8673",
+      "cnt": 6,
+      "rad": 6,
+      "rot": 0.3
+     },
+     "vase": {
+      "height": 0,
+      "radius": 0,
+      "radiusX": 0,
+      "radiusY": 0,
+      "border": 0,
+      "dome": 28,
+      "domeSteps": 4,
+      "rot": 0
+     },
+     "holes": {
+      "cntX": 12,
+      "cntY": 16,
+      "steps": 1,
+      "radX": 0,
+      "radY": 0,
+      "bRadX": 0,
+      "bRadY": 0,
+      "variety": 0
+     }
+    },
+    {
+     "circle": {
+      "name": "C_30614",
+      "cnt": 12,
+      "rad": 12,
+      "rot": -0.1
+     },
+     "vase": {
+      "height": 0,
+      "radius": 0,
+      "radiusX": 0,
+      "radiusY": 0,
+      "border": 0,
+      "dome": 26,
+      "domeSteps": 4,
+      "rot": 0
+     },
+     "holes": {
+      "cntX": 12,
+      "cntY": 16,
+      "steps": 1,
+      "radX": 0,
+      "radY": 0,
+      "bRadX": 0,
+      "bRadY": 0,
+      "variety": 0
+     }
+    },
+    {
+     "circle": {
+      "name": "C_2662",
+      "cnt": 16,
+      "rad": 18,
+      "rot": 0.15
+     },
+     "vase": {
+      "height": -0.15,
+      "radius": 0,
+      "radiusX": 0,
+      "radiusY": 0,
+      "border": 0,
+      "dome": 23,
+      "domeSteps": 4,
+      "rot": 0
+     },
+     "holes": {
+      "cntX": 12,
+      "cntY": 16,
+      "steps": 1,
+      "radX": 0,
+      "radY": 0,
+      "bRadX": 0,
+      "bRadY": 0,
+      "variety": 0
+     }
+    },
+    {
+     "circle": {
+      "name": "C_7606",
+      "cnt": 24,
+      "rad": 24,
+      "rot": -0.2
+     },
+     "vase": {
+      "height": -0.35,
+      "radius": 0,
+      "radiusX": 0,
+      "radiusY": 0,
+      "border": 0,
+      "dome": 18,
+      "domeSteps": 4,
+      "rot": 0
+     },
+     "holes": {
+      "cntX": 12,
+      "cntY": 16,
+      "steps": 1,
+      "radX": 0,
+      "radY": 0,
+      "bRadX": 0,
+      "bRadY": 0,
+      "variety": 0
+     }
+    },
+    {
+     "circle": {
+      "name": "C_22479",
+      "cnt": 32,
+      "rad": 30,
+      "rot": 0.25
+     },
+     "vase": {
+      "height": -0.5,
+      "radius": 0,
+      "radiusX": 0,
+      "radiusY": 0,
+      "border": 0,
+      "dome": 10,
+      "domeSteps": 4,
+      "rot": 0
+     },
+     "holes": {
+      "cntX": 12,
+      "cntY": 16,
+      "steps": 1,
+      "radX": 0,
+      "radY": 0,
+      "bRadX": 0,
+      "bRadY": 0,
+      "variety": 0
+     }
+    }
+   ],
+   "modulations": [
+    {
+     "type": "radius",
+     "force": 0.3,
+     "cntX": 3,
+     "cntY": 0,
+     "start": 0,
+     "abs": false,
+     "wave": "sin",
+     "circle": "",
+     "cBar": false,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    },
+    {
+     "type": "offsetX",
+     "force": 4,
+     "cntX": 0,
+     "cntY": 0.14,
+     "start": -0.2,
+     "abs": false,
+     "wave": "sin",
+     "circle": "1",
+     "cBar": true,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    }
+   ]
+  },
+  "ratings": [],
+  "preview": "1496995467.jpg"
+ },
+ {
+  "legacyId": "1497532002",
+  "name": "Kelch",
+  "createdAt": "2017-06-15T13:06:42.000Z",
+  "params": {
+   "version": 1,
+   "height": 145,
+   "radius": 35,
+   "border": 1.6,
+   "rot": 0,
+   "color": "#e01fcd",
+   "circles": [
+    {
+     "circle": {
+      "name": "0",
+      "cnt": 1,
+      "rad": 0,
+      "rot": 0
+     },
+     "vase": {
+      "height": 0,
+      "radius": 0,
+      "radiusX": 0,
+      "radiusY": 0,
+      "border": 0,
+      "dome": 0,
+      "domeSteps": 3,
+      "rot": 0
+     },
+     "holes": {
+      "cntX": 20,
+      "cntY": 16,
+      "steps": 2,
+      "radX": 0.7,
+      "radY": 1,
+      "bRadX": 0.6,
+      "bRadY": 0.6,
+      "variety": 0.5
+     }
+    }
+   ],
+   "modulations": [
+    {
+     "type": "radius",
+     "force": 0.6,
+     "cntX": 0,
+     "cntY": 0.94,
+     "start": 0,
+     "abs": false,
+     "wave": "sin",
+     "circle": "",
+     "cBar": false,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    }
+   ]
+  },
+  "ratings": [],
+  "preview": "1497532002.jpg"
+ },
+ {
+  "legacyId": "1497535308",
+  "name": "Fächervase",
+  "createdAt": "2017-06-15T14:01:48.000Z",
+  "params": {
+   "version": 1,
+   "height": 195,
+   "radius": 17.88,
+   "border": 1,
+   "rot": 0,
+   "color": "#60cf1d",
+   "circles": [
+    {
+     "circle": {
+      "name": "cir_10918",
+      "cnt": 1,
+      "rad": 0,
+      "rot": 0
+     },
+     "vase": {
+      "height": 0,
+      "radius": 0,
+      "radiusX": 0,
+      "radiusY": 0,
+      "border": 0,
+      "dome": 0,
+      "domeSteps": 4,
+      "rot": 0
+     },
+     "holes": {
+      "cntX": 200,
+      "cntY": 16,
+      "steps": 6,
+      "radX": 0.7,
+      "radY": 0,
+      "bRadX": 0.6,
+      "bRadY": 0,
+      "variety": 0
+     }
+    }
+   ],
+   "modulations": [
+    {
+     "type": "radius",
+     "force": 0.35,
+     "cntX": 10,
+     "cntY": 0.08,
+     "start": 0,
+     "abs": true,
+     "wave": "cos",
+     "circle": "",
+     "cBar": false,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    },
+    {
+     "type": "radius",
+     "force": 0.6,
+     "cntX": 0,
+     "cntY": 0.96,
+     "start": 0,
+     "abs": false,
+     "wave": "sin",
+     "circle": "",
+     "cBar": false,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    },
+    {
+     "type": "rot",
+     "force": 0.2,
+     "cntX": 0,
+     "cntY": 0.76,
+     "start": 0,
+     "abs": false,
+     "wave": "sin",
+     "circle": "",
+     "cBar": false,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    }
+   ]
+  },
+  "ratings": [],
+  "preview": "1497535308.jpg"
+ },
+ {
+  "legacyId": "1497548962",
+  "name": "Tentakel large full",
+  "createdAt": "2017-06-15T17:49:22.000Z",
+  "params": {
+   "version": 1,
+   "height": 185,
+   "radius": 3,
+   "border": 0.8,
+   "rot": 0,
+   "color": "#0e0570",
+   "circles": [
+    {
+     "circle": {
+      "name": "1",
+      "cnt": 15,
+      "rad": 0,
+      "rot": 0
+     },
+     "vase": {
+      "height": 0.1,
+      "radius": 0,
+      "radiusX": 0,
+      "radiusY": 0,
+      "border": 0,
+      "dome": 5,
+      "domeSteps": 8,
+      "rot": 0
+     },
+     "holes": {
+      "cntX": 12,
+      "cntY": 52,
+      "steps": 1,
+      "radX": 0.7,
+      "radY": 0,
+      "bRadX": 0.6,
+      "bRadY": 0,
+      "variety": 0
+     }
+    }
+   ],
+   "modulations": [
+    {
+     "type": "radius",
+     "force": 0.6,
+     "cntX": 0,
+     "cntY": 0.46,
+     "start": 0.25,
+     "abs": false,
+     "wave": "sin",
+     "circle": "1",
+     "cBar": false,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    },
+    {
+     "type": "offsetX",
+     "force": 20,
+     "cntX": 0,
+     "cntY": 0.8,
+     "start": 0,
+     "abs": false,
+     "wave": "sin",
+     "circle": "1",
+     "cBar": false,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    },
+    {
+     "type": "offsetY",
+     "force": 15,
+     "cntX": 0,
+     "cntY": 0.8,
+     "start": 0,
+     "abs": false,
+     "wave": "cos",
+     "circle": "1",
+     "cBar": false,
+     "modF": {
+      "force": 2.3,
+      "cntX": 0,
+      "cntY": 0.42,
+      "start": 0.25,
+      "abs": false,
+      "wave": "sin",
+      "circle": "",
+      "cBar": false,
+      "modF": null,
+      "modX": null,
+      "modY": null
+     },
+     "modX": null,
+     "modY": null
+    }
+   ]
+  },
+  "ratings": [],
+  "preview": "1497548962.jpg"
+ },
+ {
+  "legacyId": "1498310465",
+  "name": "Sinuslampe klein",
+  "createdAt": "2017-06-24T13:21:05.000Z",
+  "params": {
+   "version": 1,
+   "height": 100,
+   "radius": 2.74,
+   "border": 0,
+   "rot": 0,
+   "color": "#43e0f1",
+   "circles": [
+    {
+     "circle": {
+      "name": "Algen",
+      "cnt": 11,
+      "rad": 29,
+      "rot": 0
+     },
+     "vase": {
+      "height": 0,
+      "radius": 0,
+      "radiusX": 0,
+      "radiusY": 0,
+      "border": 0,
+      "dome": 3,
+      "domeSteps": 5,
+      "rot": 0
+     },
+     "holes": {
+      "cntX": 16,
+      "cntY": 30,
+      "steps": 1,
+      "radX": 0,
+      "radY": 0,
+      "bRadX": 0,
+      "bRadY": 0,
+      "variety": 0
+     }
+    }
+   ],
+   "modulations": [
+    {
+     "type": "radius",
+     "force": 0.35,
+     "cntX": 0,
+     "cntY": 0.55,
+     "start": 0.2,
+     "abs": false,
+     "wave": "sin",
+     "circle": "",
+     "cBar": false,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    },
+    {
+     "type": "offsetX",
+     "force": 10.8,
+     "cntX": 0,
+     "cntY": 1.26,
+     "start": 0.05,
+     "abs": false,
+     "wave": "sin",
+     "circle": "Algen",
+     "cBar": false,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    },
+    {
+     "type": "offsetY",
+     "force": 3,
+     "cntX": 0,
+     "cntY": 2,
+     "start": 0.25,
+     "abs": false,
+     "wave": "sin",
+     "circle": "Algen",
+     "cBar": false,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    }
+   ]
+  },
+  "ratings": [],
+  "preview": "1498310465.jpg"
+ },
+ {
+  "legacyId": "1498325964",
+  "name": "Vase mit Bauch",
+  "createdAt": "2017-06-24T17:39:24.000Z",
+  "params": {
+   "version": 1,
+   "height": 10,
+   "radius": 23.76,
+   "border": 1.6,
+   "rot": 0,
+   "color": "#6b63cf",
+   "circles": [
+    {
+     "circle": {
+      "name": "cir_10918",
+      "cnt": 1,
+      "rad": 0,
+      "rot": 0
+     },
+     "vase": {
+      "height": 0,
+      "radius": 0,
+      "radiusX": 0,
+      "radiusY": 0,
+      "border": 0,
+      "dome": 14,
+      "domeSteps": 4,
+      "rot": 0
+     },
+     "holes": {
+      "cntX": 20,
+      "cntY": 16,
+      "steps": 1,
+      "radX": 0.7,
+      "radY": 0,
+      "bRadX": 0.6,
+      "bRadY": 0,
+      "variety": 0
+     }
+    }
+   ],
+   "modulations": []
+  },
+  "ratings": [],
+  "preview": "1498325964.jpg"
+ },
+ {
+  "legacyId": "1498326013",
+  "name": "Vase mit Bauch",
+  "createdAt": "2017-06-24T17:40:13.000Z",
+  "params": {
+   "version": 1,
+   "height": 91,
+   "radius": 16.81,
+   "border": 1.6,
+   "rot": 0,
+   "color": "#6b63cf",
+   "circles": [
+    {
+     "circle": {
+      "name": "cir_10918",
+      "cnt": 1,
+      "rad": 0,
+      "rot": 0
+     },
+     "vase": {
+      "height": 0,
+      "radius": 0,
+      "radiusX": 0,
+      "radiusY": 0,
+      "border": 0,
+      "dome": 0,
+      "domeSteps": 4,
+      "rot": 0
+     },
+     "holes": {
+      "cntX": 16,
+      "cntY": 16,
+      "steps": 1,
+      "radX": 0.7,
+      "radY": 0,
+      "bRadX": 0.6,
+      "bRadY": 0,
+      "variety": 0
+     }
+    }
+   ],
+   "modulations": [
+    {
+     "type": "radius",
+     "force": 0.65,
+     "cntX": 0,
+     "cntY": 0.32,
+     "start": -0.5,
+     "abs": false,
+     "wave": "sin",
+     "circle": "",
+     "cBar": false,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    }
+   ]
+  },
+  "ratings": [],
+  "preview": "1498326013.jpg"
+ },
+ {
+  "legacyId": "1498386102",
+  "name": "becher",
+  "createdAt": "2017-06-25T10:21:42.000Z",
+  "params": {
+   "version": 1,
+   "height": 69,
+   "radius": 27.04,
+   "border": 1.6,
+   "rot": 0,
+   "color": "#3ac413",
+   "circles": [
+    {
+     "circle": {
+      "name": "cir_10918",
+      "cnt": 1,
+      "rad": 0,
+      "rot": 0
+     },
+     "vase": {
+      "height": 0,
+      "radius": 0,
+      "radiusX": 0,
+      "radiusY": 0,
+      "border": 0,
+      "dome": 0,
+      "domeSteps": 1,
+      "rot": 0
+     },
+     "holes": {
+      "cntX": 64,
+      "cntY": 16,
+      "steps": 1,
+      "radX": 0.7,
+      "radY": 0,
+      "bRadX": 0.6,
+      "bRadY": 0,
+      "variety": 0
+     }
+    }
+   ],
+   "modulations": [
+    {
+     "type": "radius",
+     "force": -0.45,
+     "cntX": 2,
+     "cntY": 1.78,
+     "start": 0,
+     "abs": false,
+     "wave": "sin",
+     "circle": "",
+     "cBar": false,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    }
+   ]
+  },
+  "ratings": [],
+  "preview": "1498386102.jpg"
+ },
+ {
+  "legacyId": "1498400818",
+  "name": "Netzröhre",
+  "createdAt": "2017-06-25T14:26:58.000Z",
+  "params": {
+   "version": 1,
+   "height": 140,
+   "radius": 23.57,
+   "border": 4.8,
+   "rot": 0,
+   "color": "#0c5ec2",
+   "circles": [
+    {
+     "circle": {
+      "name": "cir_19802",
+      "cnt": 1,
+      "rad": 0,
+      "rot": 0
+     },
+     "vase": {
+      "height": 0,
+      "radius": 0,
+      "radiusX": 0,
+      "radiusY": 0,
+      "border": 0,
+      "dome": 9,
+      "domeSteps": 7,
+      "rot": 0
+     },
+     "holes": {
+      "cntX": 6,
+      "cntY": 4,
+      "steps": 4,
+      "radX": 0.8,
+      "radY": 1,
+      "bRadX": 0.8,
+      "bRadY": 0.6,
+      "variety": 0.1
+     }
+    }
+   ],
+   "modulations": [
+    {
+     "type": "radius",
+     "force": -0.8,
+     "cntX": 0,
+     "cntY": 0.92,
+     "start": -0.35,
+     "abs": false,
+     "wave": "sin",
+     "circle": "",
+     "cBar": false,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    },
+    {
+     "type": "radius",
+     "force": 1.05,
+     "cntX": 0,
+     "cntY": 0.5,
+     "start": 0,
+     "abs": false,
+     "wave": "sin",
+     "circle": "",
+     "cBar": false,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    },
+    {
+     "type": "radius",
+     "force": 0.1,
+     "cntX": 3,
+     "cntY": 1,
+     "start": -0.25,
+     "abs": false,
+     "wave": "sin",
+     "circle": "",
+     "cBar": false,
+     "modF": {
+      "force": 0.15,
+      "cntX": 0,
+      "cntY": 0.5,
+      "start": 0.5,
+      "abs": false,
+      "wave": "sin",
+      "circle": "",
+      "cBar": false,
+      "modF": null,
+      "modX": null,
+      "modY": null
+     },
+     "modX": null,
+     "modY": {
+      "force": 0.7,
+      "cntX": 0,
+      "cntY": 0.5,
+      "start": 0,
+      "abs": false,
+      "wave": "sin",
+      "circle": "",
+      "cBar": false,
+      "modF": null,
+      "modX": null,
+      "modY": null
+     }
+    },
+    {
+     "type": "radius",
+     "force": -0.15,
+     "cntX": 2,
+     "cntY": -0.5,
+     "start": 0.5,
+     "abs": false,
+     "wave": "cos",
+     "circle": "",
+     "cBar": false,
+     "modF": {
+      "force": 0.2,
+      "cntX": 0,
+      "cntY": 0.5,
+      "start": 0.5,
+      "abs": false,
+      "wave": "lin",
+      "circle": "",
+      "cBar": false,
+      "modF": null,
+      "modX": null,
+      "modY": null
+     },
+     "modX": null,
+     "modY": null
+    }
+   ]
+  },
+  "ratings": [],
+  "preview": "1498400818.jpg"
+ },
+ {
+  "legacyId": "1498408182",
+  "name": "Stiftebox",
+  "createdAt": "2017-06-25T16:29:42.000Z",
+  "params": {
+   "version": 1,
+   "height": 52,
+   "radius": 49.96,
+   "border": 1.2,
+   "rot": 0,
+   "color": "#a272f1",
+   "circles": [
+    {
+     "circle": {
+      "name": "cir_456818859",
+      "cnt": 3,
+      "rad": 37,
+      "rot": 0.25
+     },
+     "vase": {
+      "height": -0.15,
+      "radius": 0,
+      "radiusX": 0,
+      "radiusY": 0,
+      "border": 0,
+      "dome": 0,
+      "domeSteps": 4,
+      "rot": 0
+     },
+     "holes": {
+      "cntX": 22,
+      "cntY": 18,
+      "steps": 1,
+      "radX": 0,
+      "radY": 0,
+      "bRadX": 0,
+      "bRadY": 0,
+      "variety": 0
+     }
+    },
+    {
+     "circle": {
+      "name": "C_32513",
+      "cnt": 1,
+      "rad": 0,
+      "rot": 0
+     },
+     "vase": {
+      "height": 0,
+      "radius": 0,
+      "radiusX": 0,
+      "radiusY": 0,
+      "border": 0,
+      "dome": 10,
+      "domeSteps": 4,
+      "rot": 0
+     },
+     "holes": {
+      "cntX": 12,
+      "cntY": 16,
+      "steps": 1,
+      "radX": 0,
+      "radY": 0,
+      "bRadX": 0,
+      "bRadY": 0,
+      "variety": 0
+     }
+    }
+   ],
+   "modulations": []
+  },
+  "ratings": [],
+  "preview": "1498408182.jpg"
+ },
+ {
+  "legacyId": "1519243820",
+  "name": "Lotus",
+  "createdAt": "2018-02-21T20:10:20.000Z",
+  "params": {
+   "version": 1,
+   "height": 60,
+   "radius": 13.02,
+   "border": 0.9,
+   "rot": 0,
+   "color": "#006f00",
+   "circles": [
+    {
+     "circle": {
+      "name": "Knospe",
+      "cnt": 7,
+      "rad": 10,
+      "rot": 0.2
+     },
+     "vase": {
+      "height": -0.25,
+      "radius": -0.05,
+      "radiusX": -0.8,
+      "radiusY": -0.6,
+      "border": 0,
+      "dome": 6,
+      "domeSteps": 4,
+      "rot": 0
+     },
+     "holes": {
+      "cntX": 21,
+      "cntY": 16,
+      "steps": 1,
+      "radX": 0,
+      "radY": 0,
+      "bRadX": 0,
+      "bRadY": 0,
+      "variety": 0
+     }
+    },
+    {
+     "circle": {
+      "name": "Blätter_innen",
+      "cnt": 9,
+      "rad": 24,
+      "rot": 0
+     },
+     "vase": {
+      "height": -0.2,
+      "radius": -0.4,
+      "radiusX": -0.65,
+      "radiusY": -0.25,
+      "border": 0,
+      "dome": 10,
+      "domeSteps": 4,
+      "rot": 0
+     },
+     "holes": {
+      "cntX": 12,
+      "cntY": 16,
+      "steps": 1,
+      "radX": 0,
+      "radY": 0,
+      "bRadX": 0,
+      "bRadY": 0,
+      "variety": 0
+     }
+    },
+    {
+     "circle": {
+      "name": "Blätter_außen",
+      "cnt": 13,
+      "rad": 37,
+      "rot": 0
+     },
+     "vase": {
+      "height": -0.1,
+      "radius": -0.15,
+      "radiusX": -0.8,
+      "radiusY": -0.45,
+      "border": 0,
+      "dome": 10,
+      "domeSteps": 4,
+      "rot": 0
+     },
+     "holes": {
+      "cntX": 12,
+      "cntY": 16,
+      "steps": 1,
+      "radX": 0,
+      "radY": 0,
+      "bRadX": 0,
+      "bRadY": 0,
+      "variety": 0
+     }
+    },
+    {
+     "circle": {
+      "name": "C_10898",
+      "cnt": 1,
+      "rad": 0,
+      "rot": 0
+     },
+     "vase": {
+      "height": -0.5,
+      "radius": -0.4,
+      "radiusX": 0,
+      "radiusY": 0,
+      "border": 0,
+      "dome": 10,
+      "domeSteps": 4,
+      "rot": 0
+     },
+     "holes": {
+      "cntX": 12,
+      "cntY": 16,
+      "steps": 1,
+      "radX": 0,
+      "radY": 0,
+      "bRadX": 0,
+      "bRadY": 0,
+      "variety": 0
+     }
+    }
+   ],
+   "modulations": [
+    {
+     "type": "radius",
+     "force": 0.35,
+     "cntX": 0,
+     "cntY": 0.54,
+     "start": 0.15,
+     "abs": false,
+     "wave": "sin",
+     "circle": "C_10898",
+     "cBar": false,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    },
+    {
+     "type": "radius",
+     "force": 0.75,
+     "cntX": 0,
+     "cntY": 0.48,
+     "start": 0.1,
+     "abs": false,
+     "wave": "sin",
+     "circle": "C_10898",
+     "cBar": true,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    },
+    {
+     "type": "offsetX",
+     "force": 25,
+     "cntX": 0,
+     "cntY": 0.24,
+     "start": 0,
+     "abs": false,
+     "wave": "sin",
+     "circle": "C_10898",
+     "cBar": true,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    }
+   ]
+  },
+  "ratings": [],
+  "preview": "1519243820.jpg"
+ },
+ {
+  "legacyId": "1519243908",
+  "name": "Lotus",
+  "createdAt": "2018-02-21T20:11:48.000Z",
+  "params": {
+   "version": 1,
+   "height": 60,
+   "radius": 13.02,
+   "border": 0.9,
+   "rot": 0,
+   "color": "#006f00",
+   "circles": [
+    {
+     "circle": {
+      "name": "Knospe",
+      "cnt": 7,
+      "rad": 10,
+      "rot": 0.2
+     },
+     "vase": {
+      "height": -0.25,
+      "radius": -0.05,
+      "radiusX": -0.8,
+      "radiusY": -0.6,
+      "border": 0,
+      "dome": 6,
+      "domeSteps": 4,
+      "rot": 0
+     },
+     "holes": {
+      "cntX": 21,
+      "cntY": 16,
+      "steps": 1,
+      "radX": 0,
+      "radY": 0,
+      "bRadX": 0,
+      "bRadY": 0,
+      "variety": 0
+     }
+    },
+    {
+     "circle": {
+      "name": "Blätter_innen",
+      "cnt": 9,
+      "rad": 24,
+      "rot": 0
+     },
+     "vase": {
+      "height": -0.2,
+      "radius": -0.4,
+      "radiusX": -0.65,
+      "radiusY": -0.25,
+      "border": 0,
+      "dome": 10,
+      "domeSteps": 4,
+      "rot": 0
+     },
+     "holes": {
+      "cntX": 12,
+      "cntY": 16,
+      "steps": 1,
+      "radX": 0,
+      "radY": 0,
+      "bRadX": 0,
+      "bRadY": 0,
+      "variety": 0
+     }
+    },
+    {
+     "circle": {
+      "name": "Blätter_außen",
+      "cnt": 13,
+      "rad": 37,
+      "rot": 0
+     },
+     "vase": {
+      "height": -0.1,
+      "radius": -0.15,
+      "radiusX": -0.8,
+      "radiusY": -0.45,
+      "border": 0,
+      "dome": 10,
+      "domeSteps": 4,
+      "rot": 0
+     },
+     "holes": {
+      "cntX": 12,
+      "cntY": 16,
+      "steps": 1,
+      "radX": 0,
+      "radY": 0,
+      "bRadX": 0,
+      "bRadY": 0,
+      "variety": 0
+     }
+    },
+    {
+     "circle": {
+      "name": "C_10898",
+      "cnt": 1,
+      "rad": 0,
+      "rot": 0
+     },
+     "vase": {
+      "height": -0.5,
+      "radius": -0.4,
+      "radiusX": 0,
+      "radiusY": 0,
+      "border": 0,
+      "dome": 10,
+      "domeSteps": 4,
+      "rot": 0
+     },
+     "holes": {
+      "cntX": 12,
+      "cntY": 16,
+      "steps": 1,
+      "radX": 0,
+      "radY": 0,
+      "bRadX": 0,
+      "bRadY": 0,
+      "variety": 0
+     }
+    }
+   ],
+   "modulations": [
+    {
+     "type": "radius",
+     "force": 0.35,
+     "cntX": 0,
+     "cntY": 0.54,
+     "start": 0.15,
+     "abs": false,
+     "wave": "sin",
+     "circle": "C_10898",
+     "cBar": false,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    },
+    {
+     "type": "radius",
+     "force": 0.75,
+     "cntX": 0,
+     "cntY": 0.48,
+     "start": 0.1,
+     "abs": false,
+     "wave": "sin",
+     "circle": "C_10898",
+     "cBar": true,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    },
+    {
+     "type": "offsetX",
+     "force": 25,
+     "cntX": 0,
+     "cntY": 0.24,
+     "start": 0,
+     "abs": false,
+     "wave": "sin",
+     "circle": "C_10898",
+     "cBar": true,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    }
+   ]
+  },
+  "ratings": [],
+  "preview": "1519243908.jpg"
+ },
+ {
+  "legacyId": "1519243918",
+  "name": "Lotus2",
+  "createdAt": "2018-02-21T20:11:58.000Z",
+  "params": {
+   "version": 1,
+   "height": 60,
+   "radius": 13.02,
+   "border": 0.9,
+   "rot": 0,
+   "color": "#006f00",
+   "circles": [
+    {
+     "circle": {
+      "name": "Knospe",
+      "cnt": 7,
+      "rad": 10,
+      "rot": 0.2
+     },
+     "vase": {
+      "height": -0.25,
+      "radius": -0.05,
+      "radiusX": -0.8,
+      "radiusY": -0.6,
+      "border": 0,
+      "dome": 6,
+      "domeSteps": 4,
+      "rot": 0
+     },
+     "holes": {
+      "cntX": 21,
+      "cntY": 16,
+      "steps": 1,
+      "radX": 0,
+      "radY": 0,
+      "bRadX": 0,
+      "bRadY": 0,
+      "variety": 0
+     }
+    },
+    {
+     "circle": {
+      "name": "Blätter_innen",
+      "cnt": 9,
+      "rad": 24,
+      "rot": 0
+     },
+     "vase": {
+      "height": -0.2,
+      "radius": -0.4,
+      "radiusX": -0.65,
+      "radiusY": -0.25,
+      "border": 0,
+      "dome": 10,
+      "domeSteps": 4,
+      "rot": 0
+     },
+     "holes": {
+      "cntX": 12,
+      "cntY": 16,
+      "steps": 1,
+      "radX": 0,
+      "radY": 0,
+      "bRadX": 0,
+      "bRadY": 0,
+      "variety": 0
+     }
+    },
+    {
+     "circle": {
+      "name": "Blätter_außen",
+      "cnt": 13,
+      "rad": 37,
+      "rot": 0
+     },
+     "vase": {
+      "height": -0.1,
+      "radius": -0.15,
+      "radiusX": -0.8,
+      "radiusY": -0.45,
+      "border": 0,
+      "dome": 10,
+      "domeSteps": 4,
+      "rot": 0
+     },
+     "holes": {
+      "cntX": 12,
+      "cntY": 16,
+      "steps": 1,
+      "radX": 0,
+      "radY": 0,
+      "bRadX": 0,
+      "bRadY": 0,
+      "variety": 0
+     }
+    },
+    {
+     "circle": {
+      "name": "C_10898",
+      "cnt": 1,
+      "rad": 0,
+      "rot": 0
+     },
+     "vase": {
+      "height": -0.5,
+      "radius": -0.4,
+      "radiusX": 0,
+      "radiusY": 0,
+      "border": 0,
+      "dome": 10,
+      "domeSteps": 4,
+      "rot": 0
+     },
+     "holes": {
+      "cntX": 12,
+      "cntY": 16,
+      "steps": 1,
+      "radX": 0,
+      "radY": 0,
+      "bRadX": 0,
+      "bRadY": 0,
+      "variety": 0
+     }
+    }
+   ],
+   "modulations": [
+    {
+     "type": "radius",
+     "force": 0.35,
+     "cntX": 0,
+     "cntY": 0.54,
+     "start": 0.15,
+     "abs": false,
+     "wave": "sin",
+     "circle": "C_10898",
+     "cBar": false,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    },
+    {
+     "type": "radius",
+     "force": 0.75,
+     "cntX": 0,
+     "cntY": 0.48,
+     "start": 0.1,
+     "abs": false,
+     "wave": "sin",
+     "circle": "C_10898",
+     "cBar": true,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    },
+    {
+     "type": "offsetX",
+     "force": 25,
+     "cntX": 0,
+     "cntY": 0.24,
+     "start": 0,
+     "abs": false,
+     "wave": "sin",
+     "circle": "C_10898",
+     "cBar": true,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    }
+   ]
+  },
+  "ratings": [],
+  "preview": "1519243918.jpg"
+ },
+ {
+  "legacyId": "1532746911",
+  "name": "Stab Vase",
+  "createdAt": "2018-07-28T03:01:51.000Z",
+  "params": {
+   "version": 1,
+   "height": 140,
+   "radius": 6,
+   "border": 1.6,
+   "rot": 0,
+   "color": "#00ffff",
+   "circles": [
+    {
+     "circle": {
+      "name": "0",
+      "cnt": 13,
+      "rad": 32,
+      "rot": 0
+     },
+     "vase": {
+      "height": 0.15,
+      "radius": -0.35,
+      "radiusX": 0,
+      "radiusY": 0,
+      "border": 0,
+      "dome": 8,
+      "domeSteps": 4,
+      "rot": 0
+     },
+     "holes": {
+      "cntX": 11,
+      "cntY": 40,
+      "steps": 1,
+      "radX": 0.7,
+      "radY": 0,
+      "bRadX": 0.6,
+      "bRadY": 0,
+      "variety": 0
+     }
+    }
+   ],
+   "modulations": [
+    {
+     "type": "radius",
+     "force": 0.65,
+     "cntX": 0,
+     "cntY": 0.62,
+     "start": 0.15,
+     "abs": false,
+     "wave": "sin",
+     "circle": "",
+     "cBar": false,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    },
+    {
+     "type": "offsetX",
+     "force": 20,
+     "cntX": 0,
+     "cntY": 1.02,
+     "start": 0,
+     "abs": false,
+     "wave": "sin",
+     "circle": "",
+     "cBar": false,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    }
+   ]
+  },
+  "ratings": [],
+  "preview": "1532746911.jpg"
+ },
+ {
+  "legacyId": "1532747012",
+  "name": "Stab Vase",
+  "createdAt": "2018-07-28T03:03:32.000Z",
+  "params": {
+   "version": 1,
+   "height": 140,
+   "radius": 6,
+   "border": 1.6,
+   "rot": 0,
+   "color": "#00ffff",
+   "circles": [
+    {
+     "circle": {
+      "name": "0",
+      "cnt": 13,
+      "rad": 32,
+      "rot": 0
+     },
+     "vase": {
+      "height": 0.15,
+      "radius": -0.35,
+      "radiusX": 0,
+      "radiusY": 0,
+      "border": 0,
+      "dome": 8,
+      "domeSteps": 4,
+      "rot": 0
+     },
+     "holes": {
+      "cntX": 11,
+      "cntY": 40,
+      "steps": 1,
+      "radX": 0.7,
+      "radY": 0,
+      "bRadX": 0.6,
+      "bRadY": 0,
+      "variety": 0
+     }
+    }
+   ],
+   "modulations": [
+    {
+     "type": "radius",
+     "force": 0.65,
+     "cntX": 0,
+     "cntY": 0.62,
+     "start": 0.15,
+     "abs": false,
+     "wave": "sin",
+     "circle": "",
+     "cBar": false,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    },
+    {
+     "type": "offsetX",
+     "force": 20,
+     "cntX": 0,
+     "cntY": 1.02,
+     "start": 0,
+     "abs": false,
+     "wave": "sin",
+     "circle": "",
+     "cBar": false,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    }
+   ]
+  },
+  "ratings": [],
+  "preview": "1532747012.jpg"
+ },
+ {
+  "legacyId": "1564083165",
+  "name": "Stiftebox2",
+  "createdAt": "2019-07-25T19:32:45.000Z",
+  "params": {
+   "version": 1,
+   "height": 100,
+   "radius": 30.52,
+   "border": 0.9,
+   "rot": 0,
+   "color": "#a272f1",
+   "circles": [
+    {
+     "circle": {
+      "name": "cir_456818859",
+      "cnt": 1,
+      "rad": 0,
+      "rot": 0.125
+     },
+     "vase": {
+      "height": 0,
+      "radius": 0,
+      "radiusX": 0,
+      "radiusY": 0,
+      "border": 0,
+      "dome": 0,
+      "domeSteps": 4,
+      "rot": 0
+     },
+     "holes": {
+      "cntX": 16,
+      "cntY": 12,
+      "steps": 1,
+      "radX": 0,
+      "radY": 0,
+      "bRadX": 0,
+      "bRadY": 0,
+      "variety": 0
+     }
+    }
+   ],
+   "modulations": [
+    {
+     "type": "radius",
+     "force": 0,
+     "cntX": 0,
+     "cntY": 7.7,
+     "start": -0.25,
+     "abs": false,
+     "wave": "sin",
+     "circle": "",
+     "cBar": false,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    },
+    {
+     "type": "radius",
+     "force": -0.1,
+     "cntX": 8,
+     "cntY": 0,
+     "start": 0.1,
+     "abs": false,
+     "wave": "sin",
+     "circle": "",
+     "cBar": false,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    },
+    {
+     "type": "radius",
+     "force": -0.4,
+     "cntX": 10,
+     "cntY": 1.22,
+     "start": -0.15,
+     "abs": true,
+     "wave": "sin",
+     "circle": "",
+     "cBar": false,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    }
+   ]
+  },
+  "ratings": [],
+  "preview": "1564083165.jpg"
+ },
+ {
+  "legacyId": "1564083178",
+  "name": "Netzröhre verschachtelt",
+  "createdAt": "2019-07-25T19:32:58.000Z",
+  "params": {
+   "version": 1,
+   "height": 140,
+   "radius": 20,
+   "border": 1.6,
+   "rot": 0,
+   "color": "#c609c6",
+   "circles": [
+    {
+     "circle": {
+      "name": "cir_19802",
+      "cnt": 1,
+      "rad": 0,
+      "rot": 0
+     },
+     "vase": {
+      "height": -0.05,
+      "radius": 0,
+      "radiusX": 0,
+      "radiusY": 0,
+      "border": 0,
+      "dome": 0,
+      "domeSteps": 4,
+      "rot": 0
+     },
+     "holes": {
+      "cntX": 16,
+      "cntY": 12,
+      "steps": 4,
+      "radX": 0.8,
+      "radY": 1,
+      "bRadX": 0.8,
+      "bRadY": 0.85,
+      "variety": 0.5
+     }
+    },
+    {
+     "circle": {
+      "name": "C_19284",
+      "cnt": 1,
+      "rad": 0,
+      "rot": 0
+     },
+     "vase": {
+      "height": 0,
+      "radius": -0.25,
+      "radiusX": 0,
+      "radiusY": 0,
+      "border": 0,
+      "dome": 0,
+      "domeSteps": 1,
+      "rot": 0
+     },
+     "holes": {
+      "cntX": 13,
+      "cntY": 12,
+      "steps": 4,
+      "radX": 0.8,
+      "radY": 1,
+      "bRadX": 0.8,
+      "bRadY": 0.85,
+      "variety": 0.5
+     }
+    },
+    {
+     "circle": {
+      "name": "C_19931",
+      "cnt": 1,
+      "rad": 0,
+      "rot": 0
+     },
+     "vase": {
+      "height": -0.1,
+      "radius": -0.55,
+      "radiusX": 0,
+      "radiusY": 0,
+      "border": 0,
+      "dome": 0,
+      "domeSteps": 1,
+      "rot": 0
+     },
+     "holes": {
+      "cntX": 12,
+      "cntY": 16,
+      "steps": 4,
+      "radX": 0.8,
+      "radY": 1,
+      "bRadX": 0.8,
+      "bRadY": 0.85,
+      "variety": 0.5
+     }
+    }
+   ],
+   "modulations": [
+    {
+     "type": "radius",
+     "force": 0.1,
+     "cntX": 0,
+     "cntY": 2,
+     "start": -0.25,
+     "abs": false,
+     "wave": "sin",
+     "circle": "",
+     "cBar": false,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    },
+    {
+     "type": "radius",
+     "force": 0.3,
+     "cntX": 0,
+     "cntY": 0.5,
+     "start": 0,
+     "abs": false,
+     "wave": "sin",
+     "circle": "",
+     "cBar": false,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    },
+    {
+     "type": "radius",
+     "force": 0.1,
+     "cntX": 3,
+     "cntY": 1,
+     "start": -0.25,
+     "abs": false,
+     "wave": "sin",
+     "circle": "",
+     "cBar": false,
+     "modF": {
+      "force": 0.2,
+      "cntX": 0,
+      "cntY": 0.5,
+      "start": 0.5,
+      "abs": false,
+      "wave": "sin",
+      "circle": "",
+      "cBar": false,
+      "modF": null,
+      "modX": null,
+      "modY": null
+     },
+     "modX": null,
+     "modY": {
+      "force": 0.7,
+      "cntX": 0,
+      "cntY": 0.5,
+      "start": 0,
+      "abs": false,
+      "wave": "sin",
+      "circle": "",
+      "cBar": false,
+      "modF": null,
+      "modX": null,
+      "modY": null
+     }
+    },
+    {
+     "type": "radius",
+     "force": 0.1,
+     "cntX": 2,
+     "cntY": -0.5,
+     "start": 0.5,
+     "abs": false,
+     "wave": "sin",
+     "circle": "",
+     "cBar": false,
+     "modF": {
+      "force": 0.2,
+      "cntX": 0,
+      "cntY": 0.5,
+      "start": 0.5,
+      "abs": false,
+      "wave": "sin",
+      "circle": "",
+      "cBar": false,
+      "modF": null,
+      "modX": null,
+      "modY": null
+     },
+     "modX": null,
+     "modY": null
+    }
+   ]
+  },
+  "ratings": [],
+  "preview": "1564083178.jpg"
+ },
+ {
+  "legacyId": "1564684262",
+  "name": "Nebelkammer-Gehaeuse",
+  "createdAt": "2019-08-01T18:31:02.000Z",
+  "params": {
+   "version": 1,
+   "height": 130,
+   "radius": 60,
+   "border": 0.9,
+   "rot": 0,
+   "color": "#25c0fc",
+   "circles": [
+    {
+     "circle": {
+      "name": "cir_456818859",
+      "cnt": 1,
+      "rad": 0,
+      "rot": 0.125
+     },
+     "vase": {
+      "height": 0,
+      "radius": 0,
+      "radiusX": 0,
+      "radiusY": 0,
+      "border": 0,
+      "dome": 0,
+      "domeSteps": 4,
+      "rot": 0
+     },
+     "holes": {
+      "cntX": 25,
+      "cntY": 11,
+      "steps": 5,
+      "radX": 0.85,
+      "radY": 0.9,
+      "bRadX": 0.7,
+      "bRadY": 0.7,
+      "variety": 0.5
+     }
+    }
+   ],
+   "modulations": [
+    {
+     "type": "radius",
+     "force": -0.15,
+     "cntX": 2,
+     "cntY": 0,
+     "start": 0,
+     "abs": true,
+     "wave": "sin",
+     "circle": "",
+     "cBar": false,
+     "modF": {
+      "force": -0.45,
+      "cntX": 0,
+      "cntY": 0.68,
+      "start": 0.2,
+      "abs": false,
+      "wave": "sin",
+      "circle": "",
+      "cBar": false,
+      "modF": null,
+      "modX": null,
+      "modY": null
+     },
+     "modX": null,
+     "modY": null
+    },
+    {
+     "type": "radius",
+     "force": 0.15,
+     "cntX": 0,
+     "cntY": -0.2,
+     "start": 0.05,
+     "abs": false,
+     "wave": "sin",
+     "circle": "",
+     "cBar": false,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    },
+    {
+     "type": "rot",
+     "force": -0.5,
+     "cntX": 0,
+     "cntY": 0.02,
+     "start": 0,
+     "abs": false,
+     "wave": "sin",
+     "circle": "",
+     "cBar": false,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    }
+   ]
+  },
+  "ratings": [],
+  "preview": "1564684262.jpg"
+ },
+ {
+  "legacyId": "1564686064",
+  "name": "Nebelkammer-Gehaeuse-V2",
+  "createdAt": "2019-08-01T19:01:04.000Z",
+  "params": {
+   "version": 1,
+   "height": 130,
+   "radius": 65,
+   "border": 0.9,
+   "rot": 0,
+   "color": "#25c0fc",
+   "circles": [
+    {
+     "circle": {
+      "name": "cir_456818859",
+      "cnt": 1,
+      "rad": 0,
+      "rot": 0.125
+     },
+     "vase": {
+      "height": 0,
+      "radius": 0,
+      "radiusX": 0,
+      "radiusY": 0,
+      "border": 0,
+      "dome": 0,
+      "domeSteps": 4,
+      "rot": 0
+     },
+     "holes": {
+      "cntX": 25,
+      "cntY": 11,
+      "steps": 5,
+      "radX": 0.85,
+      "radY": 0.9,
+      "bRadX": 0.7,
+      "bRadY": 0.7,
+      "variety": 0.5
+     }
+    }
+   ],
+   "modulations": [
+    {
+     "type": "radius",
+     "force": -0.15,
+     "cntX": 2,
+     "cntY": 0,
+     "start": -0.1,
+     "abs": true,
+     "wave": "sin",
+     "circle": "",
+     "cBar": false,
+     "modF": {
+      "force": 0.5,
+      "cntX": 0,
+      "cntY": 0.72,
+      "start": -0.35,
+      "abs": false,
+      "wave": "sin",
+      "circle": "",
+      "cBar": false,
+      "modF": null,
+      "modX": null,
+      "modY": null
+     },
+     "modX": null,
+     "modY": null
+    },
+    {
+     "type": "radius",
+     "force": -0.05,
+     "cntX": 0,
+     "cntY": -0.2,
+     "start": 0.05,
+     "abs": false,
+     "wave": "sin",
+     "circle": "",
+     "cBar": false,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    },
+    {
+     "type": "rot",
+     "force": -0.5,
+     "cntX": 0,
+     "cntY": 0.02,
+     "start": 0,
+     "abs": false,
+     "wave": "sin",
+     "circle": "",
+     "cBar": false,
+     "modF": null,
+     "modX": null,
+     "modY": null
+    }
+   ]
+  },
+  "ratings": [],
+  "preview": "1564686064.jpg"
+ }
+]

@@ -1,0 +1,9 @@
+@import "tailwindcss";
+@source "./**/*.{tsx,ts}";
+@source "../../../veit-framework/packages/react-controls/src";
+@source "../../../veit-framework/packages/react-dialog/src";
+@source "../../../veit-framework/packages/react-auth/src";
+@source "../../../veit-framework/packages/react-account/src";
+@source "../../../veit-framework/packages/react-app-settings/src";
+@import "@veit/react-controls/theme.css";
+@import "./brand.css";

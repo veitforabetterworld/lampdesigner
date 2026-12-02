@@ -1,0 +1,7 @@
+* text=auto
+*.sh text eol=lf
+*.png binary
+*.jpg binary
+*.stl binary
+# Migrationen: der Runner bildet den Hash über die Datei, also überall dieselben Zeilenenden
+apps/api/drizzle/** text eol=lf

@@ -1,0 +1,48 @@
+/*
+ * Eigenes Theme des Lampdesigners auf dem Theme-System des Frameworks (@veit/react-controls/theme.css): warmes
+ * Lampenlicht. Dunkel ist Standard (:root), hell über data-theme="light" (src/theme.ts folgt der Systemeinstellung
+ * oder der Wahl im Kopf). Nur Variablen, keine Regeln (scripts/no-custom-css.mjs --allow-css brand.css).
+ *
+ * --stage: Hintergrund hinter Lampen (3D-Ansicht, Vorschaubilder), in beiden Themes dunkel wie ein Schaufenster,
+ * damit Licht und Farbe der Lampen wirken und die alten Vorschaubilder (schwarzer Grund) passen.
+ */
+:root {
+  --background: #16120f;
+  --foreground: #f4ede3;
+  --primary: #f2b45c;
+  --primary-foreground: #1d1408;
+  --muted: rgba(255, 236, 210, 0.07);
+  --muted-foreground: #ab9f90;
+  --border: rgba(255, 232, 204, 0.1);
+  --destructive: #f08a7a;
+  --destructive-foreground: #1d1408;
+  --card: #1f1a16;
+  --ring: #f2b45c;
+  --warning: #e0a43a;
+  --warning-foreground: #f6d28f;
+  --info: #8fc1d6;
+  --success: #9ccf8a;
+  --radius: 0.875rem;
+  --stage: #0e0b09;
+  --stage-line: rgba(255, 232, 204, 0.12);
+}
+
+[data-theme="light"] {
+  --background: #f6f1e9;
+  --foreground: #29211b;
+  --primary: #a9561b;
+  --primary-foreground: #fffaf3;
+  --muted: #ede4d7;
+  --muted-foreground: #776a5d;
+  --border: rgba(60, 40, 20, 0.12);
+  --destructive: #c2412d;
+  --destructive-foreground: #ffffff;
+  --card: #fffcf7;
+  --ring: #a9561b;
+  --warning: #b7791f;
+  --warning-foreground: #7a4d0c;
+  --info: #2f7895;
+  --success: #3f7d2c;
+  --stage: #1a1512;
+  --stage-line: rgba(255, 232, 204, 0.14);
+}

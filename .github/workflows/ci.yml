@@ -1,0 +1,117 @@
+name: CI
+
+on:
+  push:
+    branches: [development, deploy, 'feature/**']
+  pull_request:
+
+# Auf development und deploy muss veit-framework auf origin/development zeigen. Sonst gilt der Branch aus .gitmodules
+# (Ausnahme feature/* für gekoppelte Framework-Änderungen, scripts/check-submodule-pins.mjs).
+env:
+  VEIT_FRAMEWORK_PIN_BRANCH: ${{ github.event_name == 'push' && (github.ref_name == 'development' || github.ref_name == 'deploy') && 'development' || '' }}
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: lampdesigner
+          POSTGRES_PASSWORD: lampdesigner
+          POSTGRES_DB: lampdesigner_test
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U lampdesigner" --health-interval 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Toolchain (pnpm 10, Node 22, Vite 8, TypeScript 5.9)
+        run: pnpm check:toolchain
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build:deps
+      - name: Typecheck (mit no-custom-css, i18n, Seitengröße, Sheets)
+        run: pnpm typecheck
+      - name: Lint
+        run: pnpm lint
+      - name: Build (mit react-singleton)
+        run: pnpm build
+      - name: drizzle-Schema und Migrationen stimmen überein
+        run: |
+          pnpm --filter @lampdesigner/api db:generate
+          git status --porcelain apps/api/drizzle
+          test -z "$(git status --porcelain apps/api/drizzle)"
+      - name: Tests (Geometrie, Altbestand, API-Verträge gegen Postgres)
+        env:
+          DATABASE_URL: postgres://lampdesigner:lampdesigner@localhost:5432/lampdesigner_test
+        run: pnpm test
+      - name: Submodul-Pin
+        run: pnpm check:submodules
+      - name: Geheimnisse
+        run: pnpm check:secrets
+      - name: Audit
+        run: pnpm check:audit
+
+  # Migrationen mit veit-db-migrate: frische Datenbank, erster Nutzer aus ADMIN_EMAIL, Altbestand, zweiter Lauf leer.
+  migrate:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: postgres
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U postgres" --health-interval 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build:deps
+      - run: pnpm --filter @lampdesigner/api build
+      - name: Migrationen (ohne Admin, frisch, zweiter Lauf)
+        env:
+          PGURL: postgresql://postgres:postgres@127.0.0.1:5432
+        run: bash scripts/ci/test-migrations.sh
+
+  # Echter Durchlauf von release.sh mit deploy/release.conf (Archiv, pnpm install --prod, Migration, pm2, Health,
+  # Bindung 127.0.0.1, Schlüssel-Datei, WEB_ROOT, STL, Rollback). PostgreSQL 16 passt zu pg_dump auf dem Runner.
+  release:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: lampdesigner_release_ci
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U postgres -d lampdesigner_release_ci" --health-interval 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build:deps && pnpm build
+      - run: npm install -g pm2
+      - name: release.sh mit lampdesigner
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/lampdesigner_release_ci
+        run: bash scripts/ci/test-release.sh
