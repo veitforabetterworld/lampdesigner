@@ -72,12 +72,12 @@ describe("http contract", { skip: databaseUrl ? false : "DATABASE_URL (…_test)
     return (res.headers.get("set-cookie") ?? "").split(";")[0];
   }
 
-  type Init = { cookie?: string; method?: string; body?: string | Uint8Array; type?: string | null };
+  type Init = { cookie?: string; method?: string; body?: string | Buffer; type?: string | null };
   function call(path: string, init: Init = {}) {
     const headers: Record<string, string> = {};
     if (init.type !== null) headers["Content-Type"] = init.type ?? "application/json";
     if (init.cookie) headers.Cookie = init.cookie;
-    return fetch(`${server.base}${path}`, { method: init.method ?? "GET", headers, body: init.body });
+    return fetch(`${server.base}${path}`, { method: init.method ?? "GET", headers, body: init.body as BodyInit | undefined });
   }
   const json = (value: unknown) => JSON.stringify(value);
   type Lamp = {
@@ -212,7 +212,7 @@ describe("http contract", { skip: databaseUrl ? false : "DATABASE_URL (…_test)
       method: "POST",
       body: json({ name: "Mit Bild", params: defaultLampParams() }),
     })).json()) as Lamp;
-    const png = new Uint8Array(128);
+    const png = Buffer.alloc(128);
     png.set([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
     const stranger = await call(`/v1/lamps/${lamp.id}/preview`, { cookie: otherCookie, method: "PUT", body: png, type: "image/png" });
     assert.equal(stranger.status, 403);
@@ -221,7 +221,7 @@ describe("http contract", { skip: databaseUrl ? false : "DATABASE_URL (…_test)
     const image = await call(saved.preview_url!.replace("/api", ""));
     assert.equal(image.headers.get("content-type"), "image/png");
     assert.equal((await image.arrayBuffer()).byteLength, 128);
-    const notImage = await call(`/v1/lamps/${lamp.id}/preview`, { cookie: memberCookie, method: "PUT", body: new Uint8Array(100), type: "image/png" });
+    const notImage = await call(`/v1/lamps/${lamp.id}/preview`, { cookie: memberCookie, method: "PUT", body: Buffer.alloc(100), type: "image/png" });
     assert.equal(notImage.status, 400);
   });
 
