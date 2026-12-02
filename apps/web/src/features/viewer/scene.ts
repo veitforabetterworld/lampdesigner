@@ -48,6 +48,7 @@ export class LampScene {
   private mesh: Mesh | null = null;
   private frame = 0;
   private fitted = false;
+  private fittedSize = 0;
   private disposed = false;
   /** Dreiecke der zuletzt gebauten Lampe; 0 = zu groß oder leer. */
   triangles = 0;
@@ -155,10 +156,12 @@ export class LampScene {
     const radius = Math.max(max[0] - min[0], max[2] - min[2]) / 2;
     this.floor.scale.setScalar(Math.max(radius * 1.8, size * 0.6));
     this.floor.position.set(center.x, min[1] - 0.2, center.z);
-    if (refit || !this.fitted) {
+    // Neu ausrichten beim ersten Mal und wenn die Lampe deutlich gewachsen oder geschrumpft ist.
+    if (refit || !this.fitted || size > this.fittedSize * 1.35 || size < this.fittedSize / 1.8) {
       this.fitted = true;
+      this.fittedSize = size;
       this.controls.target.copy(center);
-      const distance = (size / 2 / Math.tan((this.camera.fov * Math.PI) / 360)) * 1.55;
+      const distance = (size / 2 / Math.tan((this.camera.fov * Math.PI) / 360)) * 1.9;
       const direction = new Vector3(0.9, 0.45, 1.1).normalize();
       this.camera.position.copy(center).addScaledVector(direction, distance);
       this.camera.near = Math.max(0.1, distance / 200);

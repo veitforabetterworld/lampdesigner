@@ -25,7 +25,7 @@ const REBUILD_DELAY_MS = 90;
  * 3D-Ansicht einer Lampe (three.js in React gekapselt): Drehen, Zoomen, Verschieben mit Maus und Fingern. Baut die
  * Lampe neu, wenn sich die Parameter ändern; die Kamera bleibt dabei stehen.
  */
-export function LampViewer({ params, autoRotate = false, wireframe = false, className = "", onBuilt, ref }: LampViewerProps) {
+export function LampViewer({ params, autoRotate = false, wireframe = false, className = "relative", onBuilt, ref }: LampViewerProps) {
   const { t } = useI18n();
   const host = useRef<HTMLDivElement>(null);
   const scene = useRef<LampScene | null>(null);
@@ -80,7 +80,7 @@ export function LampViewer({ params, autoRotate = false, wireframe = false, clas
   }));
 
   return (
-    <div className={`relative overflow-hidden bg-(--stage) ${className}`.trim()} role="img" aria-label={t("viewerLabel")}>
+    <div className={`overflow-hidden bg-(--stage) ${className}`.trim()} role="img" aria-label={t("viewerLabel")}>
       <div ref={host} className="absolute inset-0" />
       {failed && (
         <p className="absolute inset-0 m-0 grid place-items-center p-6 text-center text-sm text-muted-foreground">{t("viewerNoWebgl")}</p>

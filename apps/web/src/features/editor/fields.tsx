@@ -50,14 +50,16 @@ export function NumberField({ label, hint, value, onChange, min, max, step, hard
           {label}
         </label>
         <div className="flex items-center gap-1">
+          <div className="w-24">
           <VeitInput
             id={id}
-            className="h-8 w-24 px-2 text-right text-sm tabular-nums"
+            className="h-8 px-2 text-right text-sm tabular-nums"
             inputMode="decimal"
             value={text}
             onChange={(e) => commit(e.target.value)}
             onBlur={() => setText(String(Number(value.toFixed(6))))}
           />
+          </div>
           {unit && <span className="w-6 text-xs text-muted-foreground">{unit}</span>}
         </div>
       </div>
@@ -96,7 +98,7 @@ export function SelectField({ label, value, options, onChange }: { label: string
       <label htmlFor={id} className="text-sm font-medium">
         {label}
       </label>
-      <VeitSelect id={id} className="w-44" value={value} options={options} onValueChange={onChange} />
+      <div className="w-44"><VeitSelect id={id} value={value} options={options} onValueChange={onChange} /></div>
     </div>
   );
 }

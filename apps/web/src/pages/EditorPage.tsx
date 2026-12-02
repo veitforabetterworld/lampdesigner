@@ -152,7 +152,7 @@ function EditorView({ source }: { source: Source }) {
         </div>
       </section>
 
-      <aside className="flex flex-col gap-4 p-4 sm:p-6 lg:col-span-2 lg:overflow-auto lg:border-l lg:border-border">
+      <aside className="flex flex-col gap-4 px-4 pt-4 sm:px-6 sm:pt-6 lg:col-span-2 lg:overflow-auto lg:border-l lg:border-border">
         <div className="flex flex-col gap-1">
           <h1 className="m-0 text-xl font-semibold tracking-tight">
             {source.editing ? t("editorEditTitle") : source.remix ? t("editorRemixTitle") : t("editorNewTitle")}

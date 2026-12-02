@@ -20,3 +20,4 @@ apps/web/public/icon-*.png
 # Lokaler Speicher der API (Vorschaubilder; auf dem Host STATE_DIR/storage)
 storage/
 admin-initial-password*
+.claude/

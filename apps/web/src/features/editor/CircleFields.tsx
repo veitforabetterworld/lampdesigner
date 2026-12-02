@@ -21,7 +21,7 @@ export function CircleFields({ circle, onChange }: { circle: Circle; onChange: (
         <label htmlFor={nameId} className="text-sm font-medium">
           {t("circleName")}
         </label>
-        <VeitInput id={nameId} className="h-8 w-44 px-2 text-sm" maxLength={80} value={c.name} onChange={(e) => setCircle({ name: e.target.value })} />
+        <div className="w-44"><VeitInput id={nameId} className="h-8 px-2 text-sm" maxLength={80} value={c.name} onChange={(e) => setCircle({ name: e.target.value })} /></div>
       </div>
       <NumberField label={t("circleCnt")} hint={t("circleCntHint")} value={c.cnt} min={1} max={50} step={1} hardMax={100} integer onChange={(cnt) => setCircle({ cnt })} />
       <NumberField label={t("circleRad")} value={c.rad} min={0} max={200} step={1} hardMin={-1000} hardMax={1000} unit="mm" onChange={(rad) => setCircle({ rad })} />

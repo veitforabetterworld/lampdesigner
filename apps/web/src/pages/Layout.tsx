@@ -86,7 +86,9 @@ export function Layout({ children }: { children: ReactNode }) {
               </Link>
             </VeitButton>
             <ThemeSwitch />
-            <LocaleSwitch />
+            <span className="hidden sm:inline-flex">
+              <LocaleSwitch />
+            </span>
             {user ? (
               <>
                 <VeitIconButton variant="ghost" size="sm" label={t("navAccount")} icon={<UserRound className="size-4" />} onClick={() => navigate("/konto")} />
