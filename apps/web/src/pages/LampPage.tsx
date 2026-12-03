@@ -16,7 +16,7 @@ import {
 import { adminApi, lampsApi, useAccount, type LampDetail } from "../api";
 import { StarDisplay, StarInput } from "../components/Stars";
 import { errorText } from "../errors";
-import { LampViewer } from "../features/viewer/LampViewer";
+import { LazyLampViewer } from "../features/viewer/LazyLampViewer";
 import { useI18n } from "../i18n/I18nProvider";
 import { Layout, linkClass } from "./Layout";
 
@@ -87,7 +87,7 @@ function LampView({ lamp, onChange }: { lamp: LampDetail; onChange: (lamp: LampD
   return (
     <div className="flex min-h-full flex-col lg:grid lg:h-full lg:grid-cols-3">
       <section className="relative aspect-square w-full sm:aspect-4/3 lg:col-span-2 lg:aspect-auto lg:h-full">
-        <LampViewer
+        <LazyLampViewer
           params={p}
           autoRotate={rotate}
           wireframe={wireframe}
