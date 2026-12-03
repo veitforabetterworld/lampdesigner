@@ -67,7 +67,11 @@ const idOf = (req: FastifyRequest) => String((req.params as { id?: string }).id 
 
 /** Dateiname für Downloads: Buchstaben, Ziffern, Bindestrich (ASCII), dazu der volle Name in filename*. */
 function downloadName(lampName: string, ext: string): string {
-  const ascii = lampName.normalize("NFKD").replace(/[^\w-]+/g, "-").replace(/^-+|-+$/g, "") || "lampe";
+  const ascii = lampName
+    .replace(/ß/g, "ss")
+    .normalize("NFKD")
+    .replace(/\p{M}+/gu, "")
+    .replace(/[^\w-]+/g, "-").replace(/^-+|-+$/g, "") || "lampe";
   return `attachment; filename="${ascii}.${ext}"; filename*=UTF-8''${encodeURIComponent(`${lampName}.${ext}`)}`;
 }
 
