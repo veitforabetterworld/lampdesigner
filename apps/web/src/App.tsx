@@ -35,10 +35,8 @@ const UsersPage = lazyPage(() => import("./pages/admin/UsersPage").then((m) => m
 const LampsPage = lazyPage(() => import("./pages/admin/LampsPage").then((m) => m.LampsPage));
 const SettingsPage = lazyPage(() => import("./pages/admin/SettingsPage").then((m) => m.SettingsPage));
 const LoginPage = lazyPage(() => import("./pages/AuthPages").then((m) => m.LoginPage));
-const RegisterPage = lazyPage(() => import("./pages/AuthPages").then((m) => m.RegisterPage));
-const ForgotPasswordPage = lazyPage(() => import("./pages/AuthPages").then((m) => m.ForgotPasswordPage));
-const ResetPasswordPage = lazyPage(() => import("./pages/AuthPages").then((m) => m.ResetPasswordPage));
-const VerifyEmailPage = lazyPage(() => import("./pages/AuthPages").then((m) => m.VerifyEmailPage));
+const RegisterRedirect = lazyPage(() => import("./pages/AuthPages").then((m) => () => <m.AccountRedirect register />));
+const AccountRedirect = lazyPage(() => import("./pages/AuthPages").then((m) => () => <m.AccountRedirect />));
 
 /** Solange eine Seite nachlädt: Kopfzeile schon da, darunter der Spinner. */
 function PageLoading() {
@@ -91,10 +89,11 @@ export function App() {
               <Route path="/admin/lampen" element={<Page><LampsPage /></Page>} />
               <Route path="/admin/einstellungen" element={<Page><SettingsPage /></Page>} />
               <Route path="/anmelden" element={<Page auth><LoginPage /></Page>} />
-              <Route path="/registrieren" element={<Page auth><RegisterPage /></Page>} />
-              <Route path="/passwort-vergessen" element={<Page auth><ForgotPasswordPage /></Page>} />
-              <Route path="/passwort-neu" element={<Page auth><ResetPasswordPage /></Page>} />
-              <Route path="/e-mail-bestaetigen" element={<Page auth><VerifyEmailPage /></Page>} />
+              {/* Konto-Seiten von früher: alles Weitere im zentralen Konto. */}
+              <Route path="/registrieren" element={<Page auth><RegisterRedirect /></Page>} />
+              <Route path="/passwort-vergessen" element={<Page auth><AccountRedirect /></Page>} />
+              <Route path="/passwort-neu" element={<Page auth><AccountRedirect /></Page>} />
+              <Route path="/e-mail-bestaetigen" element={<Navigate to="/" replace />} />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </Toasts>

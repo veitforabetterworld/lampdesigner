@@ -19,11 +19,3 @@ export function storageDir(): string {
 export function previewDir(): string {
   return resolve(storageDir(), "previews");
 }
-
-/** Erstes Admin-Passwort: STATE_DIR/keys/admin-initial-password (oder ADMIN_INITIAL_PASSWORD_FILE). */
-export function adminPasswordFile(): string | null {
-  const explicit = process.env.ADMIN_INITIAL_PASSWORD_FILE?.trim();
-  if (explicit) return resolve(explicit);
-  const state = process.env.STATE_DIR?.trim();
-  return state ? resolve(state, "keys", "admin-initial-password") : null;
-}

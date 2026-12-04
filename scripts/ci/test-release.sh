@@ -40,10 +40,8 @@ install -d -m 700 "$STATE/keys"
 KEY="$(head -c 32 /dev/urandom | base64)"
 printf '%s\n' "$KEY" >"$STATE/keys/master.key"
 chmod 600 "$STATE/keys/master.key"
-ADMIN_PW="Ci-Admin-$(head -c 12 /dev/urandom | od -An -tx1 | tr -d ' \n')"
-printf '%s\n' "$ADMIN_PW" >"$STATE/keys/admin-initial-password"
-chmod 600 "$STATE/keys/admin-initial-password"
-printf 'ADMIN_EMAIL=admin@lampdesigner-ci.invalid\nPUBLIC_URL=https://lampdesigner-ci.invalid\n' >"$STATE/env"
+SSO_SECRET="Ci-Sso-$(head -c 12 /dev/urandom | od -An -tx1 | tr -d ' \n')"
+printf 'PUBLIC_URL=https://lampdesigner-ci.invalid\nSSO_CLIENT_ID=lampdesigner-ci\nSSO_CLIENT_SECRET=%s\n' "$SSO_SECRET" >"$STATE/env"
 chmod 600 "$STATE/env"
 
 echo "== Archiv (wie reusable-deploy.yml)"
@@ -71,7 +69,7 @@ pm2 jlist | node -e '
     if (env.includes("postgres:postgres")) process.exit(3);
     if (env.includes(process.argv[2])) process.exit(4);
     if (env.includes(process.argv[3])) process.exit(5);
-  });' "$STATE/" "$KEY" "$ADMIN_PW" || fail "lampdesigner-ci-api nicht aus dem Release, nicht online oder Geheimnisse in der pm2-Env (Exit $?)"
+  });' "$STATE/" "$KEY" "$SSO_SECRET" || fail "lampdesigner-ci-api nicht aus dem Release, nicht online oder Geheimnisse in der pm2-Env (Exit $?)"
 [ "$(readlink "$WORK/www/lampdesigner-ci")" = "$STATE/current/apps/web/dist" ] || fail "WEB_ROOT ist kein Symlink auf current"
 [ -f "$WORK/www/lampdesigner-ci/index.html" ] || fail "Web-App fehlt unter WEB_ROOT"
 curl -fsS "$API/v1/health" | grep -q '"ok":true' || fail "Health"
@@ -79,13 +77,15 @@ curl -fsS "$API/health" | grep -q '"ok":true' || fail "Health ohne Präfix (Host
 curl -fsS "$API/v1/health/ready" | grep -q '"db":{"ok":true}' || fail "Health/ready ohne Datenbank"
 if ss -ltnH | awk '{print $4}' | grep -E ":$PORT\$" | grep -vE '^(127\.0\.0\.1|\[::1\]):'; then fail "API lauscht nicht nur auf 127.0.0.1"; fi
 
-echo "== Altbestand, Anmeldung des Admins, STL"
+echo "== Altbestand, Anmeldung nur über das zentrale Konto, STL"
 TOTAL="$(curl -fsS "$API/v1/lamps?limit=1" | json .total)"
 [ "$TOTAL" -ge 50 ] || fail "Galerie hat $TOTAL Lampen"
 ls "$STATE/storage/previews" | grep -q '\.jpg$' || fail "Vorschaubilder nicht in STATE_DIR/storage"
 CODE="$(curl -sS -o /dev/null -w '%{http_code}' -H 'Content-Type: application/json' \
-  -d "{\"email\":\"admin@lampdesigner-ci.invalid\",\"password\":\"$ADMIN_PW\"}" "$API/v1/auth/login")"
-[ "$CODE" = 200 ] || fail "Admin-Anmeldung ($CODE)"
+  -d '{"email":"altbestand@lampdesigner.invalid","password":"egal-egal-egal"}' "$API/v1/auth/login")"
+[ "$CODE" = 403 ] || fail "lokale Anmeldung ist nicht gesperrt ($CODE)"
+LOGIN="$(curl -sS -o /dev/null -w '%{http_code}' "$API/v1/auth/login?next=/")"
+case "$LOGIN" in 302|503) ;; *) fail "SSO-Login fehlt ($LOGIN)" ;; esac
 ID="$(curl -fsS "$API/v1/lamps?limit=1" | json '.lamps[0].id')"
 curl -fsS -o "$WORK/lampe.stl" "$API/v1/lamps/$ID/stl" || fail "STL"
 [ "$(stat -c %s "$WORK/lampe.stl")" -gt 1000 ] || fail "STL zu klein"
