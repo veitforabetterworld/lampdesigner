@@ -127,7 +127,7 @@ export async function listLamps(query: ListQuery, viewer: Viewer): Promise<{ lam
     if (!viewer) throw new HttpError(401, "auth.unauthenticated");
     params.push(viewer.id);
     where.push(`l.user_id = $${params.length}::bigint`);
-  } else if (!viewer?.isAdmin) throw new HttpError(403, "admin.required");
+  } else if (!viewer?.isAdmin) throw new HttpError(403, "auth.admin_required");
   if (query.q.trim()) {
     params.push(`%${query.q.trim().replace(/[\\%_]/g, (c) => `\\${c}`)}%`);
     where.push(`(l.name ILIKE $${params.length} OR u.first_name ILIKE $${params.length})`);
@@ -225,7 +225,7 @@ export async function deleteLamp(id: string, viewer: Viewer): Promise<void> {
 }
 
 export async function setHidden(id: string, hidden: boolean, viewer: Viewer): Promise<LampDetail> {
-  if (!viewer?.isAdmin) throw new HttpError(403, "admin.required");
+  if (!viewer?.isAdmin) throw new HttpError(403, "auth.admin_required");
   await rowById(id, viewer, false);
   await pool.query("UPDATE lamps SET hidden_at = CASE WHEN $2 THEN coalesce(hidden_at, NOW()) ELSE NULL END WHERE id = $1", [id, hidden]);
   return getLamp(id, viewer);

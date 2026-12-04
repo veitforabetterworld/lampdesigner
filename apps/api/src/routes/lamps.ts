@@ -11,7 +11,6 @@ import {
   writeBinaryStl,
 } from "@lampdesigner/lamp";
 import { getAuthUser } from "@veit/auth-server/fastify";
-import { canPublish, isAdmin } from "../accounts.js";
 import { HttpError, parse } from "../http.js";
 import {
   createLamp,
@@ -28,22 +27,16 @@ import {
 } from "../lamps.js";
 import { previewDir } from "../paths.js";
 
+/** Wer fragt; Admin ist, wer die Rolle `admin` im zentralen Konto hat (users.is_admin, bei jedem Login gesetzt). */
 export async function viewerOf(req: FastifyRequest): Promise<Viewer> {
   const user = getAuthUser(req);
   if (!user) return null;
-  return { id: String(user.id), isAdmin: await isAdmin(user.id) };
+  return { id: String(user.id), isAdmin: user.isAdmin };
 }
 
 async function signedIn(req: FastifyRequest): Promise<NonNullable<Viewer>> {
   const viewer = await viewerOf(req);
   if (!viewer) throw new HttpError(401, "auth.unauthenticated");
-  return viewer;
-}
-
-/** Angemeldet und Adresse bestätigt (solange die Bestätigung verlangt wird). */
-async function publisher(req: FastifyRequest): Promise<NonNullable<Viewer>> {
-  const viewer = await signedIn(req);
-  if (!(await canPublish(viewer.id))) throw new HttpError(403, "account.unverified");
   return viewer;
 }
 
@@ -87,7 +80,7 @@ export function registerLampRoutes(app: FastifyInstance, prefix: string): void {
   });
 
   app.post(base, async (req, reply) => {
-    const viewer = await publisher(req);
+    const viewer = await signedIn(req);
     const body = parse(createBody, req.body);
     const lamp = await createLamp(viewer.id, { ...body, remix_of: body.remix_of ?? null }, viewer);
     return reply.status(201).send(lamp);
@@ -98,7 +91,7 @@ export function registerLampRoutes(app: FastifyInstance, prefix: string): void {
     return getLamp(idOf(req), await viewerOf(req));
   });
 
-  app.put(`${base}/:id`, async (req) => updateLamp(idOf(req), parse(updateBody, req.body), await publisher(req)));
+  app.put(`${base}/:id`, async (req) => updateLamp(idOf(req), parse(updateBody, req.body), await signedIn(req)));
 
   app.delete(`${base}/:id`, async (req, reply) => {
     await deleteLamp(idOf(req), await signedIn(req));
@@ -107,7 +100,7 @@ export function registerLampRoutes(app: FastifyInstance, prefix: string): void {
 
   app.put(`${base}/:id/rating`, async (req) => {
     const body = parse(z.object({ stars: z.number().int().min(1).max(5) }), req.body);
-    return rateLamp(idOf(req), body.stars, await publisher(req));
+    return rateLamp(idOf(req), body.stars, await signedIn(req));
   });
 
   app.delete(`${base}/:id/rating`, async (req) => rateLamp(idOf(req), null, await signedIn(req)));

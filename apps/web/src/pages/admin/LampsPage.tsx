@@ -18,18 +18,9 @@ import { adminApi } from "../../api";
 import { errorText } from "../../errors";
 import { useLampList } from "../../features/lamps/useLampList";
 import { useI18n } from "../../i18n";
-import { AdminOnly } from "./AdminOnly";
 
 /** Alle Lampen (auch private), mit Suche; Lampen aus der Galerie ausblenden und wieder einblenden. */
 export function LampsPage() {
-  return (
-    <AdminOnly>
-      <Lamps />
-    </AdminOnly>
-  );
-}
-
-function Lamps() {
   const { t, tf, formatDate } = useI18n();
   const toast = useVeitToast();
   const navigate = useNavigate();

@@ -6,6 +6,7 @@ import { ACCOUNT_URL, AuthProvider, LOGIN_URL } from "./api";
 import { I18nProvider, useI18n } from "./i18n";
 import { GalleryPage } from "./pages/GalleryPage";
 import { Layout } from "./pages/Layout";
+import { AdminLayout } from "./pages/admin/AdminLayout";
 
 /**
  * Seite, die erst beim Aufruf nachlädt. Die Galerie ist die Startseite und kommt direkt mit; Editor und Lampen-Detail
@@ -31,9 +32,9 @@ const LampPage = lazyPage(() => import("./pages/LampPage").then((m) => m.LampPag
 const EditorPage = lazyPage(() => import("./pages/EditorPage").then((m) => m.EditorPage));
 const MyLampsPage = lazyPage(() => import("./pages/MyLampsPage").then((m) => m.MyLampsPage));
 const AccountPage = lazyPage(() => import("./pages/AccountPage").then((m) => m.AccountPage));
-const UsersPage = lazyPage(() => import("./pages/admin/UsersPage").then((m) => m.UsersPage));
-const LampsPage = lazyPage(() => import("./pages/admin/LampsPage").then((m) => m.LampsPage));
-const SettingsPage = lazyPage(() => import("./pages/admin/SettingsPage").then((m) => m.SettingsPage));
+const AdminUsersPage = lazyPage(() => import("./pages/admin/AdminPages").then((m) => m.AdminUsersPage));
+const AdminLampsPage = lazyPage(() => import("./pages/admin/LampsPage").then((m) => m.LampsPage));
+const AdminSettingsPage = lazyPage(() => import("./pages/admin/AdminPages").then((m) => m.AdminSettingsPage));
 
 /** Solange eine Seite nachlädt: Kopfzeile schon da, darunter der Spinner. */
 function PageLoading() {
@@ -76,10 +77,12 @@ export function App() {
             <Route path="/neu" element={<Page><EditorPage /></Page>} />
             <Route path="/meine-lampen" element={<Page><MyLampsPage /></Page>} />
             <Route path="/konto" element={<Page><AccountPage /></Page>} />
-            <Route path="/admin" element={<Navigate to="/admin/benutzer" replace />} />
-            <Route path="/admin/benutzer" element={<Page><UsersPage /></Page>} />
-            <Route path="/admin/lampen" element={<Page><LampsPage /></Page>} />
-            <Route path="/admin/einstellungen" element={<Page><SettingsPage /></Page>} />
+            {/* Adminbereich aus dem Framework (@veit/react-admin); /admin führt zum ersten Reiter. */}
+            <Route path="/admin" element={<AdminLayout />}>
+              <Route path="benutzer" element={<AdminUsersPage />} />
+              <Route path="lampen" element={<AdminLampsPage />} />
+              <Route path="einstellungen" element={<AdminSettingsPage />} />
+            </Route>
             {/* Anmelden und alte Konto-Links: einheitlich aus dem Framework (Single Sign-on). */}
             {veitSsoRoutes({ loginUrl: LOGIN_URL, accountUrl: ACCOUNT_URL, useT: useAuthT })}
             <Route path="*" element={<Navigate to="/" replace />} />

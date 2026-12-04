@@ -3,7 +3,7 @@ import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom"
 import { Box, GitFork, RotateCcw, Save } from "lucide-react";
 import { defaultLampParams, estimateTriangles, lampParamsSchema } from "@lampdesigner/lamp";
 import { VeitAlert, VeitButton, VeitIconButton, VeitSpinner, useVeitToast } from "@veit/react-controls";
-import { lampsApi, useAccount, type LampDetail } from "../api";
+import { lampsApi, type LampDetail } from "../api";
 import { errorText } from "../errors";
 import { EditorPanel, type EditorState } from "../features/editor/EditorPanel";
 import type { LampViewerHandle } from "../features/viewer/LampViewer";
@@ -77,7 +77,6 @@ function Editor() {
 
 function EditorView({ source }: { source: Source }) {
   const { t, tf, formatNumber } = useI18n();
-  const { user } = useAccount();
   const navigate = useNavigate();
   const toast = useVeitToast();
   const viewer = useRef<LampViewerHandle>(null);
@@ -90,7 +89,6 @@ function EditorView({ source }: { source: Source }) {
   const valid = useMemo(() => lampParamsSchema.safeParse(state.params).success && state.name.trim().length > 0, [state]);
   const estimate = useMemo(() => estimateTriangles(state.params, { minBorder: 0.6 }), [state.params]);
   const dirty = JSON.stringify(state) !== JSON.stringify(source.state);
-  const unverified = user !== null && user.email_verified_at === null;
 
   const save = async () => {
     setBusy(true);
@@ -170,7 +168,6 @@ function EditorView({ source }: { source: Source }) {
           {!source.editing && !source.remix && <p className="m-0 text-sm text-muted-foreground">{t("editorNewIntro")}</p>}
         </div>
 
-        {unverified && <VeitAlert variant="warning">{t("verifyHint")}</VeitAlert>}
         {estimate > 1_500_000 && <VeitAlert variant="warning">{t("tooComplexHint")}</VeitAlert>}
 
         <EditorPanel state={state} onChange={setState} />

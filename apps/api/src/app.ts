@@ -3,7 +3,7 @@ import type { FastifyInstance } from "fastify";
 import { registerFastifyAuth } from "@veit/auth-server/fastify";
 import { checkDatabase } from "@veit/db";
 import { createApp as createVeitApp, rateLimit, registerHealthRoutes } from "@veit/node-server";
-import { AUTH_COOKIE, authService, extendUser } from "./accounts.js";
+import { AUTH_COOKIE, authService } from "./accounts.js";
 import { registerAdminRoutes } from "./admin.js";
 import { pool } from "./db/client.js";
 import { env } from "./env.js";
@@ -45,13 +45,12 @@ export async function createApp(): Promise<FastifyInstance> {
     service: authService,
     cookieName: AUTH_COOKIE,
     prefix: PREFIX,
-    extendUser,
     localLogin: process.env.LOCAL_LOGIN === "1",
     ...(env.publicUrl ? { origin: () => env.publicUrl } : {}),
   });
   registerSso(app, auth, PREFIX, env.publicUrl);
 
-  registerAdminRoutes(app, PREFIX);
+  registerAdminRoutes(app, PREFIX, auth);
   registerLampRoutes(app, PREFIX);
   return app;
 }
