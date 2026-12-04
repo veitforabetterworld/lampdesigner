@@ -6,7 +6,8 @@ import { VeitAlert, VeitButton, VeitIconButton, VeitSpinner, useVeitToast } from
 import { lampsApi, useAccount, type LampDetail } from "../api";
 import { errorText } from "../errors";
 import { EditorPanel, type EditorState } from "../features/editor/EditorPanel";
-import { LampViewer, type LampViewerHandle } from "../features/viewer/LampViewer";
+import type { LampViewerHandle } from "../features/viewer/LampViewer";
+import { LazyLampViewer } from "../features/viewer/LazyLampViewer";
 import { useI18n } from "../i18n/I18nProvider";
 import { linkClass, SignedIn } from "./Layout";
 
@@ -119,7 +120,7 @@ function EditorView({ source }: { source: Source }) {
   return (
     <div className="flex min-h-full flex-col lg:grid lg:h-full lg:grid-cols-5">
       <section className="sticky top-0 z-10 aspect-4/3 w-full shrink-0 border-b border-border lg:relative lg:col-span-3 lg:aspect-auto lg:h-full lg:border-b-0">
-        <LampViewer
+        <LazyLampViewer
           ref={viewer}
           params={state.params}
           wireframe={wireframe}

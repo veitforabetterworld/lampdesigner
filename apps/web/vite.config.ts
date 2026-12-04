@@ -16,7 +16,28 @@ export default defineConfig({
     dedupe: ["react", "react-dom", "react-router-dom"],
   },
   build: {
-    chunkSizeWarningLimit: 2500,
+    // three.js allein ist gut 500 kB; das ist erwartet und liegt im eigenen Chunk der 3D-Ansicht.
+    chunkSizeWarningLimit: 700,
+    rolldownOptions: {
+      treeshake: {
+        // Die Framework-Pakete haben kein "sideEffects" in der package.json; ihre Module tun beim Laden aber nichts
+        // (nur Komponenten, Hooks, Texte). Ohne diese Regel zieht schon api.ts über die Barrels von react-auth und
+        // react-account den ganzen Konto-, Dialog- und Einstellungscode in die Startseite.
+        moduleSideEffects: [{ test: /[\\/]veit-framework[\\/]packages[\\/][^\\/]+[\\/](src|dist)[\\/].+\.(tsx?|js)$/, sideEffects: false }],
+      },
+      output: {
+        // Vite 8 baut mit Rolldown: codeSplitting statt manualChunks. Bibliotheken liegen in eigenen Chunks, die sich
+        // nur mit einem Update der Bibliothek ändern und damit über App-Releases hinweg im Cache bleiben.
+        codeSplitting: {
+          groups: [
+            // React und der Router genau einmal (check-react-singleton prüft den Router-Kontext).
+            { name: "react", test: /[\\/]node_modules[\\/](react|react-dom|scheduler|react-router|react-router-dom|cookie|set-cookie-parser)[\\/]/, priority: 30 },
+            // three.js nur für die 3D-Ansicht (Lampen-Detail, Editor); die Galerie kommt ohne aus.
+            { name: "three", test: /[\\/]node_modules[\\/]three[\\/]/, priority: 20 },
+          ],
+        },
+      },
+    },
   },
   server: { port: 5293, strictPort: true, host: true, proxy },
   preview: { port: 4293, strictPort: true, proxy },
