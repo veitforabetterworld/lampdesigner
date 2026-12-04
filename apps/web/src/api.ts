@@ -7,6 +7,8 @@ import { getActiveLocale } from "./i18n/locale";
 
 /** Die API hinter nginx (und dem Vite-Proxy): /api/v1/… */
 export const API_BASE = "/api/v1";
+/** Anmelden: Server-Route von @veit/oidc-client, geht direkt zum zentralen Konto. */
+export const LOGIN_URL = `${API_BASE}/auth/login`;
 
 /** Das zentrale Konto (Single Sign-on): Profil, Passwort, Anmeldung, Registrierung. */
 export const ACCOUNT_URL = import.meta.env.VITE_ACCOUNT_URL || "https://account.plenivo.de/konto";

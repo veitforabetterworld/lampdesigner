@@ -13,7 +13,7 @@ import {
   VeitStatusBadge,
   useVeitToast,
 } from "@veit/react-controls";
-import { adminApi, lampsApi, useAccount, type LampDetail } from "../api";
+import { adminApi, authClient, lampsApi, useAccount, type LampDetail } from "../api";
 import { StarDisplay, StarInput } from "../components/Stars";
 import { errorText } from "../errors";
 import { LazyLampViewer } from "../features/viewer/LazyLampViewer";
@@ -163,9 +163,9 @@ function LampView({ lamp, onChange }: { lamp: LampDetail; onChange: (lamp: LampD
             </div>
           )}
           {!user && isPublic && (
-            <Link to={`/anmelden?next=${encodeURIComponent(`/lampe/${lamp.id}`)}`} className={`text-sm ${linkClass}`}>
+            <a href={authClient.loginUrl(`/lampe/${lamp.id}`)} className={`text-sm ${linkClass}`}>
               {t("ratingLogin")}
-            </Link>
+            </a>
           )}
         </div>
 
@@ -179,7 +179,7 @@ function LampView({ lamp, onChange }: { lamp: LampDetail; onChange: (lamp: LampD
           <p className="m-0 text-xs text-muted-foreground">{p.border > 0 ? t("stlHint") : t("stlHintThin")}</p>
           <div className="flex flex-wrap gap-2">
             {(isPublic || lamp.is_own) && (
-              <VeitButton variant="secondary" onClick={() => navigate(user ? remixPath : `/anmelden?next=${encodeURIComponent(remixPath)}`)}>
+              <VeitButton variant="secondary" onClick={() => (user ? navigate(remixPath) : window.location.assign(authClient.loginUrl(remixPath)))}>
                 <GitFork className="size-4" aria-hidden />
                 {t("remix")}
               </VeitButton>
