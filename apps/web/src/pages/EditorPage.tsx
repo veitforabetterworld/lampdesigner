@@ -8,7 +8,7 @@ import { errorText } from "../errors";
 import { EditorPanel, type EditorState } from "../features/editor/EditorPanel";
 import type { LampViewerHandle } from "../features/viewer/LampViewer";
 import { LazyLampViewer } from "../features/viewer/LazyLampViewer";
-import { useI18n } from "../i18n/I18nProvider";
+import { useI18n } from "../i18n";
 import { linkClass, SignedIn } from "./Layout";
 
 /** Neue Lampe (/neu), Remix (/neu?remix=<id>) oder Bearbeiten (/lampe/<id>/bearbeiten). */

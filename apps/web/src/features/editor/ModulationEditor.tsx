@@ -2,7 +2,7 @@ import { Plus, Trash2 } from "lucide-react";
 import { MODULATION_TYPES, WAVES, defaultSubModulation, type ModulationType, type SubModulation, type Wave } from "@lampdesigner/lamp";
 import { VeitButton, VeitIconButton } from "@veit/react-controls";
 import type { MessageKey } from "../../i18n/de";
-import { useI18n } from "../../i18n/I18nProvider";
+import { useI18n } from "../../i18n";
 import { Group, NumberField, SelectField, ToggleField } from "./fields";
 
 /** Wert der Auswahl „alle Kreise“ (Radix-Select kennt keinen leeren Wert). */

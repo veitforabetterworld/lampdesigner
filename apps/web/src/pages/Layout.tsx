@@ -1,12 +1,12 @@
 import type { ReactNode } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { LogIn, LogOut, Monitor, Moon, Plus, Sun, UserRound } from "lucide-react";
+import { LogIn, LogOut, Plus, UserRound } from "lucide-react";
 import { ProtectedRoute, useVeitSsoLoginHref } from "@veit/react-auth";
 import { AppShell, VeitAppHeader, VeitButton, VeitIconButton, VeitSpinner } from "@veit/react-controls";
 import { authClient, LOGIN_URL, useAccount } from "../api";
-import { useTheme } from "../components/ThemeProvider";
-import type { MessageKey } from "../i18n/de";
-import { useI18n } from "../i18n/I18nProvider";
+import { VeitLocaleSwitch } from "@veit/react-i18n";
+import { VeitThemeSwitch } from "@veit/react-theme";
+import { useI18n, type MessageKey } from "../i18n";
 
 /** Textlinks wie in den anderen Apps. */
 export const linkClass = "text-primary no-underline hover:underline";
@@ -24,31 +24,11 @@ function navClass(active: boolean): string {
   }`;
 }
 
-/** Die andere Sprache als kurzer Schalter. */
-function LocaleSwitch() {
-  const { t, locale, setLocale } = useI18n();
-  return (
-    <VeitButton variant="ghost" aria-label={t("switchLocale")} title={t("switchLocale")} onClick={() => setLocale(locale === "de" ? "en" : "de")}>
-      {locale === "de" ? "EN" : "DE"}
-    </VeitButton>
-  );
-}
-
-/** System → hell → dunkel → System. */
-function ThemeSwitch() {
-  const { t } = useI18n();
-  const { choice, setChoice } = useTheme();
-  const next = choice === "system" ? "light" : choice === "light" ? "dark" : "system";
-  const label = { system: t("themeSystem"), light: t("themeLight"), dark: t("themeDark") }[choice];
-  const icon = choice === "system" ? <Monitor className="size-4" /> : choice === "light" ? <Sun className="size-4" /> : <Moon className="size-4" />;
-  return <VeitIconButton variant="ghost" size="sm" label={`${t("themeSwitch")}: ${label}`} icon={icon} onClick={() => setChoice(next)} />;
-}
-
 /** Kopfzeile mit Galerie, eigenen Lampen, Admin, neuer Lampe, Theme, Sprache und Konto; darunter die Seite. */
 export function Layout({ children }: { children: ReactNode }) {
   const location = useLocation();
   const navigate = useNavigate();
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const { user, logout } = useAccount();
   const nav = [...NAV, ...(user ? SIGNED_IN_NAV : []), ...(user?.is_admin ? ADMIN_NAV : [])];
   const loginHref = useVeitSsoLoginHref(LOGIN_URL);
@@ -77,6 +57,8 @@ export function Layout({ children }: { children: ReactNode }) {
             })}
           </nav>
         }
+        themeSwitch={<VeitThemeSwitch locale={locale} />}
+        localeSwitch={<VeitLocaleSwitch className="hidden sm:inline-flex" />}
         tools={
           <div className="flex items-center gap-1">
             <VeitButton asChild size="sm">
@@ -92,10 +74,6 @@ export function Layout({ children }: { children: ReactNode }) {
                 </a>
               )}
             </VeitButton>
-            <ThemeSwitch />
-            <span className="hidden sm:inline-flex">
-              <LocaleSwitch />
-            </span>
             {user ? (
               <>
                 <VeitIconButton variant="ghost" size="sm" label={t("navAccount")} icon={<UserRound className="size-4" />} onClick={() => navigate("/konto")} />

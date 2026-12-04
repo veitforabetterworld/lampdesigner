@@ -3,8 +3,7 @@ import { Navigate, Route, Routes } from "react-router-dom";
 import { veitAuthT, veitSsoRoutes } from "@veit/react-auth";
 import { VeitSpinner, VeitToastProvider } from "@veit/react-controls";
 import { ACCOUNT_URL, AuthProvider, LOGIN_URL } from "./api";
-import { ThemeProvider } from "./components/ThemeProvider";
-import { I18nProvider, useI18n } from "./i18n/I18nProvider";
+import { I18nProvider, useI18n } from "./i18n";
 import { GalleryPage } from "./pages/GalleryPage";
 import { Layout } from "./pages/Layout";
 
@@ -67,28 +66,26 @@ function Toasts({ children }: { children: ReactNode }) {
 
 export function App() {
   return (
-    <ThemeProvider>
+    <AuthProvider>
       <I18nProvider>
-        <AuthProvider>
-          <Toasts>
-            <Routes>
-              <Route path="/" element={<GalleryPage />} />
-              <Route path="/lampe/:id" element={<Page><LampPage /></Page>} />
-              <Route path="/lampe/:id/bearbeiten" element={<Page><EditorPage /></Page>} />
-              <Route path="/neu" element={<Page><EditorPage /></Page>} />
-              <Route path="/meine-lampen" element={<Page><MyLampsPage /></Page>} />
-              <Route path="/konto" element={<Page><AccountPage /></Page>} />
-              <Route path="/admin" element={<Navigate to="/admin/benutzer" replace />} />
-              <Route path="/admin/benutzer" element={<Page><UsersPage /></Page>} />
-              <Route path="/admin/lampen" element={<Page><LampsPage /></Page>} />
-              <Route path="/admin/einstellungen" element={<Page><SettingsPage /></Page>} />
-              {/* Anmelden und alte Konto-Links: einheitlich aus dem Framework (Single Sign-on). */}
-              {veitSsoRoutes({ loginUrl: LOGIN_URL, accountUrl: ACCOUNT_URL, useT: useAuthT })}
-              <Route path="*" element={<Navigate to="/" replace />} />
-            </Routes>
-          </Toasts>
-        </AuthProvider>
+        <Toasts>
+          <Routes>
+            <Route path="/" element={<GalleryPage />} />
+            <Route path="/lampe/:id" element={<Page><LampPage /></Page>} />
+            <Route path="/lampe/:id/bearbeiten" element={<Page><EditorPage /></Page>} />
+            <Route path="/neu" element={<Page><EditorPage /></Page>} />
+            <Route path="/meine-lampen" element={<Page><MyLampsPage /></Page>} />
+            <Route path="/konto" element={<Page><AccountPage /></Page>} />
+            <Route path="/admin" element={<Navigate to="/admin/benutzer" replace />} />
+            <Route path="/admin/benutzer" element={<Page><UsersPage /></Page>} />
+            <Route path="/admin/lampen" element={<Page><LampsPage /></Page>} />
+            <Route path="/admin/einstellungen" element={<Page><SettingsPage /></Page>} />
+            {/* Anmelden und alte Konto-Links: einheitlich aus dem Framework (Single Sign-on). */}
+            {veitSsoRoutes({ loginUrl: LOGIN_URL, accountUrl: ACCOUNT_URL, useT: useAuthT })}
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </Toasts>
       </I18nProvider>
-    </ThemeProvider>
+    </AuthProvider>
   );
 }

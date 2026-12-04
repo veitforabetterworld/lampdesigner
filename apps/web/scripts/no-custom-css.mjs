@@ -12,6 +12,8 @@ const sources = [
   "../../../veit-framework/packages/react-auth/src",
   "../../../veit-framework/packages/react-account/src",
   "../../../veit-framework/packages/react-app-settings/src",
+  "../../../veit-framework/packages/react-theme/src",
+  "../../../veit-framework/packages/react-i18n/src",
 ].flatMap((glob) => ["--source", glob]);
 const controls = join(here, "../../../veit-framework/packages/react-account/src");
 const result = spawnSync(

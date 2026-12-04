@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { EyeOff, GitFork, Lock } from "lucide-react";
 import { VeitStatusBadge } from "@veit/react-controls";
 import type { LampSummary } from "../api";
-import { useI18n } from "../i18n/I18nProvider";
+import { useI18n } from "../i18n";
 import { StarDisplay } from "./Stars";
 
 /** Platzhalter ohne Vorschaubild: ein stilisierter Schirm in der Farbe der Lampe. */

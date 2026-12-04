@@ -1,6 +1,6 @@
 import { useEffect, useImperativeHandle, useRef, useState, type Ref } from "react";
 import type { LampParams } from "@lampdesigner/lamp";
-import { useI18n } from "../../i18n/I18nProvider";
+import { useI18n } from "../../i18n";
 import { LampScene } from "./scene";
 
 export type LampViewerHandle = {

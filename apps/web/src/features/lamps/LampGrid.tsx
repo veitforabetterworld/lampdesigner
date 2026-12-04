@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { VeitAlert, VeitButton, VeitEmptyState, VeitSpinner } from "@veit/react-controls";
 import type { LampSummary } from "../../api";
 import { LampCard, lampGridClass } from "../../components/LampCard";
-import { useI18n } from "../../i18n/I18nProvider";
+import { useI18n } from "../../i18n";
 
 /** Raster mit Laden, Fehler, Leerzustand und „Mehr laden“. */
 export function LampGrid({

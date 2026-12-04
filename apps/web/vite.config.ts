@@ -1,5 +1,6 @@
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
+import { veitThemeBoot } from "@veit/react-theme/vite";
 import { defineConfig } from "vite";
 
 // Wie nginx auf dem Pi: /api/… geht ohne Präfix an die API (apps/api, Port 3060).
@@ -11,7 +12,13 @@ const proxy = {
 };
 
 export default defineConfig({
-  plugins: [tailwindcss(), react()],
+  plugins: [
+    tailwindcss(),
+    react(),
+    // Hell/Dunkel vor React setzen (Boot-Skript aus @veit/react-theme), theme-color wie src/brand.css; der alte Key
+    // des eigenen Theme-Codes wird einmal übernommen.
+    veitThemeBoot({ themeColors: { light: "#f6f1e9", dark: "#16120f" }, legacyStorageKeys: ["lampdesigner-theme"] }),
+  ],
   resolve: {
     dedupe: ["react", "react-dom", "react-router-dom"],
   },

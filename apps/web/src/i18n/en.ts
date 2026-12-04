@@ -29,11 +29,6 @@ export const en: Record<MessageKey, string> = {
   newLamp: "New lamp",
   login: "Sign in",
   logout: "Sign out",
-  switchLocale: "Auf Deutsch umschalten",
-  themeSwitch: "Change appearance",
-  themeSystem: "like the system",
-  themeLight: "light",
-  themeDark: "dark",
 
   verifyHint: "Please confirm your e-mail address (link in the mail); then you can save and rate lamps.",
 
@@ -207,14 +202,7 @@ export const en: Record<MessageKey, string> = {
   usersDeleteText: "The account of {name} is deleted with all lamps.",
   usersDeleted: "Account deleted.",
 
-  errInternal: "Something went wrong. Please try again.",
-  errValidation: "The input is not valid.",
-  errValidationFields: "Please check: {fields}.",
-  errNotFound: "Not found.",
   errTooLarge: "The data is too large.",
-  errRateLimited: "Too many attempts. Please wait a minute.",
-  errOffline: "The server cannot be reached. Are you online?",
-  errServerUnavailable: "The server is not answering right now. Please try again shortly.",
   errLampNotFound: "This lamp does not exist (any more), or it is private.",
   errNotOwner: "This is not your lamp.",
   errRateOwn: "You cannot rate your own lamps.",

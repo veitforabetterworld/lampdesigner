@@ -1,6 +1,6 @@
 import { lazy, Suspense } from "react";
 import { VeitSpinner } from "@veit/react-controls";
-import { useI18n } from "../../i18n/I18nProvider";
+import { useI18n } from "../../i18n";
 import type { LampViewerProps } from "./LampViewer";
 
 // three.js steckt nur im Chunk der 3D-Ansicht; er lädt erst, wenn eine Seite den Viewer wirklich zeigt.

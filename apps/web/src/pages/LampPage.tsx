@@ -17,7 +17,7 @@ import { adminApi, authClient, lampsApi, useAccount, type LampDetail } from "../
 import { StarDisplay, StarInput } from "../components/Stars";
 import { errorText } from "../errors";
 import { LazyLampViewer } from "../features/viewer/LazyLampViewer";
-import { useI18n } from "../i18n/I18nProvider";
+import { useI18n } from "../i18n";
 import { Layout, linkClass } from "./Layout";
 
 /** Eine Lampe groß in 3D, mit Bewertung, STL-Download, Remix und – für Besitzer und Admins – Verwalten. */
