@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { Navigate, useLocation, useNavigate } from "react-router-dom";
 import { VeitTabBar } from "@veit/react-controls";
 import { useAccount } from "../../api";
-import { useI18n } from "../../i18n/I18nProvider";
+import { useI18n } from "../../i18n";
 import { SignedIn } from "../Layout";
 
 const TABS = ["/admin/benutzer", "/admin/lampen", "/admin/einstellungen"] as const;

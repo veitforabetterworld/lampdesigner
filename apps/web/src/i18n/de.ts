@@ -27,11 +27,6 @@ export const de = {
   newLamp: "Neue Lampe",
   login: "Anmelden",
   logout: "Abmelden",
-  switchLocale: "Switch to English",
-  themeSwitch: "Darstellung wechseln",
-  themeSystem: "wie System",
-  themeLight: "hell",
-  themeDark: "dunkel",
 
   verifyHint: "Bestätige bitte deine E-Mail-Adresse (Link in der Mail), dann kannst du Lampen speichern und bewerten.",
 
@@ -205,14 +200,7 @@ export const de = {
   usersDeleteText: "Das Konto von {name} wird mit allen Lampen gelöscht.",
   usersDeleted: "Konto gelöscht.",
 
-  errInternal: "Etwas ist schiefgegangen. Bitte versuche es noch einmal.",
-  errValidation: "Die Eingaben sind nicht gültig.",
-  errValidationFields: "Bitte prüfe: {fields}.",
-  errNotFound: "Nicht gefunden.",
   errTooLarge: "Die Daten sind zu groß.",
-  errRateLimited: "Zu viele Versuche. Warte bitte eine Minute.",
-  errOffline: "Der Server ist nicht erreichbar. Bist du online?",
-  errServerUnavailable: "Der Server antwortet gerade nicht. Bitte versuche es gleich noch einmal.",
   errLampNotFound: "Diese Lampe gibt es nicht (mehr), oder sie ist privat.",
   errNotOwner: "Das ist nicht deine Lampe.",
   errRateOwn: "Eigene Lampen kannst du nicht bewerten.",

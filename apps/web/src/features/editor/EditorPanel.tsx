@@ -3,7 +3,7 @@ import { Copy, Plus, Trash2 } from "lucide-react";
 import { defaultCircle, defaultModulation, type LampParams } from "@lampdesigner/lamp";
 import { VeitButton, VeitColorInput, VeitIconButton, VeitInput } from "@veit/react-controls";
 import type { Visibility } from "../../api";
-import { useI18n } from "../../i18n/I18nProvider";
+import { useI18n } from "../../i18n";
 import { CircleFields } from "./CircleFields";
 import { Group, NumberField, SelectField } from "./fields";
 import { ModulationFields, TYPE_LABEL } from "./ModulationEditor";

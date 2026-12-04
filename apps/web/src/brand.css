@@ -1,6 +1,6 @@
 /*
  * Eigenes Theme des Lampdesigners auf dem Theme-System des Frameworks (@veit/react-controls/theme.css): warmes
- * Lampenlicht. Dunkel ist Standard (:root), hell über data-theme="light" (src/theme.ts folgt der Systemeinstellung
+ * Lampenlicht. Dunkel ist Standard (:root), hell über data-theme="light" (@veit/react-theme folgt der Systemeinstellung
  * oder der Wahl im Kopf). Nur Variablen, keine Regeln (scripts/no-custom-css.mjs --allow-css brand.css).
  *
  * --stage: Hintergrund hinter Lampen (3D-Ansicht, Vorschaubilder), in beiden Themes dunkel wie ein Schaufenster,

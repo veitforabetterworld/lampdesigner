@@ -14,7 +14,7 @@ import {
 import { VeitOverlayEditDialog, useDialogFormBaseline, useManagedOverlayDialogBinding } from "@veit/react-dialog";
 import { adminApi, useAccount, type AdminAccount } from "../../api";
 import { errorText } from "../../errors";
-import { useI18n } from "../../i18n/I18nProvider";
+import { useI18n } from "../../i18n";
 import { AdminOnly } from "./AdminOnly";
 
 const nameOf = (user: AdminAccount) => `${user.first_name} ${user.last_name}`.trim() || user.email;

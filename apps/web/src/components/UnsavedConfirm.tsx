@@ -1,6 +1,6 @@
 import { useMemo, type ReactNode } from "react";
 import { createVeitDialogUnsavedConfirm, VeitDialogUnsavedConfirmProvider } from "@veit/react-dialog";
-import { useI18n } from "../i18n/I18nProvider";
+import { useI18n } from "../i18n";
 
 /**
  * Nachfrage, wenn ein Bearbeiten-Dialog mit ungespeicherten Änderungen geschlossen wird. Eigenes Modul, damit der

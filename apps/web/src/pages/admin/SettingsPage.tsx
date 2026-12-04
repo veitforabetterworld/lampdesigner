@@ -11,7 +11,7 @@ import {
 import { VeitAlert, VeitPage } from "@veit/react-controls";
 import { adminApi, settingsClient } from "../../api";
 import { codeText, errorDetail, errorText } from "../../errors";
-import { useI18n } from "../../i18n/I18nProvider";
+import { useI18n } from "../../i18n";
 import { AdminOnly } from "./AdminOnly";
 
 /** Fehler der Test-Mail mit der Antwort des Mailservers, damit ein falsches Passwort oder ein Port auffällt. */

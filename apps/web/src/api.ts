@@ -3,7 +3,7 @@ import { createRestAccountClient } from "@veit/react-account";
 import { createRestAppSettingsClient } from "@veit/react-app-settings";
 import { formatLocalizedDateTime } from "@veit/intl";
 import type { LampParams } from "@lampdesigner/lamp";
-import { getActiveLocale } from "./i18n/locale";
+import { getActiveLocale } from "./i18n";
 
 /** Die API hinter nginx (und dem Vite-Proxy): /api/v1/… */
 export const API_BASE = "/api/v1";

@@ -5,7 +5,7 @@ import { VeitAlert, VeitButton, VeitTabBar } from "@veit/react-controls";
 import { useAccount } from "../api";
 import { EmptyLamps, LampGrid } from "../features/lamps/LampGrid";
 import { useLampList } from "../features/lamps/useLampList";
-import { useI18n } from "../i18n/I18nProvider";
+import { useI18n } from "../i18n";
 import { SignedIn } from "./Layout";
 
 type Sort = "new" | "top" | "old";

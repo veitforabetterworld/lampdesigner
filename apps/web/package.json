@@ -20,6 +20,8 @@
     "@veit/react-auth": "workspace:*",
     "@veit/react-controls": "workspace:*",
     "@veit/react-dialog": "workspace:*",
+    "@veit/react-i18n": "workspace:*",
+    "@veit/react-theme": "workspace:*",
     "lucide-react": "^0.454.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",

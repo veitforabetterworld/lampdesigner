@@ -17,7 +17,7 @@ import {
 import { adminApi } from "../../api";
 import { errorText } from "../../errors";
 import { useLampList } from "../../features/lamps/useLampList";
-import { useI18n } from "../../i18n/I18nProvider";
+import { useI18n } from "../../i18n";
 import { AdminOnly } from "./AdminOnly";
 
 /** Alle Lampen (auch private), mit Suche; Lampen aus der Galerie ausblenden und wieder einblenden. */

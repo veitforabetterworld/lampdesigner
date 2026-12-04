@@ -1,7 +1,7 @@
 import type { Circle } from "@lampdesigner/lamp";
 import { VeitInput } from "@veit/react-controls";
 import { useId } from "react";
-import { useI18n } from "../../i18n/I18nProvider";
+import { useI18n } from "../../i18n";
 import { NumberField } from "./fields";
 
 /** Ein Kreis aus Lampen: Kreis, Abweichungen der Lampen, Löcher (Felder wie im alten Formular). */

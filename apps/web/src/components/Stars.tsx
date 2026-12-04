@@ -1,6 +1,6 @@
 import { Star } from "lucide-react";
 import { VeitIconButton } from "@veit/react-controls";
-import { useI18n } from "../i18n/I18nProvider";
+import { useI18n } from "../i18n";
 
 const STARS = [1, 2, 3, 4, 5] as const;
 
