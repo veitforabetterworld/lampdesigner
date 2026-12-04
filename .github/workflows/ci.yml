@@ -35,7 +35,7 @@ jobs:
         run: pnpm check:toolchain
       - run: pnpm install --frozen-lockfile
       - run: pnpm build:deps
-      - name: Typecheck (mit no-custom-css, i18n, Seitengröße, Sheets)
+      - name: Typecheck (mit no-custom-css, Theme-Logik, i18n, Seitengröße, Sheets)
         run: pnpm typecheck
       - name: Lint
         run: pnpm lint
