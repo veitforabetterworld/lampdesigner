@@ -1,9 +1,9 @@
 import type { ReactNode } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { LogIn, LogOut, Monitor, Moon, Plus, Sun, UserRound } from "lucide-react";
-import { ProtectedRoute } from "@veit/react-auth";
+import { ProtectedRoute, useVeitSsoLoginHref } from "@veit/react-auth";
 import { AppShell, VeitAppHeader, VeitButton, VeitIconButton, VeitSpinner } from "@veit/react-controls";
-import { useAccount } from "../api";
+import { authClient, LOGIN_URL, useAccount } from "../api";
 import { useTheme } from "../components/ThemeProvider";
 import type { MessageKey } from "../i18n/de";
 import { useI18n } from "../i18n/I18nProvider";
@@ -25,7 +25,7 @@ function navClass(active: boolean): string {
 }
 
 /** Die andere Sprache als kurzer Schalter. */
-export function LocaleSwitch() {
+function LocaleSwitch() {
   const { t, locale, setLocale } = useI18n();
   return (
     <VeitButton variant="ghost" aria-label={t("switchLocale")} title={t("switchLocale")} onClick={() => setLocale(locale === "de" ? "en" : "de")}>
@@ -35,7 +35,7 @@ export function LocaleSwitch() {
 }
 
 /** System → hell → dunkel → System. */
-export function ThemeSwitch() {
+function ThemeSwitch() {
   const { t } = useI18n();
   const { choice, setChoice } = useTheme();
   const next = choice === "system" ? "light" : choice === "light" ? "dark" : "system";
@@ -51,7 +51,7 @@ export function Layout({ children }: { children: ReactNode }) {
   const { t } = useI18n();
   const { user, logout } = useAccount();
   const nav = [...NAV, ...(user ? SIGNED_IN_NAV : []), ...(user?.is_admin ? ADMIN_NAV : [])];
-  const newPath = user ? "/neu" : `/anmelden?next=${encodeURIComponent("/neu")}`;
+  const loginHref = useVeitSsoLoginHref(LOGIN_URL);
 
   return (
     <AppShell variant="fixed">
@@ -80,10 +80,17 @@ export function Layout({ children }: { children: ReactNode }) {
         tools={
           <div className="flex items-center gap-1">
             <VeitButton asChild size="sm">
-              <Link to={newPath} className="no-underline">
-                <Plus className="size-4" aria-hidden />
-                <span className="hidden sm:inline">{t("newLamp")}</span>
-              </Link>
+              {user ? (
+                <Link to="/neu" className="no-underline">
+                  <Plus className="size-4" aria-hidden />
+                  <span className="hidden sm:inline">{t("newLamp")}</span>
+                </Link>
+              ) : (
+                <a href={authClient.loginUrl("/neu")} className="no-underline">
+                  <Plus className="size-4" aria-hidden />
+                  <span className="hidden sm:inline">{t("newLamp")}</span>
+                </a>
+              )}
             </VeitButton>
             <ThemeSwitch />
             <span className="hidden sm:inline-flex">
@@ -97,7 +104,7 @@ export function Layout({ children }: { children: ReactNode }) {
                   size="sm"
                   label={t("logout")}
                   icon={<LogOut className="size-4" />}
-                  onClick={() => void logout().then(() => navigate("/", { replace: true }))}
+                  onClick={() => void logout()}
                 />
               </>
             ) : (
@@ -106,7 +113,7 @@ export function Layout({ children }: { children: ReactNode }) {
                 size="sm"
                 label={t("login")}
                 icon={<LogIn className="size-4" />}
-                onClick={() => navigate(`/anmelden?next=${encodeURIComponent(location.pathname + location.search)}`)}
+                onClick={() => window.location.assign(loginHref)}
               />
             )}
           </div>
@@ -119,13 +126,13 @@ export function Layout({ children }: { children: ReactNode }) {
   );
 }
 
-/** Seiten nur mit Anmeldung; ohne Sitzung nach /anmelden?next=…, danach zurück hierher. */
+/** Seiten nur mit Anmeldung; ohne Sitzung direkt zum zentralen Konto (LOGIN_URL?next=…), danach zurück hierher. */
 export function SignedIn({ children }: { children: ReactNode }) {
   const { t } = useI18n();
   return (
     <ProtectedRoute
-      loginPath="/anmelden"
-      nextParam="next"
+      loginPath={LOGIN_URL}
+      external
       loadingFallback={
         <AppShell variant="center">
           <VeitSpinner size="lg" label={t("loading")} />

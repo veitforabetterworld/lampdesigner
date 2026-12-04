@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Search } from "lucide-react";
 import { VeitButton, VeitInput, VeitTabBar } from "@veit/react-controls";
-import { useAccount } from "../api";
+import { authClient, useAccount } from "../api";
 import { EmptyLamps, LampGrid } from "../features/lamps/LampGrid";
 import { useLampList } from "../features/lamps/useLampList";
 import { useI18n } from "../i18n/I18nProvider";
@@ -56,9 +56,15 @@ export function GalleryPage() {
               title={q ? t("searchEmpty") : t("galleryEmpty")}
               action={
                 <VeitButton asChild>
-                  <Link to={user ? "/neu" : "/registrieren"} className="no-underline">
-                    {t("galleryStart")}
-                  </Link>
+                  {user ? (
+                    <Link to="/neu" className="no-underline">
+                      {t("galleryStart")}
+                    </Link>
+                  ) : (
+                    <a href={authClient.registerUrl("/neu")} className="no-underline">
+                      {t("galleryStart")}
+                    </a>
+                  )}
                 </VeitButton>
               }
             />

@@ -1,7 +1,8 @@
-import { lazy, Suspense, type ComponentType, type ReactNode } from "react";
+import { lazy, Suspense, useMemo, type ComponentType, type ReactNode } from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
-import { AppShell, VeitSpinner, VeitToastProvider } from "@veit/react-controls";
-import { AuthProvider } from "./api";
+import { veitAuthT, veitSsoRoutes } from "@veit/react-auth";
+import { VeitSpinner, VeitToastProvider } from "@veit/react-controls";
+import { ACCOUNT_URL, AuthProvider, LOGIN_URL } from "./api";
 import { ThemeProvider } from "./components/ThemeProvider";
 import { I18nProvider, useI18n } from "./i18n/I18nProvider";
 import { GalleryPage } from "./pages/GalleryPage";
@@ -34,9 +35,6 @@ const AccountPage = lazyPage(() => import("./pages/AccountPage").then((m) => m.A
 const UsersPage = lazyPage(() => import("./pages/admin/UsersPage").then((m) => m.UsersPage));
 const LampsPage = lazyPage(() => import("./pages/admin/LampsPage").then((m) => m.LampsPage));
 const SettingsPage = lazyPage(() => import("./pages/admin/SettingsPage").then((m) => m.SettingsPage));
-const LoginPage = lazyPage(() => import("./pages/AuthPages").then((m) => m.LoginPage));
-const RegisterRedirect = lazyPage(() => import("./pages/AuthPages").then((m) => () => <m.AccountRedirect register />));
-const AccountRedirect = lazyPage(() => import("./pages/AuthPages").then((m) => () => <m.AccountRedirect />));
 
 /** Solange eine Seite nachlädt: Kopfzeile schon da, darunter der Spinner. */
 function PageLoading() {
@@ -50,19 +48,15 @@ function PageLoading() {
   );
 }
 
-/** Wie PageLoading, aber ohne Kopfzeile – die Anmeldeseiten haben keine. */
-function AuthLoading() {
-  const { t } = useI18n();
-  return (
-    <AppShell variant="center">
-      <VeitSpinner size="lg" label={t("loading")} />
-    </AppShell>
-  );
+/** Texte der Anmeldeseiten in der Sprache der App. */
+function useAuthT() {
+  const { locale } = useI18n();
+  return useMemo(() => veitAuthT(locale), [locale]);
 }
 
 /** Seite, die erst beim Aufruf nachlädt. */
-function Page({ children, auth = false }: { children: ReactNode; auth?: boolean }) {
-  return <Suspense fallback={auth ? <AuthLoading /> : <PageLoading />}>{children}</Suspense>;
+function Page({ children }: { children: ReactNode }) {
+  return <Suspense fallback={<PageLoading />}>{children}</Suspense>;
 }
 
 /** Kurze Bestätigungen und Fehler von Aktionen. */
@@ -88,12 +82,8 @@ export function App() {
               <Route path="/admin/benutzer" element={<Page><UsersPage /></Page>} />
               <Route path="/admin/lampen" element={<Page><LampsPage /></Page>} />
               <Route path="/admin/einstellungen" element={<Page><SettingsPage /></Page>} />
-              <Route path="/anmelden" element={<Page auth><LoginPage /></Page>} />
-              {/* Konto-Seiten von früher: alles Weitere im zentralen Konto. */}
-              <Route path="/registrieren" element={<Page auth><RegisterRedirect /></Page>} />
-              <Route path="/passwort-vergessen" element={<Page auth><AccountRedirect /></Page>} />
-              <Route path="/passwort-neu" element={<Page auth><AccountRedirect /></Page>} />
-              <Route path="/e-mail-bestaetigen" element={<Navigate to="/" replace />} />
+              {/* Anmelden und alte Konto-Links: einheitlich aus dem Framework (Single Sign-on). */}
+              {veitSsoRoutes({ loginUrl: LOGIN_URL, accountUrl: ACCOUNT_URL, useT: useAuthT })}
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </Toasts>
