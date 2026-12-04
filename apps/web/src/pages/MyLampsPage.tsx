@@ -1,8 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Plus } from "lucide-react";
-import { VeitAlert, VeitButton, VeitTabBar } from "@veit/react-controls";
-import { useAccount } from "../api";
+import { VeitButton, VeitTabBar } from "@veit/react-controls";
 import { EmptyLamps, LampGrid } from "../features/lamps/LampGrid";
 import { useLampList } from "../features/lamps/useLampList";
 import { useI18n } from "../i18n";
@@ -21,10 +20,8 @@ export function MyLampsPage() {
 
 function MyLamps() {
   const { t } = useI18n();
-  const { user } = useAccount();
   const [sort, setSort] = useState<Sort>("new");
   const list = useLampList({ scope: "mine", sort });
-  const unverified = user !== null && user.email_verified_at === null;
 
   return (
     <div className="mx-auto flex w-full max-w-screen-2xl flex-col gap-6 px-3 py-6 sm:px-6 sm:py-10">
@@ -53,14 +50,6 @@ function MyLamps() {
           </VeitButton>
         </div>
       </header>
-      {unverified && (
-        <VeitAlert variant="warning">
-          {t("verifyHint")}{" "}
-          <Link to="/konto" className="text-primary">
-            {t("toAccount")}
-          </Link>
-        </VeitAlert>
-      )}
       <LampGrid
         lamps={list.lamps}
         error={list.error}

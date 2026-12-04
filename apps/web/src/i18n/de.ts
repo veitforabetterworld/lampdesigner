@@ -28,7 +28,6 @@ export const de = {
   login: "Anmelden",
   logout: "Abmelden",
 
-  verifyHint: "Bestätige bitte deine E-Mail-Adresse (Link in der Mail), dann kannst du Lampen speichern und bewerten.",
 
   unsavedTitle: "Änderungen verwerfen?",
   unsavedMessage: "Du hast ungespeicherte Änderungen.",
@@ -186,19 +185,7 @@ export const de = {
   adminShow: "Wieder einblenden",
   adminHiddenDone: "Lampe ausgeblendet.",
   adminShown: "Lampe wieder sichtbar.",
-  settingsTitle: "Einstellungen",
   settingsFromEnv: "Der Mailversand ist auf dem Server eingerichtet (STATE_DIR/env); die SMTP-Werte unten gelten nur, wenn dort nichts steht. Die Test-Mail nutzt immer die gültigen Werte.",
-  usersTitle: "Benutzer",
-  usersSsoHint: "Name, Adresse, Passwort und die Admin-Rolle verwaltet jede Person im Plenivo-Konto.",
-  usersAdminByRole: "Admin über die Rolle im Plenivo-Konto.",
-  usersMemberByRole: "Admin wird man über die Rolle „admin“ im Plenivo-Konto.",
-  toAccount: "Zum Konto",
-  usersEmpty: "Noch keine Konten.",
-  usersAdmin: "Admin",
-  usersLampCount: "{count} Lampen",
-  usersDeleteTitle: "Konto löschen?",
-  usersDeleteText: "Das Konto von {name} wird mit allen Lampen gelöscht.",
-  usersDeleted: "Konto gelöscht.",
 
   errTooLarge: "Die Daten sind zu groß.",
   errLampNotFound: "Diese Lampe gibt es nicht (mehr), oder sie ist privat.",
@@ -207,13 +194,6 @@ export const de = {
   errRatePrivate: "Nur öffentliche Lampen lassen sich bewerten.",
   errPreview: "Das Vorschaubild ist ungültig.",
   errTooComplex: "Die Lampe hat zu viele Dreiecke für ein STL.",
-  errUnverified: "Bestätige bitte zuerst deine E-Mail-Adresse.",
-  errAdminRequired: "Nur für Admins.",
-  errDeleteSelf: "Das eigene Konto löschst du über die Kontoseite.",
-  errAdminSelf: "Die eigenen Adminrechte kannst du dir nicht nehmen.",
-  errSmtpMissing: "Der Mailversand ist noch nicht eingerichtet.",
-  errTestMailFailed: "Die Test-Mail ging nicht raus.",
-  errSettingsInvalid: "Die Einstellung ist ungültig.",
 };
 
 export type MessageKey = keyof typeof de;

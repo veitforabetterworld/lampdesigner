@@ -228,7 +228,7 @@ describe("http contract", { skip: databaseUrl ? false : "DATABASE_URL (…_test)
   it("lets admins see everything and hide lamps", async () => {
     const member = await call("/v1/admin/lamps", { cookie: memberCookie });
     assert.equal(member.status, 403);
-    assert.deepEqual(await member.json(), { code: "admin.required" });
+    assert.equal(((await member.json()) as { code: string }).code, "auth.admin_required");
     const all = (await (await call("/v1/admin/lamps?q=Geheim", { cookie: adminCookie })).json()) as { lamps: Lamp[] };
     const lamp = all.lamps[0];
     assert.equal(lamp.name, "Geheim");
@@ -240,17 +240,33 @@ describe("http contract", { skip: databaseUrl ? false : "DATABASE_URL (…_test)
     const own = (await (await call(`/v1/lamps/${lamp.id}`, { cookie: memberCookie })).json()) as Lamp;
     assert.equal(own.hidden, true);
 
+    // Benutzerliste aus dem Framework (registerFastifyAdminUsers) mit der Zahl der Lampen.
     const users = (await (await call("/v1/admin/users", { cookie: adminCookie })).json()) as {
-      users: Array<{ id: string; email: string; lamp_count: number }>;
+      users: Array<{ id: string; email: string; lamp_count: number; roles: string[]; last_login_at: string | null }>;
+      manage_url: string | null;
     };
+    assert.equal(users.manage_url, null);
     const owner = users.users.find((u) => u.email === "altbestand@lampdesigner.invalid");
     assert.ok((owner?.lamp_count ?? 0) >= 50);
+    const adminRow = users.users.find((u) => u.email === ADMIN)!;
+    assert.deepEqual(adminRow.roles, ["admin"]);
+    assert.notEqual(adminRow.last_login_at, null);
+    assert.equal((await call("/v1/admin/users", { cookie: memberCookie })).status, 403);
+    const self = await call(`/v1/admin/users/${adminRow.id}`, { cookie: adminCookie, method: "DELETE" });
+    assert.equal(((await self.json()) as { code: string }).code, "auth.admin_delete_self");
     const memberRow = users.users.find((u) => u.email === `member@${DOMAIN}`)!;
-    // Admin, Passwort und Adresse liegen im zentralen Konto.
+    // Admin, Passwort und Adresse liegen im zentralen Konto: keine lokalen Schalter.
     for (const path of ["admin", "password-reset", "approve"]) {
       const res = await call(`/v1/admin/users/${memberRow.id}/${path}`, { cookie: adminCookie, method: path === "admin" ? "PUT" : "POST", body: json({ admin: true }) });
       assert.equal(res.status, 404, path);
     }
+
+    // Einstellungen und Test-Mail (ohne SMTP: settings.smtp_missing).
+    const settings = await call("/v1/admin/settings", { cookie: adminCookie });
+    assert.equal(settings.status, 200);
+    const mail = await call("/v1/admin/settings/test-mail", { cookie: adminCookie, method: "POST", body: json({}) });
+    assert.equal(mail.status, 400);
+    assert.equal(((await mail.json()) as { code: string }).code, "settings.smtp_missing");
   });
 
   it("keeps the local account routes closed without LOCAL_LOGIN", async () => {
@@ -279,7 +295,7 @@ describe("http contract", { skip: databaseUrl ? false : "DATABASE_URL (…_test)
     }
   });
 
-  it("registers new accounts verified while no mail can be sent (LOCAL_LOGIN)", async () => {
+  it("registers emergency accounts verified and never as admin (LOCAL_LOGIN)", async () => {
     const res = await call("/v1/auth/register", {
       method: "POST",
       body: json({ email: `neu@${DOMAIN}`, password, first_name: "Neu", last_name: "Konto" }),
@@ -288,5 +304,6 @@ describe("http contract", { skip: databaseUrl ? false : "DATABASE_URL (…_test)
     assert.match(res.headers.get("set-cookie") ?? "", /^ld_session=/);
     const body = (await res.json()) as { user: { is_admin: boolean; email_verified_at: string | null } };
     assert.equal(body.user.is_admin, false);
+    assert.notEqual(body.user.email_verified_at, null);
   });
 });

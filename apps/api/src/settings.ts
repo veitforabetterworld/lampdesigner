@@ -7,7 +7,7 @@ import { credentialsBox } from "./secrets.js";
 export const INTERNAL_SECRETS = ["auth_mfa_key"] as const;
 
 /**
- * app_settings (@veit/app-settings): Freischaltung per Mail, intern erzeugte Schlüssel und SMTP als Rückfall, wenn in
+ * app_settings (@veit/app-settings): intern erzeugte Schlüssel und SMTP als Rückfall, wenn in
  * STATE_DIR/env nichts steht. Gleiche Schlüssel wie plenivo (smtp_host, smtp_pass, mail_from, …), damit auch die
  * Umgebungsvariablen dieselben Namen haben (mail.ts).
  */

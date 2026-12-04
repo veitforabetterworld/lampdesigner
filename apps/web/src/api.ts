@@ -1,5 +1,6 @@
 import { createAuthProvider, createOidcAuthClient, useAuth, veitFetchJson, VeitApiError, type VeitWireUser } from "@veit/react-auth";
 import { createRestAccountClient } from "@veit/react-account";
+import { createRestAdminUsersClient } from "@veit/react-admin";
 import { createRestAppSettingsClient } from "@veit/react-app-settings";
 import { formatLocalizedDateTime } from "@veit/intl";
 import type { LampParams } from "@lampdesigner/lamp";
@@ -19,7 +20,9 @@ export type AccountUser = VeitWireUser & { is_admin: boolean; picture_url?: stri
 /** Anmelden und Abmelden laufen über /api/v1/auth/login und /logout (@veit/oidc-client). */
 export const authClient = createOidcAuthClient<AccountUser>(API_BASE, (wire) => wire as AccountUser);
 export const accountClient = createRestAccountClient(API_BASE, veitFetchJson, (iso) => formatLocalizedDateTime(getActiveLocale(), iso));
+/** Adminbereich: Einstellungen mit Test-Mail und Benutzerliste (Routen aus apps/api admin.ts, Framework). */
 export const settingsClient = createRestAppSettingsClient(`${API_BASE}/admin/settings`, veitFetchJson);
+export const adminUsersClient = createRestAdminUsersClient(`${API_BASE}/admin/users`, veitFetchJson, { allowDelete: true });
 export const AuthProvider = createAuthProvider<AccountUser>(authClient);
 
 export function useAccount() {
@@ -87,25 +90,10 @@ export const lampsApi = {
   },
 };
 
-export type AdminAccount = {
-  id: string;
-  email: string;
-  first_name: string;
-  last_name: string;
-  email_verified_at: string | null;
-  is_admin: boolean;
-  created_at: string;
-  lamp_count: number;
-};
-
 const admin = <T>(path: string, method = "GET", body?: unknown) => api<T>(`/admin${path}`, method, body);
 
 export const adminApi = {
-  users: () => admin<{ users: AdminAccount[] }>("/users"),
-  deleteUser: (id: string) => admin<null>(`/users/${id}`, "DELETE"),
   lamps: (options: { q?: string; limit?: number; offset?: number }) => admin<LampList>(`/lamps?${listQuery(options)}`),
   setHidden: (id: string, hidden: boolean) => admin<LampDetail>(`${lampPath(id)}/hidden`, "PUT", { hidden }),
   mail: () => admin<{ smtp_from_env: boolean }>("/mail"),
-  /** Test-Mail mit den gültigen SMTP-Einstellungen an den angemeldeten Admin. */
-  testMail: () => admin<{ ok: boolean }>("/settings/test-mail", "POST", {}),
 };
