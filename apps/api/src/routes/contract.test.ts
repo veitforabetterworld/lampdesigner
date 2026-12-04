@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdtempSync, writeFileSync } from "node:fs";
+import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, before, describe, it } from "node:test";
@@ -10,7 +10,8 @@ import { startTestServer, type TestServer } from "../test-server.js";
 /**
  * Verträge der HTTP-Schnittstelle, die die Web-App sieht: Health, Fehlerformat, Konten, Lampen (Galerie, eigene,
  * Sichtbarkeit, Bewertung, Remix, Vorschau, STL), Adminbereich. Gegen eine echte Datenbank (DATABASE_URL), sonst
- * übersprungen. Die Code-Migration legt dabei den ersten Nutzer aus ADMIN_EMAIL an und übernimmt den Altbestand.
+ * übersprungen. Die Code-Migration übernimmt den Altbestand für ein Konto ohne Login. Angemeldet wird hier mit dem
+ * Notfall-Login (LOCAL_LOGIN=1); ohne ihn sind die lokalen Kontowege gesperrt (Konten kommen per SSO).
  */
 
 // Die Tests leeren die Datenbank: nur gegen eine Datenbank, deren Name auf _test endet.
@@ -30,12 +31,11 @@ describe("http contract", { skip: databaseUrl ? false : "DATABASE_URL (…_test)
     process.env.CREDENTIALS_KEY ??= "test-credentials-key-0123456789abcdef";
     const work = mkdtempSync(join(tmpdir(), "lampdesigner-"));
     process.env.STORAGE_DIR = join(work, "storage");
-    process.env.ADMIN_EMAIL = ADMIN;
-    process.env.ADMIN_INITIAL_PASSWORD_FILE = join(work, "admin-initial-password");
-    writeFileSync(process.env.ADMIN_INITIAL_PASSWORD_FILE, `${password}\n`);
+    process.env.LOCAL_LOGIN = "1";
+    for (const key of ["SSO_ISSUER", "SSO_CLIENT_ID", "SSO_CLIENT_SECRET"]) delete process.env[key];
     for (const key of Object.keys(process.env)) if (key.startsWith("SMTP_") || key === "MAIL_FROM") delete process.env[key];
     const { pool } = await import("../db/client.js");
-    // Frische Datenbank wie beim ersten Deploy: der Runner legt alles an, die Code-Migration den Admin und die Lampen.
+    // Frische Datenbank wie beim ersten Deploy: der Runner legt alles an, die Code-Migration die Lampen.
     await pool.query("DROP SCHEMA public CASCADE; CREATE SCHEMA public; DROP SCHEMA IF EXISTS drizzle CASCADE");
     const { migrate } = await import("../db/migrate.js");
     const result = await migrate();
@@ -44,10 +44,11 @@ describe("http contract", { skip: databaseUrl ? false : "DATABASE_URL (…_test)
     const { ensureAccountSecrets } = await import("../accounts.js");
     await ensureAccountSecrets();
     const hash = await bcrypt.hash(password, 4);
-    for (const name of ["member", "other"]) {
+    // Admin wird man über die Rolle im zentralen Konto; hier direkt gesetzt.
+    for (const name of ["admin", "member", "other"]) {
       await pool.query(
-        `INSERT INTO users (email, first_name, last_name, password_hash, email_verified_at) VALUES ($1, 'Test', $2, $3, NOW())`,
-        [`${name}@${DOMAIN}`, name, hash],
+        `INSERT INTO users (email, first_name, last_name, password_hash, email_verified_at, is_admin) VALUES ($1, 'Test', $2, $3, NOW(), $4)`,
+        [`${name}@${DOMAIN}`, name, hash, name === "admin"],
       );
     }
     server = await startTestServer();
@@ -106,11 +107,10 @@ describe("http contract", { skip: databaseUrl ? false : "DATABASE_URL (…_test)
     assert.deepEqual(await missing.json(), { code: "not_found" });
   });
 
-  it("created the first admin and imported the legacy lamps", async () => {
-    const me = (await (await call("/v1/me", { cookie: adminCookie })).json()) as { email: string; is_admin: boolean; email_verified_at: string | null };
+  it("imported the legacy lamps", async () => {
+    const me = (await (await call("/v1/me", { cookie: adminCookie })).json()) as { email: string; is_admin: boolean };
     assert.equal(me.email, ADMIN);
     assert.equal(me.is_admin, true);
-    assert.ok(me.email_verified_at);
     const gallery = (await (await call("/v1/lamps?limit=60")).json()) as { lamps: Lamp[]; total: number };
     assert.ok(gallery.total >= 50, `total ${gallery.total}`);
     assert.ok(gallery.lamps.every((l) => l.legacy && l.visibility === "public"));
@@ -225,7 +225,7 @@ describe("http contract", { skip: databaseUrl ? false : "DATABASE_URL (…_test)
     assert.equal(notImage.status, 400);
   });
 
-  it("lets admins see everything, hide lamps and send reset links", async () => {
+  it("lets admins see everything and hide lamps", async () => {
     const member = await call("/v1/admin/lamps", { cookie: memberCookie });
     assert.equal(member.status, 403);
     assert.deepEqual(await member.json(), { code: "admin.required" });
@@ -243,15 +243,43 @@ describe("http contract", { skip: databaseUrl ? false : "DATABASE_URL (…_test)
     const users = (await (await call("/v1/admin/users", { cookie: adminCookie })).json()) as {
       users: Array<{ id: string; email: string; lamp_count: number }>;
     };
-    const admin = users.users.find((u) => u.email === ADMIN);
-    assert.ok((admin?.lamp_count ?? 0) >= 50);
+    const owner = users.users.find((u) => u.email === "altbestand@lampdesigner.invalid");
+    assert.ok((owner?.lamp_count ?? 0) >= 50);
     const memberRow = users.users.find((u) => u.email === `member@${DOMAIN}`)!;
-    // Ohne SMTP kann keine Mail raus: der Auth-Server meldet das als eigenen Code.
-    const reset = await call(`/v1/admin/users/${memberRow.id}/password-reset`, { cookie: adminCookie, method: "POST" });
-    assert.ok([200, 503].includes(reset.status), `reset ${reset.status}`);
+    // Admin, Passwort und Adresse liegen im zentralen Konto.
+    for (const path of ["admin", "password-reset", "approve"]) {
+      const res = await call(`/v1/admin/users/${memberRow.id}/${path}`, { cookie: adminCookie, method: path === "admin" ? "PUT" : "POST", body: json({ admin: true }) });
+      assert.equal(res.status, 404, path);
+    }
   });
 
-  it("registers new accounts verified while no mail can be sent", async () => {
+  it("keeps the local account routes closed without LOCAL_LOGIN", async () => {
+    delete process.env.LOCAL_LOGIN;
+    const closed = await startTestServer();
+    try {
+      const login = await fetch(`${closed.base}/v1/auth/login`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: `member@${DOMAIN}`, password }),
+      });
+      assert.equal(login.status, 403);
+      assert.equal(((await login.json()) as { code: string }).code, "auth.sso_only");
+      const register = await fetch(`${closed.base}/v1/auth/register`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: `zu@${DOMAIN}`, password, first_name: "Zu", last_name: "Konto" }),
+      });
+      assert.equal(register.status, 403);
+      // Die Sitzung bleibt: /me mit dem Cookie aus dem Notfall-Login.
+      const me = await fetch(`${closed.base}/v1/me`, { headers: { Cookie: memberCookie } });
+      assert.equal(me.status, 200);
+    } finally {
+      process.env.LOCAL_LOGIN = "1";
+      await closed.close();
+    }
+  });
+
+  it("registers new accounts verified while no mail can be sent (LOCAL_LOGIN)", async () => {
     const res = await call("/v1/auth/register", {
       method: "POST",
       body: json({ email: `neu@${DOMAIN}`, password, first_name: "Neu", last_name: "Konto" }),

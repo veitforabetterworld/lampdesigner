@@ -48,6 +48,9 @@ importers:
       '@veit/node-server':
         specifier: workspace:*
         version: link:../../veit-framework/packages/node-server
+      '@veit/oidc-client':
+        specifier: workspace:*
+        version: link:../../veit-framework/packages/oidc-client
       '@veit/secret-box':
         specifier: workspace:*
         version: link:../../veit-framework/packages/secret-box
@@ -272,9 +275,6 @@ importers:
       bcryptjs:
         specifier: ^3.0.2
         version: 3.0.3
-      express:
-        specifier: ^4.21.2
-        version: 4.22.3
       nodemailer:
         specifier: ^10.3.1
         version: 10.4.0
@@ -282,9 +282,6 @@ importers:
         specifier: ^13.4.0
         version: 13.6.0
     devDependencies:
-      '@types/express':
-        specifier: ^5.0.0
-        version: 5.0.6
       '@types/node':
         specifier: ^22.10.5
         version: 22.20.5
@@ -396,6 +393,40 @@ importers:
       '@types/node':
         specifier: ^22.10.5
         version: 22.20.5
+      tsx:
+        specifier: ^4.19.2
+        version: 4.23.15
+      typescript:
+        specifier: ^5.7.2
+        version: 5.9.3
+
+  veit-framework/packages/oidc-client:
+    dependencies:
+      '@veit/auth-server':
+        specifier: workspace:*
+        version: link:../auth-server
+      jose:
+        specifier: ^6.2.19
+        version: 6.2.19
+      openid-client:
+        specifier: ^6.9.1
+        version: 6.9.1
+    devDependencies:
+      '@types/node':
+        specifier: ^22.10.5
+        version: 22.20.5
+      '@types/pg':
+        specifier: ^8.11.10
+        version: 8.23.1
+      '@veit/zitadel':
+        specifier: workspace:*
+        version: link:../zitadel
+      fastify:
+        specifier: ^5.2.1
+        version: 5.12.8
+      pg:
+        specifier: ^8.13.1
+        version: 8.23.1
       tsx:
         specifier: ^4.19.2
         version: 4.23.15
@@ -907,6 +938,18 @@ importers:
       pg:
         specifier: ^8.13.1
         version: 8.23.1
+      tsx:
+        specifier: ^4.19.2
+        version: 4.23.15
+      typescript:
+        specifier: ^5.7.2
+        version: 5.9.3
+
+  veit-framework/packages/zitadel:
+    devDependencies:
+      '@types/node':
+        specifier: ^22.10.5
+        version: 22.20.5
       tsx:
         specifier: ^4.19.2
         version: 4.23.15
@@ -2757,6 +2800,9 @@ packages:
     resolution: {integrity: sha512-AC/7JofJvZGrrneWNaEnJeOLUx+JlGt7tNa0wZiRPT4MY1wmfKjt2+6O2p2uz2+skll8OZZmJMNqeke7kKbNgQ==}
     hasBin: true
 
+  jose@6.2.19:
+    resolution: {integrity: sha512-NnThKzdK4dJTUQOBoMB0bF3Xmw4EtbFTo4xzeLaoBwcuOdBVDQcKB3/86DUTWjVMXkZOdaqZVo2OU6DllhS+9Q==}
+
   js-yaml@4.3.2:
     resolution: {integrity: sha512-SFNOvSJ+Dgf/9An904Yx+CgSlIPCkIpao4qo51lpee25TIRejdH3rhR4EZMGoNx3/TP3O+wzWuiTFl4sqbltzA==}
     hasBin: true
@@ -2978,6 +3024,9 @@ packages:
     resolution: {integrity: sha512-fyy6r4Q5euRJ9Qr3Cts9K7SZrfe9zmz9oLOYiAR02MEJRDRci+99y0OoYBYBgpLffOqkkjXrB/d26VfiMje/kA==}
     engines: {node: '>=20.0.0'}
 
+  oauth4webapi@3.8.9:
+    resolution: {integrity: sha512-gyn4jpaxyYFm1epl3mwqc1sFShLjT9eq/63JW+Nvk286Lz6FC72pVv/SyhJHxo+sQiHEcjIHs4TtFKX/+Md07A==}
+
   object-inspect@1.13.4:
     resolution: {integrity: sha512-W67iLl4J2EXEGTbfeHCffrjDfitvLANg0UlX3wFUUSTx92KXRFegMHUVgSqE+wvhAbi4WqjGg9czysTV2Epbew==}
     engines: {node: '>= 0.4'}
@@ -2996,6 +3045,9 @@ packages:
   opencollective-postinstall@2.0.3:
     resolution: {integrity: sha512-8AV/sCtuzUeTo8gQK5qDZzARrulB3egtLzFgteqB2tcT4Mw7B8Kt7JcDHmltjz6FOAHsvTevk70gZEbhM4ZS9Q==}
     hasBin: true
+
+  openid-client@6.9.1:
+    resolution: {integrity: sha512-wysSRjtNRRpu1S/HCVaQ7LRPSNc42lhS1szB1SihVTcA2kAarpzKyvAd+sjFX41ky7iDblGerORC8ASwpt3zqA==}
 
   optionator@0.9.4:
     resolution: {integrity: sha512-6IpQ7mKUxRcZNLIObR0hz7lxsapSSIYNZJwXPGeF0mTVqGKFIXj1DQcMoT22S3ROcLyY/rz0PWaWZ9ayWmad9g==}
@@ -5143,6 +5195,8 @@ snapshots:
 
   jiti@2.7.0: {}
 
+  jose@6.2.19: {}
+
   js-yaml@4.3.2:
     dependencies:
       argparse: 2.0.1
@@ -5330,6 +5384,8 @@ snapshots:
 
   nodemailer@10.4.0: {}
 
+  oauth4webapi@3.8.9: {}
+
   object-inspect@1.13.4: {}
 
   obliterator@2.0.5: {}
@@ -5341,6 +5397,11 @@ snapshots:
       ee-first: 1.1.1
 
   opencollective-postinstall@2.0.3: {}
+
+  openid-client@6.9.1:
+    dependencies:
+      jose: 6.2.19
+      oauth4webapi: 3.8.9
 
   optionator@0.9.4:
     dependencies:

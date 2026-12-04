@@ -57,7 +57,7 @@ jobs:
       - name: Audit
         run: pnpm check:audit
 
-  # Migrationen mit veit-db-migrate: frische Datenbank, erster Nutzer aus ADMIN_EMAIL, Altbestand, zweiter Lauf leer.
+  # Migrationen mit veit-db-migrate: frische Datenbank, Altbestand mit eigenem Konto, zweiter Lauf leer.
   migrate:
     runs-on: ubuntu-latest
     services:

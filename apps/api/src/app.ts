@@ -9,6 +9,7 @@ import { pool } from "./db/client.js";
 import { env } from "./env.js";
 import { registerBodyParsers, registerErrorHandlers } from "./http.js";
 import { registerLampRoutes } from "./routes/lamps.js";
+import { registerSso } from "./sso.js";
 
 /** Alle Routen der API liegen unter /v1; nginx reicht /api/… ohne Präfix weiter. */
 export const PREFIX = "/v1";
@@ -38,14 +39,17 @@ export async function createApp(): Promise<FastifyInstance> {
     if (req.method === "POST" && req.url.startsWith(`${PREFIX}/auth/`)) return authLimit.call(app, req, reply);
   });
 
-  // Sitzung (Cookie ld_session) wird bei jeder Anfrage aufgelöst (getAuthUser).
-  registerFastifyAuth(app, {
+  // Sitzung (Cookie ld_session) wird bei jeder Anfrage aufgelöst (getAuthUser). Konten kommen vom zentralen Konto
+  // (sso.ts); die lokalen Kontowege (Registrieren, Passwort, MFA) nur im Notfall mit LOCAL_LOGIN=1.
+  const auth = registerFastifyAuth(app, {
     service: authService,
     cookieName: AUTH_COOKIE,
     prefix: PREFIX,
     extendUser,
+    localLogin: process.env.LOCAL_LOGIN === "1",
     ...(env.publicUrl ? { origin: () => env.publicUrl } : {}),
   });
+  registerSso(app, auth, PREFIX, env.publicUrl);
 
   registerAdminRoutes(app, PREFIX);
   registerLampRoutes(app, PREFIX);

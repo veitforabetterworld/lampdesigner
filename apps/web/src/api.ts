@@ -1,4 +1,4 @@
-import { createAuthProvider, createRestAuthClient, useAuth, veitFetchJson, VeitApiError, type VeitWireUser } from "@veit/react-auth";
+import { createAuthProvider, createOidcAuthClient, useAuth, veitFetchJson, VeitApiError, type VeitWireUser } from "@veit/react-auth";
 import { createRestAccountClient } from "@veit/react-account";
 import { createRestAppSettingsClient } from "@veit/react-app-settings";
 import { formatLocalizedDateTime } from "@veit/intl";
@@ -8,10 +8,14 @@ import { getActiveLocale } from "./i18n/locale";
 /** Die API hinter nginx (und dem Vite-Proxy): /api/v1/… */
 export const API_BASE = "/api/v1";
 
-/** Angemeldeter Nutzer, wie apps/api ihn schickt (@veit/auth-server), mit Admin-Flag. */
-export type AccountUser = VeitWireUser & { is_admin: boolean };
+/** Das zentrale Konto (Single Sign-on): Profil, Passwort, Anmeldung, Registrierung. */
+export const ACCOUNT_URL = import.meta.env.VITE_ACCOUNT_URL || "https://account.plenivo.de/konto";
 
-export const authClient = createRestAuthClient<AccountUser>(API_BASE, (wire) => wire as AccountUser);
+/** Angemeldeter Nutzer, wie apps/api ihn schickt (@veit/auth-server), mit Admin-Flag (Rolle im Konto) und Bild. */
+export type AccountUser = VeitWireUser & { is_admin: boolean; picture_url?: string | null };
+
+/** Anmelden und Abmelden laufen über /api/v1/auth/login und /logout (@veit/oidc-client). */
+export const authClient = createOidcAuthClient<AccountUser>(API_BASE, (wire) => wire as AccountUser);
 export const accountClient = createRestAccountClient(API_BASE, veitFetchJson, (iso) => formatLocalizedDateTime(getActiveLocale(), iso));
 export const settingsClient = createRestAppSettingsClient(`${API_BASE}/admin/settings`, veitFetchJson);
 export const AuthProvider = createAuthProvider<AccountUser>(authClient);
@@ -95,11 +99,7 @@ export type AdminAccount = {
 const admin = <T>(path: string, method = "GET", body?: unknown) => api<T>(`/admin${path}`, method, body);
 
 export const adminApi = {
-  users: () => admin<{ users: AdminAccount[]; verification_required: boolean }>("/users"),
-  setVerificationRequired: (enabled: boolean) => admin<{ verification_required: boolean }>("/users/verification", "PUT", { enabled }),
-  approveUser: (id: string) => admin<AdminAccount>(`/users/${id}/approve`, "POST", {}),
-  setAdmin: (id: string, isAdmin: boolean) => admin<AdminAccount>(`/users/${id}/admin`, "PUT", { admin: isAdmin }),
-  resetUserPassword: (id: string) => admin<{ ok: boolean }>(`/users/${id}/password-reset`, "POST", {}),
+  users: () => admin<{ users: AdminAccount[] }>("/users"),
   deleteUser: (id: string) => admin<null>(`/users/${id}`, "DELETE"),
   lamps: (options: { q?: string; limit?: number; offset?: number }) => admin<LampList>(`/lamps?${listQuery(options)}`),
   setHidden: (id: string, hidden: boolean) => admin<LampDetail>(`${lampPath(id)}/hidden`, "PUT", { hidden }),

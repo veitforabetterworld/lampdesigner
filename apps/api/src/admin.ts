@@ -2,17 +2,7 @@ import type { FastifyInstance, FastifyRequest, preHandlerAsyncHookHandler } from
 import { z } from "zod";
 import { registerFastifyAppSettings } from "@veit/app-settings/fastify";
 import { getAuthUser } from "@veit/auth-server/fastify";
-import {
-  approveAccount,
-  isAdmin,
-  listAccounts,
-  removeAccount,
-  sendResetLink,
-  sendSmtpTestMail,
-  setAccountAdmin,
-  setVerificationRequired,
-  verificationRequired,
-} from "./accounts.js";
+import { isAdmin, listAccounts, removeAccount, sendSmtpTestMail } from "./accounts.js";
 import { HttpError, parse } from "./http.js";
 import { SMTP_FROM_ENV } from "./mail.js";
 import { registerAdminLampRoutes } from "./routes/lamps.js";
@@ -35,33 +25,13 @@ function actorOf(req: FastifyRequest) {
 
 const idOf = (req: FastifyRequest) => parse(userIdParam, (req.params as { id?: string }).id);
 
-/** Adminbereich ({prefix}/admin): Benutzer, Lampen und Einstellungen (SMTP mit Test-Mail), wie in den Vorlagen. */
+/** Adminbereich ({prefix}/admin): Benutzer, Lampen und Einstellungen (SMTP mit Test-Mail). */
 export function registerAdminRoutes(app: FastifyInstance, prefix: string): void {
   const base = `${prefix}/admin`;
   const admin = { preHandler: requireAdmin };
 
-  app.get(`${base}/users`, admin, async () => ({
-    users: await listAccounts(),
-    verification_required: await verificationRequired(),
-  }));
-
-  app.put(`${base}/users/verification`, admin, async (req) => {
-    const body = parse(z.object({ enabled: z.boolean() }), req.body);
-    await setVerificationRequired(body.enabled);
-    return { verification_required: await verificationRequired() };
-  });
-
-  app.post(`${base}/users/:id/approve`, admin, async (req) => approveAccount(idOf(req)));
-
-  app.put(`${base}/users/:id/admin`, admin, async (req) => {
-    const body = parse(z.object({ admin: z.boolean() }), req.body);
-    return setAccountAdmin(actorOf(req).id, idOf(req), body.admin);
-  });
-
-  app.post(`${base}/users/:id/password-reset`, admin, async (req) => {
-    await sendResetLink(idOf(req), req);
-    return { ok: true };
-  });
+  // Konten zum Ansehen und Löschen; Admin wird man über die Rolle im zentralen Konto, Passwort und Adresse liegen dort.
+  app.get(`${base}/users`, admin, async () => ({ users: await listAccounts() }));
 
   app.delete(`${base}/users/:id`, admin, async (req, reply) => {
     await removeAccount(actorOf(req).id, idOf(req));

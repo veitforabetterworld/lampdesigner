@@ -6,7 +6,7 @@
   "scripts": {
     "preinstall": "node veit-framework/scripts/only-pnpm.cjs",
     "prepare": "node veit-framework/scripts/install-git-hooks.mjs",
-    "build:deps": "pnpm --filter @veit/secret-box --filter @veit/app-settings --filter @veit/db --filter @veit/node-server --filter @veit/auth-server --filter @veit/password-policy --filter @veit/intl run build && pnpm --filter @lampdesigner/lamp run build",
+    "build:deps": "pnpm --filter @veit/secret-box --filter @veit/app-settings --filter @veit/db --filter @veit/node-server --filter @veit/auth-server --filter @veit/zitadel --filter @veit/oidc-client --filter @veit/password-policy --filter @veit/intl run build && pnpm --filter @lampdesigner/lamp run build",
     "build": "pnpm -r --filter @lampdesigner/api --filter @lampdesigner/web run build",
     "typecheck": "pnpm -r --filter @lampdesigner/lamp --filter @lampdesigner/api --filter @lampdesigner/web run typecheck",
     "lint": "pnpm -r --filter @lampdesigner/lamp --filter @lampdesigner/api --filter @lampdesigner/web run lint",

@@ -30,10 +30,17 @@ Namen und Verweise des alten Objekts).
 ### Altbestand
 
 `pnpm import:legacy "<alter Ordner>/vases"` liest die serialisierten PHP-Objekte ohne PHP und schreibt den Seed. Die
-Code-Migration `0001_admin_and_legacy_lamps` legt beim ersten Deploy den ersten Nutzer an (E-Mail aus `ADMIN_EMAIL`,
-Passwort aus `STATE_DIR/keys/admin-initial-password`, Admin, bestätigt) und übernimmt die Lampen als öffentliche
-Lampen dieses Kontos mit altem Zeitstempel und Bewertungen. Ein Eintrag ohne Höhe und Radius (ohne Form gespeichert)
+Code-Migration `0001_admin_and_legacy_lamps` übernimmt die Lampen beim ersten Deploy als öffentliche Lampen mit altem
+Zeitstempel und Bewertungen. Sie gehören dem ersten Admin oder, bei leerer Datenbank, einem Konto „Lampdesigner“
+(`altbestand@lampdesigner.invalid`) ohne Passwort, das sich nie anmelden kann. Ein Eintrag ohne Höhe und Radius (ohne Form gespeichert)
 fällt weg.
+
+## Konten
+
+Angemeldet wird über das zentrale Konto auf `account.plenivo.de` (Single Sign-on, `veit-framework/docs/sso.md`).
+Name, E-Mail, Profilbild und Passwort verwaltet jede Person dort; Admin ist, wer im Projekt „lampdesigner“ die Rolle
+`admin` hat. Der Lampdesigner ist offen: jedes Konto darf rein. Nur im Notfall schaltet `LOCAL_LOGIN=1` (Instanz-Datei)
+die lokale Anmeldung mit Passwort wieder ein.
 
 ## Entwicklung
 
@@ -41,7 +48,7 @@ fällt weg.
 git clone -b development --recurse-submodules https://github.com/veitforabetterworld/lampdesigner.git
 pnpm install
 pnpm build:deps
-cp .env.example .env        # DATABASE_URL, CREDENTIALS_KEY, ADMIN_EMAIL, ADMIN_INITIAL_PASSWORD_FILE
+cp .env.example .env        # DATABASE_URL, CREDENTIALS_KEY, SSO_ISSUER, SSO_CLIENT_ID, SSO_CLIENT_SECRET
 pnpm --filter @lampdesigner/api db:migrate
 pnpm dev:api                # http://127.0.0.1:3060
 pnpm dev:web                # http://localhost:5293
@@ -61,8 +68,8 @@ pm2, Health-Check `/v1/health/ready`, Rollback). Auf dem Pi:
 
 - `/etc/veit/lampdesigner/instance.env` (Vorlage `deploy/instances/lampdesigner.env.example`)
 - `STATE_DIR/env`: `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM` (Namen wie plenivo,
-  optional `SMTP_URL`, `SMTP_TLS_REJECT_UNAUTHORIZED`), `ADMIN_EMAIL`, `PUBLIC_URL`
-- `STATE_DIR/keys/master.key`, `STATE_DIR/keys/admin-initial-password` (nur für den ersten Deploy)
+  optional `SMTP_URL`, `SMTP_TLS_REJECT_UNAUTHORIZED`), `PUBLIC_URL`, `SSO_CLIENT_ID`, `SSO_CLIENT_SECRET`
+- `STATE_DIR/keys/master.key`
 - `STATE_DIR/storage/previews`: Vorschaubilder (gesichert mit `storage/`)
 
 ## Lizenz

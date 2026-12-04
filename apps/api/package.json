@@ -20,6 +20,7 @@
     "@veit/auth-server": "workspace:*",
     "@veit/db": "workspace:*",
     "@veit/node-server": "workspace:*",
+    "@veit/oidc-client": "workspace:*",
     "@veit/secret-box": "workspace:*",
     "bcryptjs": "^3.0.3",
     "drizzle-orm": "^0.45.2",

@@ -1,6 +1,5 @@
 import { and, asc, eq, ne, sql } from "drizzle-orm";
-import type { FastifyRequest } from "fastify";
-import { AuthService, authFail, isAuthError, type AuthMailer, type RequestInfo, type UserId } from "@veit/auth-server";
+import { AuthService, authFail, isAuthError, type AuthMailer, type UserId } from "@veit/auth-server";
 import { createPgAuthStore } from "@veit/auth-server/pg";
 import { createSecretBox } from "@veit/secret-box";
 import { db, pool } from "./db/client.js";
@@ -12,9 +11,9 @@ import { MFA_TOTP_CONTEXT } from "./secrets.js";
 import { appSettings } from "./settings.js";
 
 /**
- * Konten (veit-framework: @veit/auth-server). Offene Registrierung mit E-Mail und Passwort; wer Lampen speichern oder
- * bewerten will, braucht eine bestätigte Adresse (solange Mails gehen). Admin ist, wer users.is_admin hat: der erste
- * Nutzer (Code-Migration aus ADMIN_EMAIL) und wen ein Admin dazu macht.
+ * Konten (veit-framework: @veit/auth-server). Angemeldet wird über das zentrale Konto (sso.ts); Name, E-Mail, Bild und
+ * users.is_admin (Projektrolle `admin`) folgen bei jedem Login dem Konto. Registrieren, Passwort und Bestätigungsmail
+ * gibt es hier nur im Notfall-Login (LOCAL_LOGIN=1); dafür bleiben Mailer und Bestätigungspflicht.
  */
 
 let mfaKey = "";
@@ -38,10 +37,6 @@ export async function verificationRequired(): Promise<boolean> {
   if (value === "1") return true;
   if (value === "0") return false;
   return mailSender.configured();
-}
-
-export async function setVerificationRequired(on: boolean): Promise<void> {
-  await appSettings.set("account_verification", on ? "1" : "0");
 }
 
 /** Test-Mail mit den gültigen SMTP-Einstellungen an den angemeldeten Admin. */
@@ -139,19 +134,6 @@ async function accountById(id: string): Promise<AccountRow> {
   return row;
 }
 
-export async function approveAccount(id: string): Promise<AccountRow> {
-  await accountById(id);
-  await markVerified(id);
-  return accountById(id);
-}
-
-export async function setAccountAdmin(actorId: UserId, id: string, admin: boolean): Promise<AccountRow> {
-  if (!admin && String(actorId) === id) throw new HttpError(400, "account.admin_self");
-  await accountById(id);
-  await db.update(users).set({ isAdmin: admin }).where(eq(users.id, id));
-  return accountById(id);
-}
-
 export async function removeAccount(actorId: UserId, targetId: string): Promise<void> {
   if (String(actorId) === targetId) throw new HttpError(400, "account.delete_self");
   await accountById(targetId);
@@ -160,29 +142,6 @@ export async function removeAccount(actorId: UserId, targetId: string): Promise<
   } catch (error) {
     if (isAuthError(error) && error.code === "auth.last_admin") throw new HttpError(400, "auth.last_admin");
     throw error;
-  }
-}
-
-function firstHeader(req: FastifyRequest, name: string): string {
-  const value = req.headers[name];
-  return String(Array.isArray(value) ? value[0] : (value ?? "")).split(",")[0].trim();
-}
-
-/** Wie @veit/auth-server: Herkunft der Web-App aus X-Forwarded-Proto/-Host (nginx), für den Link in der Mail. */
-function requestInfo(req: FastifyRequest): RequestInfo {
-  const proto = req.protocol === "https" || firstHeader(req, "x-forwarded-proto") === "https" ? "https" : "http";
-  const host = firstHeader(req, "x-forwarded-host") || firstHeader(req, "host") || "localhost";
-  return { ip: req.ip ?? null, userAgent: firstHeader(req, "user-agent") || null, origin: env.publicUrl || `${proto}://${host}`, deviceName: null };
-}
-
-/** Passwort-Reset für ein Konto anstoßen (Mail mit Link an den Nutzer). */
-export async function sendResetLink(targetId: string, req: FastifyRequest): Promise<void> {
-  const account = await accountById(targetId);
-  try {
-    await authService.requestPasswordReset(account.email, requestInfo(req));
-  } catch (error) {
-    if (!isAuthError(error)) throw error;
-    throw new HttpError(error.status, error.code);
   }
 }
 

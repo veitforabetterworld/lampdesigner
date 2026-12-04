@@ -6,7 +6,7 @@ export { ROOT };
 
 /*
  * Konfiguration. Auf dem Host (Instanz `lampdesigner`, deploy/) setzt pm2 nichts Geheimes: Node liest STATE_DIR/env
- * (SMTP_*, MAIL_FROM, ADMIN_EMAIL, PUBLIC_URL) und die Instanz-Datei /etc/veit/lampdesigner/instance.env
+ * (SSO_CLIENT_*, SMTP_*, MAIL_FROM, PUBLIC_URL) und die Instanz-Datei /etc/veit/lampdesigner/instance.env
  * (DATABASE_URL) selbst per --env-file (veit-framework/scripts/deploy/ecosystem.cjs); dazu kommen aus dem Ökosystem
  * PORT, HOST, DOMAIN, STATE_DIR. Lokal liest die API die .env im Repo-Root.
  */
