@@ -46,11 +46,7 @@ export function GalleryPage() {
           </div>
         </header>
         <LampGrid
-          lamps={list.lamps}
-          error={list.error}
-          busy={list.busy}
-          hasMore={list.hasMore}
-          onMore={list.more}
+          list={list}
           empty={
             <EmptyLamps
               title={q ? t("searchEmpty") : t("galleryEmpty")}

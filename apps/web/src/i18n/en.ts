@@ -19,6 +19,9 @@ export const en: Record<MessageKey, string> = {
   searchPlaceholder: "Search lamps or names",
   searchEmpty: "No lamp found.",
   loadMore: "Load more",
+  loadingMore: "Loading more lamps…",
+  allLampsLoaded: "All lamps loaded",
+  retry: "Try again",
   mm: "{value} mm",
 
   mainNavigation: "Main navigation",

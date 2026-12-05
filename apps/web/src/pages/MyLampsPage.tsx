@@ -51,11 +51,7 @@ function MyLamps() {
         </div>
       </header>
       <LampGrid
-        lamps={list.lamps}
-        error={list.error}
-        busy={list.busy}
-        hasMore={list.hasMore}
-        onMore={list.more}
+        list={list}
         showOwnerBadges
         empty={<EmptyLamps title={t("mineEmpty")} description={t("mineEmptyHint")} />}
       />

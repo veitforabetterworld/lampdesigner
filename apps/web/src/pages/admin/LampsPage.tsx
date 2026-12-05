@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { ExternalLink, Eye, EyeOff, Search } from "lucide-react";
 import {
   VeitAlert,
-  VeitButton,
+
   VeitEmptyState,
   VeitIconButton,
   VeitInput,
@@ -16,6 +16,7 @@ import {
 } from "@veit/react-controls";
 import { adminApi } from "../../api";
 import { errorText } from "../../errors";
+import { LoadMoreSentinel } from "../../features/infinite/LoadMoreSentinel";
 import { useLampList } from "../../features/lamps/useLampList";
 import { useI18n } from "../../i18n";
 
@@ -52,10 +53,11 @@ export function LampsPage() {
             <VeitInput className="h-10 pl-9" type="search" value={q} placeholder={t("searchPlaceholder")} onChange={(e) => setQ(e.target.value)} />
           </label>
         </div>
-        {list.error && <VeitAlert>{list.error}</VeitAlert>}
+        {list.error && list.lamps === null && <VeitAlert>{list.error}</VeitAlert>}
         {list.lamps === null && !list.error && <VeitSpinner label={t("loading")} />}
         {list.lamps?.length === 0 && <VeitEmptyState embedded title={t("searchEmpty")} />}
         {list.lamps && list.lamps.length > 0 && (
+          <div aria-busy={list.busy}>
           <VeitList>
             {list.lamps.map((lamp) => (
               <VeitListItem
@@ -84,13 +86,17 @@ export function LampsPage() {
               />
             ))}
           </VeitList>
-        )}
-        {list.hasMore && (
-          <div className="flex justify-center">
-            <VeitButton variant="secondary" disabled={list.busy} onClick={list.more}>
-              {t("loadMore")}
-            </VeitButton>
           </div>
+        )}
+        {list.lamps && list.lamps.length > 0 && (
+          <LoadMoreSentinel
+            hasMore={list.hasMore}
+            busy={list.busy}
+            error={list.error}
+            onMore={list.more}
+            restoreScrollTop={list.restoredScrollTop}
+            onScrollTop={list.rememberScrollTop}
+          />
         )}
       </div>
     </VeitPage>

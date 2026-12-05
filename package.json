@@ -10,7 +10,7 @@
     "build": "pnpm -r --filter @lampdesigner/api --filter @lampdesigner/web run build",
     "typecheck": "pnpm -r --filter @lampdesigner/lamp --filter @lampdesigner/api --filter @lampdesigner/web run typecheck",
     "lint": "pnpm -r --filter @lampdesigner/lamp --filter @lampdesigner/api --filter @lampdesigner/web run lint",
-    "test": "pnpm --filter @lampdesigner/lamp test && pnpm --filter @lampdesigner/api test",
+    "test": "pnpm --filter @lampdesigner/lamp test && pnpm --filter @lampdesigner/api test && pnpm --filter @lampdesigner/web test",
     "dev:api": "pnpm --filter @lampdesigner/api dev",
     "dev:web": "pnpm --filter @lampdesigner/web dev",
     "import:legacy": "pnpm --filter @lampdesigner/lamp import:legacy",
