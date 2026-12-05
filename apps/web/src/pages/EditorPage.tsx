@@ -101,7 +101,7 @@ function EditorView({ source }: { source: Source }) {
       // Die Vorschau zeigt nach dem letzten Regler kurz noch den alten Stand; erst danach das Bild aufnehmen.
       await new Promise((resolve) => setTimeout(resolve, 250));
       try {
-        const image = await viewer.current?.capture();
+        const image = await viewer.current?.capturePreview();
         if (image) await lampsApi.uploadPreview(saved.id, image);
       } catch {
         toast.show("warning", t("previewFailed"));

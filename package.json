@@ -17,7 +17,8 @@
     "check:secrets": "node scripts/check-secrets.mjs",
     "check:submodules": "node scripts/check-submodule-pins.mjs",
     "check:audit": "node veit-framework/scripts/check-audit.mjs --allowlist scripts/audit-reviewed.json",
-    "check:toolchain": "node veit-framework/scripts/check-toolchain.mjs"
+    "check:toolchain": "node veit-framework/scripts/check-toolchain.mjs",
+    "render:previews": "node apps/web/scripts/render-previews.mjs"
   },
   "engines": {
     "node": ">=22"
