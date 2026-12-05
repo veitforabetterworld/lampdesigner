@@ -17,6 +17,9 @@ export const de = {
   searchPlaceholder: "Lampe oder Name suchen",
   searchEmpty: "Keine Lampe gefunden.",
   loadMore: "Mehr laden",
+  loadingMore: "Weitere Lampen werden geladen…",
+  allLampsLoaded: "Alle Lampen geladen",
+  retry: "Erneut versuchen",
   mm: "{value} mm",
 
   mainNavigation: "Hauptnavigation",

@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "assets": "veit-app-icons --config ../../branding/app-icons.json --only web",
     "typecheck": "node scripts/no-custom-css.mjs && node ../../veit-framework/scripts/check-theme-logic.mjs --src src --strict && node ../../veit-framework/scripts/check-page-loc.mjs --root src/pages --warn 400 --fail 600 && node ../../veit-framework/scripts/check-i18n-hardcodes.mjs && node ../../veit-framework/scripts/check-i18n-literals.mjs && node ../../veit-framework/scripts/check-sheet-dismiss.mjs && tsc -b --noEmit",
-    "lint": "eslint src"
+    "lint": "eslint src",
+    "test": "vitest run"
   },
   "dependencies": {
     "@lampdesigner/lamp": "workspace:*",
@@ -32,6 +33,8 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.17.0",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
     "@types/react": "^19.0.2",
     "@types/react-dom": "^19.0.2",
     "@types/three": "^0.186.0",
@@ -39,8 +42,10 @@
     "@vitejs/plugin-react": "^6.3.0",
     "eslint": "^9.17.0",
     "eslint-plugin-react-hooks": "^5.1.0",
+    "jsdom": "^31.0.1",
     "typescript": "~5.9.3",
     "typescript-eslint": "^8.18.0",
-    "vite": "^8.4.0"
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
   }
 }

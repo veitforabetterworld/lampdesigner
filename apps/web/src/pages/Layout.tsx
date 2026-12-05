@@ -6,6 +6,7 @@ import { AppShell, VeitAppHeader, VeitButton, VeitIconButton, VeitSpinner } from
 import { authClient, LOGIN_URL, useAccount } from "../api";
 import { VeitLocaleSwitch } from "@veit/react-i18n";
 import { VeitThemeSwitch } from "@veit/react-theme";
+import { clearLampListCache } from "../features/lamps/useLampList";
 import { useI18n, type MessageKey } from "../i18n";
 
 /** Textlinks wie in den anderen Apps. */
@@ -82,7 +83,10 @@ export function Layout({ children }: { children: ReactNode }) {
                   size="sm"
                   label={t("logout")}
                   icon={<LogOut className="size-4" />}
-                  onClick={() => void logout()}
+                  onClick={() => {
+                    clearLampListCache();
+                    void logout();
+                  }}
                 />
               </>
             ) : (
