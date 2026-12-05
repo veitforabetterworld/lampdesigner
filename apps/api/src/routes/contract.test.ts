@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdtempSync } from "node:fs";
+import { existsSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, before, describe, it } from "node:test";
@@ -305,5 +305,43 @@ describe("http contract", { skip: databaseUrl ? false : "DATABASE_URL (…_test)
     const body = (await res.json()) as { user: { is_admin: boolean; email_verified_at: string | null } };
     assert.equal(body.user.is_admin, false);
     assert.notEqual(body.user.email_verified_at, null);
+  });
+
+  it("re-exports previews with a backup, idempotently, and restores them", async () => {
+    const { exportLamps, importPreviews, restorePreviews } = await import("../previews.js");
+    const lines: string[] = [];
+    const log = (line: string) => lines.push(line);
+    const lamps = (await exportLamps()).filter((lamp) => lamp.preview_file).slice(0, 3);
+    assert.equal(lamps.length, 3);
+    const detail = async (id: string) => (await (await call(`/v1/lamps/${id}`)).json()) as Lamp & { updated_at: string };
+    const before = await detail(lamps[0].id);
+    const source = mkdtempSync(join(tmpdir(), "lampdesigner-previews-"));
+    // Kleinstes WebP-Gerüst (RIFF....WEBP), je Lampe andere Bytes.
+    const webp = (n: number) => Buffer.concat([Buffer.from("RIFF"), Buffer.alloc(4), Buffer.from("WEBPVP8 "), Buffer.alloc(80, n)]);
+    const previews = lamps.map((lamp, i) => {
+      writeFileSync(join(source, `${lamp.id}.webp`), webp(i + 1));
+      // Die dritte Lampe gilt als seit dem Export geändert und wird übersprungen.
+      return { id: lamp.id, file: `${lamp.id}.webp`, updated_at: i === 2 ? "2000-01-01T00:00:00.000Z" : lamp.updated_at };
+    });
+    writeFileSync(join(source, "manifest.json"), JSON.stringify({ previews }));
+
+    const dry = await importPreviews(source, { dryRun: true, log });
+    assert.deepEqual([dry.replaced.length, dry.backupDir], [2, null]);
+    const first = await importPreviews(source, { log });
+    assert.equal(first.replaced.length, 2);
+    assert.deepEqual(first.skipped.map((entry) => entry.id), [lamps[2].id]);
+    assert.ok(first.backupDir && existsSync(join(first.backupDir, "mapping.json")));
+    const after = await detail(lamps[0].id);
+    assert.equal(after.updated_at, before.updated_at, "lamp itself unchanged");
+    assert.notEqual(after.preview_url, before.preview_url, "new image, new URL");
+    const image = await call(after.preview_url!.replace("/api", ""));
+    assert.equal(image.headers.get("content-type"), "image/webp");
+    const second = await importPreviews(source, { log });
+    assert.deepEqual([second.replaced.length, second.unchanged.length], [0, 2]);
+
+    assert.equal(await restorePreviews(first.backupDir!, log), 2);
+    const restored = await detail(lamps[0].id);
+    assert.equal(restored.preview_url, before.preview_url);
+    assert.equal((await call(restored.preview_url!.replace("/api", ""))).status, 200);
   });
 });

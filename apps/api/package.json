@@ -11,7 +11,8 @@
     "start": "node dist/index.js",
     "typecheck": "tsc --noEmit -p tsconfig.test.json",
     "lint": "eslint src",
-    "test": "node --import tsx --test src/*.test.ts src/routes/*.test.ts"
+    "test": "node --import tsx --test src/*.test.ts src/routes/*.test.ts",
+    "previews": "node --import tsx src/cli/previews.ts"
   },
   "dependencies": {
     "@fastify/helmet": "^13.0.2",

@@ -37,7 +37,7 @@ export const PREVIEW_HEIGHT = 600;
 /** Blickrichtung der Vorschau (von schräg oben vorne), dieselbe wie beim ersten Öffnen der 3D-Ansicht. */
 const VIEW_DIRECTION = new Vector3(0.9, 0.45, 1.1).normalize();
 /** Anteil des Bildwinkels, den die Hüllkugel der Lampe in der Vorschau einnimmt (Rest ist Rand). */
-const PREVIEW_FILL = 0.86;
+const PREVIEW_FILL = 1;
 
 export type LampSceneOptions = { autoRotate?: boolean };
 

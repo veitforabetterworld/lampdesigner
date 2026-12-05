@@ -3,8 +3,9 @@
  * Lampenlicht. Dunkel ist Standard (:root), hell über data-theme="light" (@veit/react-theme folgt der Systemeinstellung
  * oder der Wahl im Kopf). Nur Variablen, keine Regeln (scripts/no-custom-css.mjs --allow-css brand.css).
  *
- * --stage: Hintergrund hinter Lampen (3D-Ansicht, Vorschaubilder), in beiden Themes dunkel wie ein Schaufenster,
- * damit Licht und Farbe der Lampen wirken und die alten Vorschaubilder (schwarzer Grund) passen.
+ * --stage: Hintergrund hinter Lampen (3D-Ansicht, Vorschaubilder). Dunkel wie ein Schaufenster, hell ein warmes Grau,
+ * etwas dunkler als die Karten, damit auch weiße Lampen Kontur haben. Die Vorschaubilder haben einen durchsichtigen
+ * Grund mit weichem Schatten (LampScene.capturePreview) und passen so auf beide.
  */
 :root {
   --background: #16120f;
@@ -43,6 +44,6 @@
   --warning-foreground: #7a4d0c;
   --info: #2f7895;
   --success: #3f7d2c;
-  --stage: #1a1512;
-  --stage-line: rgba(255, 232, 204, 0.14);
+  --stage: #e6ddd0;
+  --stage-line: rgba(60, 40, 20, 0.12);
 }
