@@ -77,8 +77,16 @@ export function displayName(first: string, last: string): string {
   return `${first.trim()}${initial}`.trim();
 }
 
+/**
+ * Version in der Bild-URL (?v=…): Zeitpunkt der letzten Änderung und Zufallsteil des Dateinamens. Ein neues Bild ohne
+ * geänderte Lampe (Neuexport, apps/api/src/previews.ts) bekommt so trotzdem eine neue URL am langen Browser-Cache vorbei.
+ */
+export function previewVersion(updatedAt: Date, previewFile: string): string {
+  const stem = previewFile.replace(/\.[^.]+$/, "");
+  return `${updatedAt.getTime().toString(36)}${stem.slice(stem.lastIndexOf("-"))}`;
+}
+
 function toSummary(row: Row, viewer: Viewer): LampSummary {
-  const version = row.updated_at.getTime().toString(36);
   return {
     id: row.id,
     name: row.name,
@@ -90,7 +98,7 @@ function toSummary(row: Row, viewer: Viewer): LampSummary {
     is_own: viewer?.id === row.user_id,
     rating: { average: row.rating_avg === null ? null : Math.round(Number(row.rating_avg) * 10) / 10, count: row.rating_count },
     my_rating: row.my_rating,
-    preview_url: row.preview_file ? `/api/v1/lamps/${row.id}/preview?v=${version}` : null,
+    preview_url: row.preview_file ? `/api/v1/lamps/${row.id}/preview?v=${previewVersion(row.updated_at, row.preview_file)}` : null,
     remix_of: row.remix_of_name
       ? { id: row.remix_available ? row.remix_of : null, name: row.remix_of_name, available: row.remix_available === true }
       : null,
@@ -248,22 +256,35 @@ export async function rateLamp(id: string, stars: number | null, viewer: Viewer)
   return getLamp(id, viewer);
 }
 
-const IMAGE_TYPES: Array<{ ext: string; magic: number[] }> = [
-  { ext: "png", magic: [0x89, 0x50, 0x4e, 0x47] },
-  { ext: "jpg", magic: [0xff, 0xd8, 0xff] },
-  { ext: "webp", magic: [0x52, 0x49, 0x46, 0x46] },
+const IMAGE_TYPES: Array<{ ext: string; magic: Array<[offset: number, bytes: number[]]> }> = [
+  { ext: "png", magic: [[0, [0x89, 0x50, 0x4e, 0x47]]] },
+  { ext: "jpg", magic: [[0, [0xff, 0xd8, 0xff]]] },
+  // RIFF....WEBP
+  { ext: "webp", magic: [[0, [0x52, 0x49, 0x46, 0x46]], [8, [0x57, 0x45, 0x42, 0x50]]] },
 ];
+
+/** Dateiendung eines Vorschaubilds nach seinen ersten Bytes (png, jpg, webp), sonst null. */
+export function previewImageType(image: Buffer): string | null {
+  if (image.length < 64) return null;
+  const type = IMAGE_TYPES.find((t) => t.magic.every(([offset, bytes]) => bytes.every((byte, i) => image[offset + i] === byte)));
+  return type?.ext ?? null;
+}
+
+/** Neuer Dateiname eines Vorschaubilds: Lampen-ID, Zufallsteil (Version in der URL), Endung. */
+export function previewFileName(id: string, ext: string): string {
+  return `${id}-${randomBytes(4).toString("hex")}.${ext}`;
+}
 
 export const PREVIEW_CONTENT_TYPES: Record<string, string> = { png: "image/png", jpg: "image/jpeg", webp: "image/webp" };
 
 /** Neues Vorschaubild (aus dem Canvas des Browsers); das alte wird gelöscht. */
 export async function savePreview(id: string, image: Buffer, viewer: Viewer): Promise<LampDetail> {
   const row = await ownRow(id, viewer);
-  const type = IMAGE_TYPES.find((t) => t.magic.every((byte, i) => image[i] === byte));
-  if (!type || image.length < 64) throw new HttpError(400, "lamp.preview_invalid");
+  const ext = previewImageType(image);
+  if (!ext) throw new HttpError(400, "lamp.preview_invalid");
   const dir = previewDir();
   mkdirSync(dir, { recursive: true });
-  const file = `${id}-${randomBytes(4).toString("hex")}.${type.ext}`;
+  const file = previewFileName(id, ext);
   writeFileSync(join(dir, file), image);
   await pool.query("UPDATE lamps SET preview_file = $2, updated_at = NOW() WHERE id = $1", [id, file]);
   if (row.preview_file && row.preview_file !== file) rmSync(join(dir, row.preview_file), { force: true });

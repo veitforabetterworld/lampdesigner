@@ -2,12 +2,14 @@ import {
   ACESFilmicToneMapping,
   BufferAttribute,
   BufferGeometry,
+  CanvasTexture,
   CircleGeometry,
   Color,
   DirectionalLight,
   DoubleSide,
   HemisphereLight,
   Mesh,
+  MeshBasicMaterial,
   MeshStandardMaterial,
   PerspectiveCamera,
   PointLight,
@@ -29,6 +31,14 @@ const FULL_MESH_LIMIT = 600_000;
 /** Darüber wird gar nicht gerendert (der Editor warnt). */
 export const VIEWER_LIMIT = 2_000_000;
 
+/** Vorschaubilder: immer gleiche Größe (4:3), gleiche Blickrichtung, Lampe füllt das Bild gleich weit aus. */
+export const PREVIEW_WIDTH = 800;
+export const PREVIEW_HEIGHT = 600;
+/** Blickrichtung der Vorschau (von schräg oben vorne), dieselbe wie beim ersten Öffnen der 3D-Ansicht. */
+const VIEW_DIRECTION = new Vector3(0.9, 0.45, 1.1).normalize();
+/** Anteil des Bildwinkels, den die Hüllkugel der Lampe in der Vorschau einnimmt (Rest ist Rand). */
+const PREVIEW_FILL = 0.86;
+
 export type LampSceneOptions = { autoRotate?: boolean };
 
 export class LampScene {
@@ -45,6 +55,10 @@ export class LampScene {
   });
   private readonly glow = new PointLight(0xffc27a, 1, 0, 2);
   private readonly floor: Mesh;
+  /** Weicher Kontaktschatten unter der Lampe, nur im Vorschaubild (statt des Bodens, der Grund bleibt durchsichtig). */
+  private readonly shadow: Mesh;
+  private readonly center = new Vector3();
+  private radius = 1;
   private mesh: Mesh | null = null;
   private frame = 0;
   private fitted = false;
@@ -81,6 +95,14 @@ export class LampScene {
     this.floor.rotation.x = -Math.PI / 2;
     this.floor.position.y = -0.2;
     this.scene.add(this.floor);
+
+    this.shadow = new Mesh(
+      new CircleGeometry(1, 64),
+      new MeshBasicMaterial({ map: shadowTexture(), transparent: true, depthWrite: false, toneMapped: false }),
+    );
+    this.shadow.rotation.x = -Math.PI / 2;
+    this.shadow.visible = false;
+    this.scene.add(this.shadow);
 
     this.controls = new OrbitControls(this.camera, this.renderer.domElement);
     this.controls.enableDamping = true;
@@ -156,14 +178,17 @@ export class LampScene {
     const radius = Math.max(max[0] - min[0], max[2] - min[2]) / 2;
     this.floor.scale.setScalar(Math.max(radius * 1.8, size * 0.6));
     this.floor.position.set(center.x, min[1] - 0.2, center.z);
+    this.shadow.scale.setScalar(Math.max(radius * 1.5, size * 0.3));
+    this.shadow.position.set(center.x, min[1] - 0.1, center.z);
+    this.center.copy(center);
+    this.radius = Math.hypot(max[0] - min[0], max[1] - min[1], max[2] - min[2]) / 2 || 1;
     // Neu ausrichten beim ersten Mal und wenn die Lampe deutlich gewachsen oder geschrumpft ist.
     if (refit || !this.fitted || size > this.fittedSize * 1.35 || size < this.fittedSize / 1.8) {
       this.fitted = true;
       this.fittedSize = size;
       this.controls.target.copy(center);
       const distance = (size / 2 / Math.tan((this.camera.fov * Math.PI) / 360)) * 1.9;
-      const direction = new Vector3(0.9, 0.45, 1.1).normalize();
-      this.camera.position.copy(center).addScaledVector(direction, distance);
+      this.camera.position.copy(center).addScaledVector(VIEW_DIRECTION, distance);
       this.camera.near = Math.max(0.1, distance / 200);
       this.camera.far = distance * 50;
       this.camera.updateProjectionMatrix();
@@ -182,19 +207,37 @@ export class LampScene {
     this.mesh = null;
   }
 
-  /** Vorschaubild 4:3 (PNG mit transparentem Grund) aus der aktuellen Ansicht. */
-  async capture(width = 800, height = 600): Promise<Blob> {
+  /**
+   * Vorschaubild in Einheitsansicht: PREVIEW_WIDTH × PREVIEW_HEIGHT, durchsichtiger Grund mit weichem Schatten, feste
+   * Blickrichtung, Lampe nach ihrer Hüllkugel eingepasst (unabhängig davon, wie der Nutzer die Ansicht gedreht hat). WebP
+   * mit Alphakanal; Browser ohne WebP-Encoder (Safari) liefern PNG. Die Ansicht des Nutzers bleibt danach unverändert.
+   */
+  async capturePreview(): Promise<Blob> {
     const canvas = this.renderer.domElement;
-    const previous = { width: canvas.width, height: canvas.height, ratio: this.renderer.getPixelRatio() };
+    const ratio = this.renderer.getPixelRatio();
+    const saved = { position: this.camera.position.clone(), near: this.camera.near, far: this.camera.far };
     this.renderer.setPixelRatio(1);
-    this.renderer.setSize(width, height, false);
-    this.camera.aspect = width / height;
+    this.renderer.setSize(PREVIEW_WIDTH, PREVIEW_HEIGHT, false);
+    this.camera.aspect = PREVIEW_WIDTH / PREVIEW_HEIGHT;
+    const vertical = (this.camera.fov * Math.PI) / 180;
+    const horizontal = 2 * Math.atan(Math.tan(vertical / 2) * this.camera.aspect);
+    const distance = this.radius / Math.sin((Math.min(vertical, horizontal) * PREVIEW_FILL) / 2);
+    this.camera.position.copy(this.center).addScaledVector(VIEW_DIRECTION, distance);
+    this.camera.near = Math.max(0.1, distance / 200);
+    this.camera.far = distance * 50;
+    this.camera.lookAt(this.center);
     this.camera.updateProjectionMatrix();
     this.floor.visible = false;
+    this.shadow.visible = true;
     this.renderer.render(this.scene, this.camera);
-    const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/png"));
+    const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/webp", 0.9));
+    this.shadow.visible = false;
     this.floor.visible = true;
-    this.renderer.setPixelRatio(previous.ratio);
+    this.camera.position.copy(saved.position);
+    this.camera.near = saved.near;
+    this.camera.far = saved.far;
+    this.camera.lookAt(this.controls.target);
+    this.renderer.setPixelRatio(ratio);
     this.resize();
     if (!blob) throw new Error("canvas.toBlob failed");
     return blob;
@@ -208,7 +251,31 @@ export class LampScene {
     this.material.dispose();
     this.floor.geometry.dispose();
     (this.floor.material as MeshStandardMaterial).dispose();
+    this.shadow.geometry.dispose();
+    const shadow = this.shadow.material as MeshBasicMaterial;
+    shadow.map?.dispose();
+    shadow.dispose();
     this.renderer.dispose();
     this.renderer.domElement.remove();
   }
+}
+
+/** Radialer Verlauf von halbdurchsichtigem Schwarz zu durchsichtig: Kontaktschatten, der auf hellem und dunklem Grund wirkt. */
+function shadowTexture(): CanvasTexture {
+  const size = 128;
+  const canvas = document.createElement("canvas");
+  canvas.width = size;
+  canvas.height = size;
+  const context = canvas.getContext("2d");
+  if (context) {
+    const gradient = context.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
+    gradient.addColorStop(0, "rgba(0, 0, 0, 0.42)");
+    gradient.addColorStop(0.55, "rgba(0, 0, 0, 0.18)");
+    gradient.addColorStop(1, "rgba(0, 0, 0, 0)");
+    context.fillStyle = gradient;
+    context.fillRect(0, 0, size, size);
+  }
+  const texture = new CanvasTexture(canvas);
+  texture.colorSpace = SRGBColorSpace;
+  return texture;
 }

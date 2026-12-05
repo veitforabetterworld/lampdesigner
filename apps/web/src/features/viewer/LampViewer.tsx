@@ -4,8 +4,8 @@ import { useI18n } from "../../i18n";
 import { LampScene } from "./scene";
 
 export type LampViewerHandle = {
-  /** Vorschaubild der aktuellen Ansicht (PNG, 4:3). */
-  capture(): Promise<Blob>;
+  /** Vorschaubild in Einheitsansicht (WebP oder PNG mit durchsichtigem Grund, 4:3). */
+  capturePreview(): Promise<Blob>;
 };
 
 export type LampViewerProps = {
@@ -73,9 +73,9 @@ export function LampViewer({ params, autoRotate = false, wireframe = false, clas
   }, [params]);
 
   useImperativeHandle(ref, () => ({
-    capture: () => {
+    capturePreview: () => {
       if (!scene.current) return Promise.reject(new Error("no scene"));
-      return scene.current.capture();
+      return scene.current.capturePreview();
     },
   }));
 
