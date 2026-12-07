@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Search } from "lucide-react";
+import { Plus, Search } from "lucide-react";
 import { VeitButton, VeitInput, VeitTabBar } from "@veit/react-controls";
 import { authClient, useAccount } from "../api";
 import { EmptyLamps, LampGrid } from "../features/lamps/LampGrid";
@@ -23,8 +23,15 @@ export function GalleryPage() {
       <div className="mx-auto flex w-full max-w-screen-2xl flex-col gap-6 px-3 py-6 sm:px-6 sm:py-10">
         <header className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
           <div className="max-w-2xl">
-            <h1 className="m-0 text-3xl font-semibold tracking-tight sm:text-4xl">{t("galleryTitle")}</h1>
-            <p className="mb-0 mt-2 text-muted-foreground">{t("galleryIntro")}</p>
+            <h1 className="m-0 font-display text-3xl font-bold tracking-tight sm:text-5xl">{t("galleryTitle")}</h1>
+            <p className="mb-0 mt-3 text-base text-muted-foreground sm:text-lg">{t("galleryIntro")}</p>
+            {/* Einstieg für alle: gestalten geht ohne Konto, angemeldet wird erst beim Speichern (EditorPage) */}
+            <VeitButton asChild size="lg" className="mt-5 rounded-full">
+              <Link to="/neu" className="no-underline">
+                <Plus className="size-4" aria-hidden />
+                {t("designOwn")}
+              </Link>
+            </VeitButton>
           </div>
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
             <label className="relative block sm:w-64">

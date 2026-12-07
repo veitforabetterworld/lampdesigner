@@ -3,7 +3,7 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import { LogIn, LogOut, Plus, UserRound } from "lucide-react";
 import { ProtectedRoute, useVeitSsoLoginHref } from "@veit/react-auth";
 import { AppShell, VeitAppHeader, VeitButton, VeitIconButton, VeitSpinner } from "@veit/react-controls";
-import { authClient, LOGIN_URL, useAccount } from "../api";
+import { LOGIN_URL, useAccount } from "../api";
 import { VeitLocaleSwitch } from "@veit/react-i18n";
 import { VeitThemeSwitch } from "@veit/react-theme";
 import { clearLampListCache } from "../features/lamps/useLampList";
@@ -62,18 +62,12 @@ export function Layout({ children }: { children: ReactNode }) {
         localeSwitch={<VeitLocaleSwitch className="hidden sm:inline-flex" />}
         tools={
           <div className="flex items-center gap-1">
-            <VeitButton asChild size="sm">
-              {user ? (
-                <Link to="/neu" className="no-underline">
-                  <Plus className="size-4" aria-hidden />
-                  <span className="hidden sm:inline">{t("newLamp")}</span>
-                </Link>
-              ) : (
-                <a href={authClient.loginUrl("/neu")} className="no-underline">
-                  <Plus className="size-4" aria-hidden />
-                  <span className="hidden sm:inline">{t("newLamp")}</span>
-                </a>
-              )}
+            {/* Gestalten geht ohne Konto; angemeldet wird erst beim Speichern (EditorPage) */}
+            <VeitButton asChild size="sm" className="rounded-full">
+              <Link to="/neu" className="no-underline">
+                <Plus className="size-4" aria-hidden />
+                <span className="hidden sm:inline">{t("newLamp")}</span>
+              </Link>
             </VeitButton>
             {user ? (
               <>

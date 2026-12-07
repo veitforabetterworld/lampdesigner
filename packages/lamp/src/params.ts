@@ -45,7 +45,15 @@ export type SubModulation = {
   modY: SubModulation | null;
 };
 
-export type Modulation = SubModulation & { type: ModulationType };
+/**
+ * Aufgabe einer Haupt-Modulation im einfachen Editor (simple.ts): „shape“ = Grundform (Bauch, Kegel, Tropfen),
+ * „pattern“ = Muster rundum (Wellen, Rippen, Spirale). Ohne Angabe gehört sie nur den Profi-Einstellungen; alte Lampen
+ * haben keine.
+ */
+export const MODULATION_ROLES = ["shape", "pattern"] as const;
+export type ModulationRole = (typeof MODULATION_ROLES)[number];
+
+export type Modulation = SubModulation & { type: ModulationType; role?: ModulationRole };
 
 const subModulationSchema: z.ZodType<SubModulation> = z.lazy(() =>
   z.object({
@@ -66,6 +74,7 @@ const subModulationSchema: z.ZodType<SubModulation> = z.lazy(() =>
 export const modulationSchema: z.ZodType<Modulation> = z.lazy(() =>
   z.object({
     type: z.enum(MODULATION_TYPES),
+    role: z.enum(MODULATION_ROLES).optional(),
     force: num(-100000, 100000),
     cntX: num(-1000, 1000),
     cntY: num(-1000, 1000),
@@ -170,9 +179,10 @@ export function defaultLampParams(): LampParams {
     rot: 0,
     color: "#f2c46d",
     circles: [{ ...defaultCircle("1"), holes: { ...defaultCircle().holes, cntX: 48, cntY: 24 } }],
+    // Grundform Vase und 8 Wellen rundum, so wie der einfache Editor sie anlegt (simple.ts)
     modulations: [
-      { ...defaultModulation("radius"), force: 0.25, cntY: 0.5, start: 0 },
-      { ...defaultModulation("radius"), force: 0.06, cntX: 8, cntY: 0, start: 0 },
+      { ...defaultModulation("radius"), role: "shape", force: 0.3, cntX: 0, cntY: 0.5, start: 0 },
+      { ...defaultModulation("radius"), role: "pattern", force: 0.06, cntX: 8, cntY: 0, start: 0 },
     ],
   };
 }

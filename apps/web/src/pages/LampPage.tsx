@@ -129,7 +129,7 @@ function LampView({ lamp, onChange }: { lamp: LampDetail; onChange: (lamp: LampD
             )}
             {lamp.legacy && <VeitStatusBadge variant="info">{t("legacyBadge")}</VeitStatusBadge>}
           </div>
-          <h1 className="m-0 text-2xl font-semibold tracking-tight sm:text-3xl">{lamp.name}</h1>
+          <h1 className="m-0 font-display text-2xl font-semibold tracking-tight sm:text-3xl">{lamp.name}</h1>
           <p className="m-0 text-sm text-muted-foreground">
             {tf("byAuthorOn", { name: lamp.author.name, date: formatDate(lamp.created_at) })}
           </p>

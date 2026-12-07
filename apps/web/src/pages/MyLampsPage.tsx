@@ -27,7 +27,7 @@ function MyLamps() {
     <div className="mx-auto flex w-full max-w-screen-2xl flex-col gap-6 px-3 py-6 sm:px-6 sm:py-10">
       <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="m-0 text-3xl font-semibold tracking-tight">{t("mineTitle")}</h1>
+          <h1 className="m-0 font-display text-3xl font-semibold tracking-tight">{t("mineTitle")}</h1>
           <p className="mb-0 mt-2 text-muted-foreground">{t("mineIntro")}</p>
         </div>
         <div className="flex items-center gap-3">

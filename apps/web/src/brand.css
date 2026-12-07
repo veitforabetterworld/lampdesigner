@@ -1,52 +1,73 @@
 /*
- * Eigenes Theme des Lampdesigners auf dem Theme-System des Frameworks (@veit/react-controls/theme.css): warmes
- * Lampenlicht. Dunkel ist Standard (:root), hell über data-theme="light" (@veit/react-theme folgt der Systemeinstellung
- * oder der Wahl im Kopf). Nur Variablen, keine Regeln (scripts/no-custom-css.mjs --allow-css brand.css).
+ * Marke „Abendleuchte“ des Lampdesigners auf dem Theme-System des Frameworks (@veit/react-controls/theme.css): warmes
+ * Papierlicht mit Glutorange als Akzent, runde Formen, Überschriften in Outfit. Bewusst anders als Brass Sandbox
+ * (Tintenblau und Messing): hell wirkt es wie Licht durch einen Schirm, dunkel wie eine Lampe am Abend (Nachtviolett).
+ * Dunkel ist :root, hell data-theme="light" (@veit/react-theme folgt der Systemeinstellung oder der Wahl im Kopf).
+ * Nur Variablen, @font-face und @theme inline (scripts/no-custom-css.mjs --allow-css brand.css).
  *
- * --stage: Hintergrund hinter Lampen (3D-Ansicht, Vorschaubilder). Dunkel wie ein Schaufenster, hell ein warmes Grau,
- * etwas dunkler als die Karten, damit auch weiße Lampen Kontur haben. Die Vorschaubilder haben einen durchsichtigen
- * Grund mit weichem Schatten (LampScene.capturePreview) und passen so auf beide. --stage-floor: halbdurchsichtiger
- * Boden unter der Lampe in der 3D-Ansicht (LampScene.refreshTheme liest ihn bei jedem Theme-Wechsel neu).
+ * --stage: Hintergrund hinter Lampen (3D-Ansicht, Vorschaubilder), hell ein warmer Papierton, dunkel tiefes Violett;
+ * --stage-floor: Boden unter der Lampe (LampScene.refreshTheme liest ihn bei jedem Theme-Wechsel neu).
  */
+@font-face {
+  font-family: "Outfit";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("./fonts/outfit-latin-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Outfit";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("./fonts/outfit-latin-ext-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@theme inline {
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+}
+
 :root {
-  --background: #16120f;
-  --foreground: #f4ede3;
-  --primary: #f2b45c;
-  --primary-foreground: #1d1408;
-  --muted: rgba(255, 236, 210, 0.07);
-  --muted-foreground: #ab9f90;
-  --border: rgba(255, 232, 204, 0.1);
+  --background: #16121c;
+  --foreground: #f4ede7;
+  --primary: #ff8b5e;
+  --primary-foreground: #24130a;
+  --muted: rgba(244, 222, 255, 0.07);
+  --muted-foreground: #a99dae;
+  --border: rgba(244, 222, 255, 0.12);
   --destructive: #f08a7a;
-  --destructive-foreground: #1d1408;
-  --card: #1f1a16;
-  --ring: #f2b45c;
+  --destructive-foreground: #24130a;
+  --card: #1f1927;
+  --ring: #ff8b5e;
   --warning: #e0a43a;
   --warning-foreground: #f6d28f;
   --info: #8fc1d6;
   --success: #9ccf8a;
-  --radius: 0.875rem;
-  --stage: #0e0b09;
-  --stage-line: rgba(255, 232, 204, 0.12);
-  --stage-floor: #2a221c;
+  --radius: 1rem;
+  --stage: #0f0c14;
+  --stage-line: rgba(244, 222, 255, 0.12);
+  --stage-floor: #2a2233;
 }
 
 [data-theme="light"] {
-  --background: #f6f1e9;
-  --foreground: #29211b;
-  --primary: #a9561b;
-  --primary-foreground: #fffaf3;
-  --muted: #ede4d7;
-  --muted-foreground: #6f6256;
-  --border: rgba(60, 40, 20, 0.12);
+  --background: #fbf8f3;
+  --foreground: #1f1a24;
+  --primary: #b8441c;
+  --primary-foreground: #ffffff;
+  --muted: #f1eae0;
+  --muted-foreground: #675d6c;
+  --border: #e4dcd1;
   --destructive: #c2412d;
   --destructive-foreground: #ffffff;
-  --card: #fffcf7;
-  --ring: #a9561b;
+  --card: #ffffff;
+  --ring: #b8441c;
   --warning: #b7791f;
   --warning-foreground: #7a4d0c;
   --info: #2f7895;
   --success: #3f7d2c;
-  --stage: #e6ddd0;
+  --stage: #f3ece2;
   --stage-line: rgba(60, 40, 20, 0.12);
-  --stage-floor: #b9a993;
+  --stage-floor: #e2d5c3;
 }

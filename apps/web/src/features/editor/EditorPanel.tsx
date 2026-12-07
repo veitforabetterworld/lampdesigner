@@ -1,22 +1,20 @@
-import { useId } from "react";
 import { Copy, Plus, Trash2 } from "lucide-react";
 import { defaultCircle, defaultModulation, type LampParams } from "@lampdesigner/lamp";
-import { VeitButton, VeitColorInput, VeitIconButton, VeitInput } from "@veit/react-controls";
+import { VeitButton, VeitIconButton } from "@veit/react-controls";
 import type { Visibility } from "../../api";
 import { useI18n } from "../../i18n";
 import { CircleFields } from "./CircleFields";
-import { Group, NumberField, SelectField } from "./fields";
+import { Group, NumberField } from "./fields";
 import { ModulationFields, TYPE_LABEL } from "./ModulationEditor";
-
-// theme-color-ignore: Materialfarben der Lampe (werden gespeichert), unabhängig vom Theme
-const COLORS = ["#f2c46d", "#eeeeee", "#f28c5c", "#e5675f", "#8fc1d6", "#25c0fc", "#9ccf8a", "#b48ee0", "#3a3a3a"] as const;
 
 export type EditorState = { name: string; visibility: Visibility; params: LampParams };
 
-/** Alle Einstellungen einer Lampe: Name, Sichtbarkeit, Grundform, Kreise, Modulationen. */
+/**
+ * Profi-Einstellungen: jeder Wert der Lampe einzeln (Maße, Kreise aus Schirmen, alle Wellen). Name, Sichtbarkeit und
+ * Farbe stehen im Schritt „Fertig“ des einfachen Editors (StepEditor).
+ */
 export function EditorPanel({ state, onChange }: { state: EditorState; onChange: (state: EditorState) => void }) {
   const { t, tf, formatNumber } = useI18n();
-  const nameId = useId();
   const p = state.params;
   const setParams = (patch: Partial<LampParams>) => onChange({ ...state, params: { ...p, ...patch } });
   const circleNames = p.circles.map((c) => c.circle.name);
@@ -27,26 +25,10 @@ export function EditorPanel({ state, onChange }: { state: EditorState; onChange:
   return (
     <div className="flex flex-col gap-3">
       <Group title={t("editorBasics")} defaultOpen>
-        <div className="flex flex-col gap-1.5">
-          <label htmlFor={nameId} className="text-sm font-medium">
-            {t("fieldName")}
-          </label>
-          <VeitInput id={nameId} maxLength={80} value={state.name} placeholder={t("namePlaceholder")} onChange={(e) => onChange({ ...state, name: e.target.value })} />
-        </div>
-        <SelectField
-          label={t("fieldVisibility")}
-          value={state.visibility}
-          options={[
-            { value: "public", label: t("visibilityPublic") },
-            { value: "private", label: t("visibilityPrivate") },
-          ]}
-          onChange={(value) => onChange({ ...state, visibility: value as Visibility })}
-        />
         <NumberField label={t("basicHeight")} hint={t("basicHeightHint")} value={p.height} min={10} max={350} step={1} hardMin={1} hardMax={2000} unit="mm" onChange={(height) => setParams({ height })} />
         <NumberField label={t("basicRadius")} hint={t("basicRadiusHint")} value={p.radius} min={1} max={150} step={0.5} hardMin={0} hardMax={2000} unit="mm" onChange={(radius) => setParams({ radius })} />
         <NumberField label={t("basicBorder")} hint={t("basicBorderHint")} value={p.border} min={0} max={5} step={0.05} hardMax={50} unit="mm" onChange={(border) => setParams({ border })} />
         <NumberField label={t("basicRot")} value={p.rot} min={0} max={1} step={0.01} hardMin={-10} hardMax={10} onChange={(rot) => setParams({ rot })} />
-        <VeitColorInput label={t("basicColor")} customLabel={t("basicColorCustom")} swatches={COLORS} value={p.color} onChange={(color) => setParams({ color })} />
       </Group>
 
       <section className="flex flex-col gap-2">
