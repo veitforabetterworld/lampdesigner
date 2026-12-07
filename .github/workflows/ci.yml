@@ -1,14 +1,17 @@
+# Geprüft wird lokal: pre-commit (Typecheck, Lint, Geheimnisse, Tests) und pre-push (Build, Tests, Schema,
+# Submodul-Pin), installiert mit pnpm install (.githooks). Der Runner läuft deshalb nur noch für Pull Requests und auf
+# Knopfdruck, nicht bei jedem Push. Zusätzlich zu den Hooks prüft er, was lokal fehlt: API-Verträge gegen Postgres, Migrationen,
+# release.sh und Audit.
 name: CI
 
 on:
-  push:
-    branches: [development, deploy, 'feature/**']
   pull_request:
+  workflow_dispatch:
 
-# Auf development und deploy muss veit-framework auf origin/development zeigen. Sonst gilt der Branch aus .gitmodules
-# (Ausnahme feature/* für gekoppelte Framework-Änderungen, scripts/check-submodule-pins.mjs).
+# Ziel development oder deploy (bzw. Knopfdruck darauf): veit-framework muss auf origin/development zeigen. Sonst gilt
+# der Branch aus .gitmodules (Ausnahme feature/* für gekoppelte Framework-Änderungen, scripts/check-submodule-pins.mjs).
 env:
-  VEIT_FRAMEWORK_PIN_BRANCH: ${{ github.event_name == 'push' && (github.ref_name == 'development' || github.ref_name == 'deploy') && 'development' || '' }}
+  VEIT_FRAMEWORK_PIN_BRANCH: ${{ contains(fromJSON('["development", "deploy"]'), github.base_ref || github.ref_name) && 'development' || '' }}
 
 jobs:
   test:

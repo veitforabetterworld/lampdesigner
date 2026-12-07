@@ -54,10 +54,17 @@ pnpm dev:api                # http://127.0.0.1:3060
 pnpm dev:web                # http://localhost:5293
 ```
 
-Prüfungen wie in der CI: `pnpm typecheck` (mit no-custom-css, i18n, Seitengröße), `pnpm lint`, `pnpm test`
-(Geometrie, Altbestand; API-Verträge gegen eine Datenbank, deren Name auf `_test` endet), `pnpm build`,
-`pnpm check:audit`. Die CI testet zusätzlich die Migrationen (`scripts/ci/test-migrations.sh`) und einen echten
-Durchlauf von `release.sh` (`scripts/ci/test-release.sh`).
+Geprüft wird lokal mit Git-Hooks aus `.githooks` (`pnpm install` installiert sie):
+
+- vor dem Commit (etwa 12 s): `pnpm typecheck` (mit no-custom-css, Farb- und Theme-Prüfung, i18n, Seitengröße),
+  `pnpm lint`, `pnpm check:secrets`, `pnpm test` (Geometrie, Altbestand, API);
+- vor dem Push (etwa 15 s): `pnpm build`, `pnpm test`, drizzle-Schema gegen Migrationen, `pnpm check:submodules`
+  (bei Push auf `development` oder `deploy` muss veit-framework auf `origin/development` zeigen).
+
+Die API-Verträge laufen nur, wenn `DATABASE_URL` auf eine Datenbank zeigt, deren Name auf `_test` endet. Die CI läuft
+nur für Pull Requests und auf Knopfdruck; sie testet zusätzlich die API-Verträge gegen Postgres, die Migrationen
+(`scripts/ci/test-migrations.sh`), einen echten Durchlauf von `release.sh` (`scripts/ci/test-release.sh`) und
+`pnpm check:audit`.
 
 ## Deploy
 

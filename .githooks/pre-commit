@@ -1,6 +1,11 @@
 #!/bin/sh
+# Vor jedem Commit (etwa 12 s): Typen (mit no-custom-css, Farb- und Theme-Prüfung, i18n), Lint, Geheimnisse und alle
+# Tests (Geometrie, Altbestand, API; zusammen gut 3 s, die API-Verträge laufen nur mit DATABASE_URL auf eine
+# _test-Datenbank). Build und Schema-Abgleich vor dem Push (pre-push). Überspringen: git commit --no-verify
 set -eu
 cd "$(git rev-parse --show-toplevel)"
+echo "pre-commit: Typecheck, Lint, Geheimnisse, Tests"
 pnpm typecheck
 pnpm lint
 pnpm check:secrets
+pnpm test
