@@ -11,6 +11,7 @@ function Placeholder({ color }: { color: string }) {
     <svg viewBox="0 0 120 90" className="size-full" aria-hidden>
       <ellipse cx="60" cy="78" rx="26" ry="4" fill={color} opacity="0.25" />
       <path d="M44 18 C38 34 36 50 39 64 C41 72 49 76 60 76 C71 76 79 72 81 64 C84 50 82 34 76 18 Z" fill={color} opacity="0.85" />
+      {/* theme-color-ignore: Glühbirne der Lampe, leuchtet in beiden Modi gleich */}
       <circle cx="60" cy="58" r="8" fill="#fff6e3" opacity="0.7" />
     </svg>
   );

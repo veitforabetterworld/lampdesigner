@@ -47,13 +47,13 @@ export class LampScene {
   private readonly camera = new PerspectiveCamera(38, 1, 0.5, 20000);
   private readonly controls: OrbitControls;
   private readonly material = new MeshStandardMaterial({
-    color: 0xeeeeee,
+    color: 0xeeeeee, // theme-color-ignore: Grundmaterial, wird durch die Lampenfarbe ersetzt
     roughness: 0.62,
     metalness: 0.04,
     side: DoubleSide,
     flatShading: true,
   });
-  private readonly glow = new PointLight(0xffc27a, 1, 0, 2);
+  private readonly glow = new PointLight(0xffc27a, 1, 0, 2); // theme-color-ignore: Glühlampenlicht, unabhängig vom Theme
   private readonly floor: Mesh;
   /** Weicher Kontaktschatten unter der Lampe, nur im Vorschaubild (statt des Bodens, der Grund bleibt durchsichtig). */
   private readonly shadow: Mesh;
@@ -90,8 +90,9 @@ export class LampScene {
 
     this.floor = new Mesh(
       new CircleGeometry(1, 96),
-      new MeshStandardMaterial({ color: new Color(0x2a221c), roughness: 0.95, metalness: 0, transparent: true, opacity: 0.55 }),
+      new MeshStandardMaterial({ roughness: 0.95, metalness: 0, transparent: true, opacity: 0.55 }),
     );
+    this.refreshTheme();
     this.floor.rotation.x = -Math.PI / 2;
     this.floor.position.y = -0.2;
     this.scene.add(this.floor);
@@ -119,6 +120,12 @@ export class LampScene {
       this.renderer.render(this.scene, this.camera);
     };
     loop();
+  }
+
+  /** Theme-abhängige Farben (Token --stage-floor aus brand.css) neu lesen, z. B. nach einem Wechsel hell/dunkel. */
+  refreshTheme(): void {
+    const floor = getComputedStyle(this.host).getPropertyValue("--stage-floor").trim();
+    if (floor) (this.floor.material as MeshStandardMaterial).color.setStyle(floor, SRGBColorSpace);
   }
 
   setAutoRotate(on: boolean): void {
@@ -168,7 +175,7 @@ export class LampScene {
     this.mesh = new Mesh(geometry, this.material);
     this.scene.add(this.mesh);
     this.material.color.set(params.color);
-    this.glow.color.set(new Color(params.color).lerp(new Color(0xffc27a), 0.6));
+    this.glow.color.set(new Color(params.color).lerp(new Color(0xffc27a), 0.6)); // theme-color-ignore: Glühlampenlicht
 
     const { min, max } = bounds(positions);
     const center = new Vector3((min[0] + max[0]) / 2, (min[1] + max[1]) / 2, (min[2] + max[2]) / 2);
@@ -269,9 +276,10 @@ function shadowTexture(): CanvasTexture {
   const context = canvas.getContext("2d");
   if (context) {
     const gradient = context.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
+    // theme-color-ignore: Schatten ist Abdunklung, auf hellem und dunklem Grund gleich
     gradient.addColorStop(0, "rgba(0, 0, 0, 0.42)");
-    gradient.addColorStop(0.55, "rgba(0, 0, 0, 0.18)");
-    gradient.addColorStop(1, "rgba(0, 0, 0, 0)");
+    gradient.addColorStop(0.55, "rgba(0, 0, 0, 0.18)"); // theme-color-ignore: Schatten
+    gradient.addColorStop(1, "rgba(0, 0, 0, 0)"); // theme-color-ignore: Schatten
     context.fillStyle = gradient;
     context.fillRect(0, 0, size, size);
   }

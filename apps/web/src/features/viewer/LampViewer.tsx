@@ -1,5 +1,6 @@
 import { useEffect, useImperativeHandle, useRef, useState, type Ref } from "react";
 import type { LampParams } from "@lampdesigner/lamp";
+import { useVeitTheme } from "@veit/react-theme";
 import { useI18n } from "../../i18n";
 import { LampScene } from "./scene";
 
@@ -27,6 +28,7 @@ const REBUILD_DELAY_MS = 90;
  */
 export function LampViewer({ params, autoRotate = false, wireframe = false, className = "relative", onBuilt, ref }: LampViewerProps) {
   const { t } = useI18n();
+  const { resolved } = useVeitTheme();
   const host = useRef<HTMLDivElement>(null);
   const scene = useRef<LampScene | null>(null);
   const [failed, setFailed] = useState(false);
@@ -57,6 +59,8 @@ export function LampViewer({ params, autoRotate = false, wireframe = false, clas
 
   useEffect(() => scene.current?.setAutoRotate(autoRotate), [autoRotate]);
   useEffect(() => scene.current?.setWireframe(wireframe), [wireframe]);
+  // Bodenfarbe hängt am Theme: nach dem Wechsel hell/dunkel neu aus brand.css lesen.
+  useEffect(() => scene.current?.refreshTheme(), [resolved]);
 
   const first = useRef(true);
   useEffect(() => {

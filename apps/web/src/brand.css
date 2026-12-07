@@ -5,7 +5,8 @@
  *
  * --stage: Hintergrund hinter Lampen (3D-Ansicht, Vorschaubilder). Dunkel wie ein Schaufenster, hell ein warmes Grau,
  * etwas dunkler als die Karten, damit auch weiße Lampen Kontur haben. Die Vorschaubilder haben einen durchsichtigen
- * Grund mit weichem Schatten (LampScene.capturePreview) und passen so auf beide.
+ * Grund mit weichem Schatten (LampScene.capturePreview) und passen so auf beide. --stage-floor: halbdurchsichtiger
+ * Boden unter der Lampe in der 3D-Ansicht (LampScene.refreshTheme liest ihn bei jedem Theme-Wechsel neu).
  */
 :root {
   --background: #16120f;
@@ -26,6 +27,7 @@
   --radius: 0.875rem;
   --stage: #0e0b09;
   --stage-line: rgba(255, 232, 204, 0.12);
+  --stage-floor: #2a221c;
 }
 
 [data-theme="light"] {
@@ -34,7 +36,7 @@
   --primary: #a9561b;
   --primary-foreground: #fffaf3;
   --muted: #ede4d7;
-  --muted-foreground: #776a5d;
+  --muted-foreground: #6f6256;
   --border: rgba(60, 40, 20, 0.12);
   --destructive: #c2412d;
   --destructive-foreground: #ffffff;
@@ -46,4 +48,5 @@
   --success: #3f7d2c;
   --stage: #e6ddd0;
   --stage-line: rgba(60, 40, 20, 0.12);
+  --stage-floor: #b9a993;
 }

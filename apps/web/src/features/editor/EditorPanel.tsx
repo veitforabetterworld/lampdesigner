@@ -8,6 +8,7 @@ import { CircleFields } from "./CircleFields";
 import { Group, NumberField, SelectField } from "./fields";
 import { ModulationFields, TYPE_LABEL } from "./ModulationEditor";
 
+// theme-color-ignore: Materialfarben der Lampe (werden gespeichert), unabhängig vom Theme
 const COLORS = ["#f2c46d", "#eeeeee", "#f28c5c", "#e5675f", "#8fc1d6", "#25c0fc", "#9ccf8a", "#b48ee0", "#3a3a3a"] as const;
 
 export type EditorState = { name: string; visibility: Visibility; params: LampParams };
