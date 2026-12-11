@@ -53,6 +53,8 @@ const listQuery = z.object({
   scope: z.enum(["gallery", "mine", "all"]).default("gallery"),
   sort: z.enum(["new", "top", "old"]).default("new"),
   q: z.string().max(80).default(""),
+  visibility: visibility.optional(),
+  hidden: z.enum(["true", "false"]).transform((value) => value === "true").optional(),
   limit: z.coerce.number().int().min(1).max(60).default(24),
   offset: z.coerce.number().int().min(0).max(100000).default(0),
 });

@@ -1,13 +1,11 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Plus } from "lucide-react";
-import { VeitButton, VeitTabBar } from "@veit/react-controls";
-import { EmptyLamps, LampGrid } from "../features/lamps/LampGrid";
+import { VeitFilterBar, VeitPage, VeitPanelCard, VeitSelect } from "@veit/react-controls";
+import { LampEmpty, LampGrid, LampSortChoice, useLampCount } from "../features/lamps/LampGrid";
+import { MINE_FILTERS, mineFilterOptions, pickOf, type LampSort, type MineFilter } from "../features/lamps/lampFilters";
 import { useLampList } from "../features/lamps/useLampList";
 import { useI18n } from "../i18n";
 import { SignedIn } from "./Layout";
-
-type Sort = "new" | "top" | "old";
 
 /** Eigene Lampen, auch private und ausgeblendete. */
 export function MyLampsPage() {
@@ -19,42 +17,55 @@ export function MyLampsPage() {
 }
 
 function MyLamps() {
-  const { t } = useI18n();
-  const [sort, setSort] = useState<Sort>("new");
-  const list = useLampList({ scope: "mine", sort });
+  const { t, locale } = useI18n();
+  const [sort, setSort] = useState<LampSort>("new");
+  const [filter, setFilter] = useState<MineFilter>("all");
+  const [q, setQ] = useState("");
+  const list = useLampList({ scope: "mine", sort, q, ...mineFilterOptions(filter) });
+  const count = useLampCount(list);
+  const filtered = q !== "" || filter !== "all";
 
   return (
-    <div className="mx-auto flex w-full max-w-screen-2xl flex-col gap-6 px-3 py-6 sm:px-6 sm:py-10">
-      <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <h1 className="m-0 font-display text-3xl font-semibold tracking-tight">{t("mineTitle")}</h1>
-          <p className="mb-0 mt-2 text-muted-foreground">{t("mineIntro")}</p>
-        </div>
-        <div className="flex items-center gap-3">
-          <VeitTabBar<Sort>
-            value={sort}
-            onChange={setSort}
-            ariaLabel={t("sortLabel")}
-            className="border-b-0 pb-0"
-            items={[
-              { id: "new", label: t("sortNew") },
-              { id: "top", label: t("sortTop") },
-              { id: "old", label: t("sortOld") },
-            ]}
-          />
-          <VeitButton asChild>
-            <Link to="/neu" className="no-underline">
-              <Plus className="size-4" aria-hidden />
-              {t("newLamp")}
-            </Link>
-          </VeitButton>
-        </div>
-      </header>
-      <LampGrid
-        list={list}
-        showOwnerBadges
-        empty={<EmptyLamps title={t("mineEmpty")} description={t("mineEmptyHint")} />}
-      />
-    </div>
+    <VeitPage width="wide" title={t("mineTitle")} description={t("mineIntro")} locale={locale}>
+      <div className="flex flex-col gap-4">
+        <VeitFilterBar
+          sticky
+          locale={locale}
+          search={{ value: q, onChange: setQ, placeholder: t("searchPlaceholder") }}
+          filters={
+            <VeitSelect
+              aria-label={t("filterLabel")}
+              value={filter}
+              onValueChange={(value) => setFilter(pickOf(MINE_FILTERS, value))}
+              options={[
+                { value: "all", label: t("filterAllLamps") },
+                { value: "public", label: t("visibilityPublic") },
+                { value: "private", label: t("visibilityPrivate") },
+              ]}
+            />
+          }
+          activeFilterCount={filter === "all" ? 0 : 1}
+          activeFilters={
+            filter === "all"
+              ? []
+              : [{ id: "visibility", label: filter === "public" ? t("visibilityPublic") : t("visibilityPrivate"), onRemove: () => setFilter("all") }]
+          }
+          onReset={() => setFilter("all")}
+          chips={<LampSortChoice value={sort} onChange={setSort} />}
+          count={count}
+        />
+        <LampGrid
+          list={list}
+          own
+          // Statt eines Knopfs im Kopf: die erste Karte legt eine neue Lampe an (die Kopfzeile hat „+ Neue Lampe“).
+          first={
+            filtered ? undefined : (
+              <VeitPanelCard variant="add" link={<Link to="/neu" />} title={t("newLamp")} description={t("newLampHint")} locale={locale} />
+            )
+          }
+          empty={<LampEmpty title={filtered ? t("searchEmpty") : t("mineEmpty")} description={filtered ? undefined : t("mineEmptyHint")} />}
+        />
+      </div>
+    </VeitPage>
   );
 }

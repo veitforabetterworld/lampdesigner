@@ -1,10 +1,10 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { LogIn, LogOut, Plus, UserRound } from "lucide-react";
+import { LogIn, Plus } from "lucide-react";
 import { ProtectedRoute, useVeitSsoLoginHref } from "@veit/react-auth";
 import { AppShell, VeitHeaderAction, VeitHeaderBar, VeitHeaderBrand, VeitSpinner } from "@veit/react-controls";
 import { useVeitMenuNav } from "@veit/react-navigation";
-import { LOGIN_URL, useAccount } from "../api";
+import { LOGIN_URL, useAccount, type AccountUser } from "../api";
 import { VeitLocaleSwitch } from "@veit/react-i18n";
 import { VeitThemeSwitch } from "@veit/react-theme";
 import { clearLampListCache } from "../features/lamps/useLampList";
@@ -13,7 +13,15 @@ import { useI18n } from "../i18n";
 /** Textlinks wie in den anderen Apps. */
 export const linkClass = "text-primary no-underline hover:underline";
 
-/** Kopfzeile mit Galerie, eigenen Lampen, Admin, neuer Lampe, Theme, Sprache und Konto; darunter die Seite. */
+/** Name im Konto-Menü: Anzeigename aus dem zentralen Konto, sonst Vor- und Nachname, sonst die Adresse. */
+function accountName(user: AccountUser): string {
+  return user.display_name?.trim() || `${user.first_name} ${user.last_name}`.trim() || user.email;
+}
+
+/**
+ * Kopfzeile mit Galerie, eigenen Lampen, Admin, neuer Lampe, Theme, Sprache und Konto-Menü (Konto, Abmelden);
+ * darunter die Seite.
+ */
 export function Layout({ children }: { children: ReactNode }) {
   const { t, locale } = useI18n();
   const { user, logout } = useAccount();
@@ -43,26 +51,27 @@ export function Layout({ children }: { children: ReactNode }) {
           <>
             <VeitThemeSwitch locale={locale} />
             <VeitLocaleSwitch />
-            {user ? (
-              <>
-                <VeitHeaderAction icon={<UserRound className="size-4" />} label={t("navAccount")} iconOnly link={<Link to="/konto" />} />
-                <VeitHeaderAction
-                  icon={<LogOut className="size-4" />}
-                  label={t("logout")}
-                  iconOnly
-                  onClick={() => {
-                    clearLampListCache();
-                    void logout();
-                  }}
-                />
-              </>
-            ) : (
+            {!user && (
               <VeitHeaderAction icon={<LogIn className="size-4" />} label={t("login")} iconOnly onClick={() => window.location.assign(loginHref)} />
             )}
           </>
         }
         // Gestalten geht ohne Konto; angemeldet wird erst beim Speichern (EditorPage)
         pinned={<VeitHeaderAction variant="primary" icon={<Plus className="size-4" />} label={t("newLamp")} link={<Link to="/neu" />} />}
+        account={
+          user
+            ? {
+                label: accountName(user),
+                description: user.email,
+                leading: user.picture_url ? <img className="size-full object-cover" alt="" src={user.picture_url} /> : undefined,
+                href: "/konto",
+                onLogout: () => {
+                  clearLampListCache();
+                  void logout();
+                },
+              }
+            : undefined
+        }
       />
       <main id="main" className="relative min-h-0 flex-1 overflow-auto">
         {children}

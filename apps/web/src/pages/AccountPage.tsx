@@ -15,13 +15,13 @@ export function AccountPage() {
 }
 
 function AccountSettings() {
-  const { locale } = useI18n();
+  const { t, locale } = useI18n();
   const { user } = useAccount();
   const authT = veitAuthT(locale);
   if (!user) return null;
 
   return (
-    <VeitPage width="narrow">
+    <VeitPage width="narrow" title={t("navAccount")} locale={locale}>
       <VeitSsoAccountSettings
         client={accountClient}
         user={{ firstName: user.first_name, lastName: user.last_name, email: user.email, pictureUrl: user.picture_url }}

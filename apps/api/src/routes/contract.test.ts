@@ -167,6 +167,11 @@ describe("http contract", { skip: databaseUrl ? false : "DATABASE_URL (…_test)
       mine.lamps.map((l) => l.name),
       ["Geheim"],
     );
+    const privateOnly = (await (await call("/v1/lamps?scope=mine&visibility=private", { cookie: memberCookie })).json()) as { lamps: Lamp[] };
+    assert.deepEqual(privateOnly.lamps.map((l) => l.name), ["Geheim"]);
+    const publicOnly = (await (await call("/v1/lamps?scope=mine&visibility=public", { cookie: memberCookie })).json()) as { lamps: Lamp[] };
+    assert.deepEqual(publicOnly.lamps, []);
+    assert.equal((await call("/v1/lamps?scope=mine&hidden=ja", { cookie: memberCookie })).status, 400);
     assert.equal((await call("/v1/lamps?scope=mine")).status, 401);
     const other = await call(`/v1/lamps/${lamp.id}`, { cookie: otherCookie, method: "PUT", body: json({ name: "Meins" }) });
     assert.equal(other.status, 404);
@@ -239,6 +244,13 @@ describe("http contract", { skip: databaseUrl ? false : "DATABASE_URL (…_test)
     assert.equal(gallery.lamps.length, 0);
     const own = (await (await call(`/v1/lamps/${lamp.id}`, { cookie: memberCookie })).json()) as Lamp;
     assert.equal(own.hidden, true);
+    const onlyHidden = (await (await call("/v1/admin/lamps?hidden=true", { cookie: adminCookie })).json()) as { lamps: Lamp[] };
+    assert.ok(onlyHidden.lamps.length > 0 && onlyHidden.lamps.every((l) => l.hidden));
+    const shown = (await (await call("/v1/admin/lamps?hidden=false&q=Geheim", { cookie: adminCookie })).json()) as { lamps: Lamp[] };
+    assert.equal(shown.lamps.length, 0);
+    // In der Galerie wirken die Filter nicht: dort stehen immer nur öffentliche, nicht ausgeblendete Lampen.
+    const galleryHidden = (await (await call("/v1/lamps?hidden=true&q=Geheim")).json()) as { lamps: Lamp[] };
+    assert.equal(galleryHidden.lamps.length, 0);
 
     // Benutzerliste aus dem Framework (registerFastifyAdminUsers) mit der Zahl der Lampen.
     const users = (await (await call("/v1/admin/users", { cookie: adminCookie })).json()) as {

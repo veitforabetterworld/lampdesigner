@@ -1,12 +1,11 @@
 import { Link } from "react-router-dom";
 import { EyeOff, GitFork, Lock } from "lucide-react";
-import { VeitStatusBadge } from "@veit/react-controls";
+import { VeitPanelCard, VeitRating, VeitStatusBadge } from "@veit/react-controls";
 import type { LampSummary } from "../api";
 import { useI18n } from "../i18n";
-import { StarDisplay } from "./Stars";
 
 /** Platzhalter ohne Vorschaubild: ein stilisierter Schirm in der Farbe der Lampe. */
-function Placeholder({ color }: { color: string }) {
+export function LampPlaceholder({ color }: { color: string }) {
   return (
     <svg viewBox="0 0 120 90" className="size-full" aria-hidden>
       <ellipse cx="60" cy="78" rx="26" ry="4" fill={color} opacity="0.25" />
@@ -17,54 +16,53 @@ function Placeholder({ color }: { color: string }) {
   );
 }
 
-/** Eine Lampe in der Galerie: großes Vorschaubild auf der dunklen Bühne, darunter Name, Autor und Sterne. */
-export function LampCard({ lamp, showOwnerBadges = false }: { lamp: LampSummary; showOwnerBadges?: boolean }) {
-  const { t, tf } = useI18n();
+/** Privat und Ausgeblendet als Abzeichen (über dem Bild bzw. in der Lampenansicht). */
+export function LampStatusBadges({ lamp }: { lamp: Pick<LampSummary, "visibility" | "hidden"> }) {
+  const { t } = useI18n();
+  if (lamp.visibility !== "private" && !lamp.hidden) return null;
   return (
-    <Link
-      to={`/lampe/${lamp.id}`}
-      className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card text-inherit no-underline shadow-sm transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-ring"
-    >
-      <div className="relative aspect-4/3 overflow-hidden bg-(--stage)">
-        {lamp.preview_url ? (
-          <img
-            src={lamp.preview_url}
-            alt={tf("previewOf", { name: lamp.name })}
-            loading="lazy"
-            decoding="async"
-            className="size-full object-cover transition duration-500 group-hover:scale-105"
-          />
-        ) : (
-          <Placeholder color={lamp.color} />
-        )}
-        {showOwnerBadges && (
-          <div className="absolute left-2 top-2 flex flex-wrap gap-1">
-            {lamp.visibility === "private" && (
-              <VeitStatusBadge variant="neutral" icon={<Lock className="size-3" />}>
-                {t("visibilityPrivate")}
-              </VeitStatusBadge>
-            )}
-            {lamp.hidden && (
-              <VeitStatusBadge variant="warning" icon={<EyeOff className="size-3" />}>
-                {t("lampHidden")}
-              </VeitStatusBadge>
-            )}
-          </div>
-        )}
-      </div>
-      <div className="flex flex-col gap-1 px-3.5 pb-3.5 pt-3">
-        <div className="flex items-start justify-between gap-2">
-          <strong className="line-clamp-1 text-sm font-semibold">{lamp.name}</strong>
-          {lamp.remix_of && <GitFork className="mt-0.5 size-3.5 shrink-0 text-muted-foreground" aria-label={t("remixBadge")} />}
-        </div>
-        <div className="flex items-center justify-between gap-2">
-          <span className="line-clamp-1 text-xs text-muted-foreground">{tf("byAuthor", { name: lamp.author.name })}</span>
-          <StarDisplay average={lamp.rating.average} count={lamp.rating.count} />
-        </div>
-      </div>
-    </Link>
+    <>
+      {lamp.visibility === "private" && (
+        <VeitStatusBadge variant="neutral" icon={<Lock className="size-3" />}>
+          {t("visibilityPrivate")}
+        </VeitStatusBadge>
+      )}
+      {lamp.hidden && (
+        <VeitStatusBadge variant="warning" icon={<EyeOff className="size-3" />}>
+          {t("lampHidden")}
+        </VeitStatusBadge>
+      )}
+    </>
   );
 }
 
-/** Raster der Lampen: auf dem Handy zwei Spalten, breit bis fünf. */
-export const lampGridClass = "grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5";
+/**
+ * Eine Lampe im Raster: Vorschaubild auf der Bühne, Name, darunter Autor (bzw. bei eigenen Lampen die Sichtbarkeit)
+ * und Sterne.
+ */
+export function LampCard({ lamp, own = false }: { lamp: LampSummary; own?: boolean }) {
+  const { t, tf, locale } = useI18n();
+  const who = own ? (lamp.visibility === "public" ? t("visibilityPublic") : t("onlyYou")) : tf("byAuthor", { name: lamp.author.name });
+  return (
+    <VeitPanelCard
+      link={<Link to={`/lampe/${lamp.id}`} />}
+      title={lamp.name}
+      locale={locale}
+      badges={lamp.remix_of ? <GitFork className="size-3.5 text-muted-foreground" aria-label={t("remixBadge")} /> : undefined}
+      media={{
+        src: lamp.preview_url ?? undefined,
+        alt: tf("previewOf", { name: lamp.name }),
+        aspect: "4/3",
+        surface: "stage",
+        fallback: <LampPlaceholder color={lamp.color} />,
+      }}
+      mediaBadges={own ? <LampStatusBadges lamp={lamp} /> : undefined}
+      meta={
+        <>
+          <span className="line-clamp-1">{who}</span>
+          <VeitRating value={lamp.rating.average} count={lamp.rating.count} size="sm" locale={locale} />
+        </>
+      }
+    />
+  );
+}

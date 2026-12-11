@@ -2,12 +2,28 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { Box, GitFork, LogIn, RotateCcw, Save } from "lucide-react";
 import { defaultLampParams, estimateTriangles, lampParamsSchema } from "@lampdesigner/lamp";
-import { ChoiceButton, VeitAlert, VeitButton, VeitIconButton, VeitSpinner, useVeitToast } from "@veit/react-controls";
+import {
+  VeitAlert,
+  VeitButton,
+  VeitPageActionBar,
+  VeitSpinner,
+  VeitStage,
+  VeitStagePanel,
+  VeitStepper,
+  VeitStepperSwipeArea,
+  VeitTabBar,
+  VeitToolbar,
+  VeitWorkspace,
+  useVeitContainerStageContext,
+  useVeitStepperNav,
+  useVeitToast,
+} from "@veit/react-controls";
 import { authClient, lampsApi, useAccount, type LampDetail } from "../api";
 import { errorText } from "../errors";
 import { EditorPanel, type EditorState } from "../features/editor/EditorPanel";
-import { Group } from "../features/editor/fields";
+import { readEditorMode, writeEditorMode, type EditorMode } from "../features/editor/editorMode";
 import { STEP_LABEL, STEPS, StepEditor, type Step } from "../features/editor/StepEditor";
+import { LampEmpty } from "../features/lamps/LampGrid";
 import type { LampViewerHandle } from "../features/viewer/LampViewer";
 import { LazyLampViewer } from "../features/viewer/LazyLampViewer";
 import { useI18n } from "../i18n";
@@ -64,6 +80,7 @@ function Editor() {
   const remixId = search.get("remix");
   const fromDraft = search.get("entwurf") === "1";
   const { t, tf } = useI18n();
+  const navigate = useNavigate();
   const [source, setSource] = useState<Source | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -99,9 +116,15 @@ function Editor() {
 
   if (error) {
     return (
-      <div className="mx-auto max-w-xl p-6">
-        <VeitAlert>{error}</VeitAlert>
-      </div>
+      <LampEmpty
+        title={t("lampNotFound")}
+        description={error}
+        actions={
+          <VeitButton variant="secondary" onClick={() => navigate("/")}>
+            {t("navGallery")}
+          </VeitButton>
+        }
+      />
     );
   }
   if (!source) {
@@ -114,15 +137,23 @@ function Editor() {
   return <EditorView key={`${id ?? ""}-${remixId ?? ""}`} source={source} />;
 }
 
+/** Einleitung nur ab mittlerer Breite; kompakt zählt jeder Pixel unter der Bühne. */
+function Intro({ children }: { children: string }) {
+  const stage = useVeitContainerStageContext();
+  if (stage === "compact") return null;
+  return <p className="m-0 text-sm text-muted-foreground">{children}</p>;
+}
+
 function EditorView({ source }: { source: Source }) {
-  const { t, tf, formatNumber } = useI18n();
+  const { t, tf, formatNumber, locale } = useI18n();
   const navigate = useNavigate();
   const toast = useVeitToast();
   const { user } = useAccount();
   const viewer = useRef<LampViewerHandle>(null);
   const [state, setState] = useState<EditorState>(source.state);
-  // Ein wiederhergestellter Entwurf war fertig zum Speichern: gleich beim letzten Schritt weitermachen
-  const [step, setStep] = useState<Step>(source.restored ? "done" : source.editing ? "done" : "form");
+  // Ein wiederhergestellter Entwurf war fertig zum Speichern; Bearbeiten startet ebenfalls beim letzten Schritt.
+  const [step, setStep] = useState<Step>(source.restored || source.editing ? "done" : "form");
+  const [mode, setModeState] = useState<EditorMode>(() => readEditorMode());
   const [wireframe, setWireframe] = useState(false);
   const [triangles, setTriangles] = useState(0);
   const [tooComplex, setTooComplex] = useState(false);
@@ -131,8 +162,15 @@ function EditorView({ source }: { source: Source }) {
   const valid = useMemo(() => lampParamsSchema.safeParse(state.params).success && state.name.trim().length > 0, [state]);
   const estimate = useMemo(() => estimateTriangles(state.params, { minBorder: 0.6 }), [state.params]);
   const dirty = JSON.stringify(state) !== JSON.stringify(source.state);
-  const index = STEPS.indexOf(step);
-  const last = index === STEPS.length - 1;
+  const steps = useMemo(() => STEPS.map((id) => ({ id, label: t(STEP_LABEL[id]) })), [t]);
+  const nav = useVeitStepperNav(steps, step, setStep);
+  const done = step === "done";
+  const expert = mode === "expert";
+
+  const setMode = (next: EditorMode) => {
+    setModeState(next);
+    writeEditorMode(next);
+  };
 
   useEffect(() => {
     if (source.restored) toast.show("success", t("draftRestored"));
@@ -174,107 +212,103 @@ function EditorView({ source }: { source: Source }) {
     }
   };
 
-  return (
-    <div className="flex min-h-full flex-col lg:h-full lg:flex-row">
-      {/* Auf schmalen Bildschirmen bleibt die Vorschau oben stehen, damit man beim Regeln die Lampe sieht */}
-      <div className="sticky top-0 z-10 shrink-0 bg-background px-3 pt-3 sm:px-5 sm:pt-5 lg:static lg:flex lg:flex-1 lg:pb-5">
-      <section className="relative h-64 overflow-hidden rounded-3xl bg-(--stage) sm:h-96 lg:h-auto lg:flex-1">
-        <LazyLampViewer
-          ref={viewer}
-          params={state.params}
-          wireframe={wireframe}
-          className="absolute inset-0"
-          onBuilt={(info) => {
-            setTriangles(info.triangles);
-            setTooComplex(info.tooComplex);
-          }}
+  const stage = (
+    <VeitStage
+      locale={locale}
+      topStart={<VeitStagePanel>{tooComplex ? t("viewerTooComplex") : tf("triangles", { count: formatNumber(triangles, 0) })}</VeitStagePanel>}
+      bottomEnd={
+        <VeitToolbar
+          floating
+          ariaLabel={t("stageTools")}
+          locale={locale}
+          items={[
+            { id: "wireframe", icon: <Box />, label: t("viewerWireframe"), pressed: wireframe, onClick: () => setWireframe((w) => !w) },
+            { id: "reset", icon: <RotateCcw />, label: t("reset"), disabled: !dirty, onClick: () => setState(source.state) },
+          ]}
         />
-        <div className="absolute left-3 top-3 rounded-full bg-card/85 px-3 py-1 text-xs tabular-nums text-muted-foreground shadow-sm backdrop-blur">
-          {tooComplex ? t("viewerTooComplex") : tf("triangles", { count: formatNumber(triangles, 0) })}
-        </div>
-        <div className="absolute bottom-3 right-3 flex gap-1 rounded-full bg-card/85 p-1 shadow-sm backdrop-blur">
-          <VeitIconButton
-            variant="ghost"
-            size="sm"
-            aria-pressed={wireframe}
-            label={t("viewerWireframe")}
-            icon={<Box className="size-4" />}
-            onClick={() => setWireframe((w) => !w)}
-          />
-          <VeitIconButton
-            variant="ghost"
-            size="sm"
-            label={t("reset")}
-            icon={<RotateCcw className="size-4" />}
-            disabled={!dirty}
-            onClick={() => setState(source.state)}
-          />
-        </div>
-      </section>
-      </div>
+      }
+    >
+      <LazyLampViewer
+        ref={viewer}
+        params={state.params}
+        wireframe={wireframe}
+        className="absolute inset-0"
+        onBuilt={(info) => {
+          setTriangles(info.triangles);
+          setTooComplex(info.tooComplex);
+        }}
+      />
+    </VeitStage>
+  );
 
-      <aside className="flex flex-1 flex-col lg:w-xl lg:flex-none lg:overflow-auto">
-        <div className="flex flex-col gap-5 px-4 pt-4 sm:px-6 lg:pl-1 lg:pt-5">
-          <div className="flex flex-col gap-1">
-            <h1 className="m-0 font-display text-2xl font-semibold tracking-tight">
-              {source.editing ? t("editorEditTitle") : source.remix ? t("editorRemixTitle") : t("editorNewTitle")}
-            </h1>
-            {source.remix && (
-              <p className="m-0 flex items-center gap-1.5 text-sm text-muted-foreground">
-                <GitFork className="size-3.5" aria-hidden />
-                {t("remixOf")}{" "}
-                <Link to={`/lampe/${source.remix.id}`} className={linkClass}>
-                  {source.remix.name}
-                </Link>
-              </p>
-            )}
-            {!source.editing && !source.remix && <p className="m-0 text-sm text-muted-foreground">{t("editorNewIntro")}</p>}
-          </div>
+  const modeSwitch = (
+    <VeitTabBar<EditorMode>
+      variant="segmented"
+      semantics="choice"
+      size="sm"
+      value={mode}
+      onChange={setMode}
+      ariaLabel={t("modeLabel")}
+      locale={locale}
+      items={[
+        { id: "simple", label: t("modeSimple") },
+        { id: "expert", label: t("modeExpert") },
+      ]}
+    />
+  );
 
-          <nav aria-label={t("stepsLabel")} className="grid grid-cols-4 gap-1.5">
-            {STEPS.map((s, i) => (
-              <ChoiceButton
-                key={s}
-                active={s === step}
-                variant="filled"
-                aria-current={s === step ? "step" : undefined}
-                onClick={() => setStep(s)}
-                className="flex min-h-12 flex-col items-center justify-center gap-0.5 sm:flex-row sm:gap-1.5"
-              >
-                <span className="font-display tabular-nums">{i + 1}</span>
-                {t(STEP_LABEL[s])}
-              </ChoiceButton>
-            ))}
-          </nav>
-
-          {estimate > 1_500_000 && <VeitAlert variant="warning">{t("tooComplexHint")}</VeitAlert>}
-
+  const inspector = (
+    <div className="flex flex-col gap-5 p-4">
+      {source.remix && (
+        <p className="m-0 flex items-center gap-1.5 text-sm text-muted-foreground">
+          <GitFork className="size-3.5" aria-hidden />
+          {t("remixOf")}{" "}
+          <Link to={`/lampe/${source.remix.id}`} className={linkClass}>
+            {source.remix.name}
+          </Link>
+        </p>
+      )}
+      {!expert && !source.editing && !source.remix && <Intro>{t("editorNewIntro")}</Intro>}
+      {!expert && <VeitStepper steps={steps} value={step} onChange={setStep} clickable locale={locale} />}
+      {estimate > 1_500_000 && <VeitAlert variant="warning">{t("tooComplexHint")}</VeitAlert>}
+      {expert && !done ? (
+        <EditorPanel state={state} onChange={setState} />
+      ) : (
+        <VeitStepperSwipeArea steps={steps} value={step} onChange={setStep}>
           <StepEditor step={step} state={state} onChange={setState} />
-
-          <Group title={t("expertSettings")} subtitle={t("expertSettingsHint")}>
-            <EditorPanel state={state} onChange={setState} />
-          </Group>
-        </div>
-
-        <div className="sticky bottom-0 mt-auto flex flex-col gap-2 border-t border-border bg-background/95 px-4 py-3 backdrop-blur sm:px-6 lg:pl-1">
-          {saveError && <VeitAlert>{saveError}</VeitAlert>}
-          <div className="flex items-center gap-2">
-            <VeitButton variant="secondary" size="lg" className="rounded-full" disabled={index === 0 || busy} onClick={() => setStep(STEPS[index - 1])}>
-              {t("stepBack")}
-            </VeitButton>
-            {last ? (
-              <VeitButton size="lg" className="flex-1 rounded-full" disabled={busy || !valid} onClick={() => void save()}>
-                {user ? <Save className="size-4" aria-hidden /> : <LogIn className="size-4" aria-hidden />}
-                {busy ? t("saving") : user ? t("save") : t("signInToSave")}
-              </VeitButton>
-            ) : (
-              <VeitButton size="lg" className="flex-1 rounded-full" onClick={() => setStep(STEPS[index + 1])}>
-                {tf("stepNext", { step: t(STEP_LABEL[STEPS[index + 1]]) })}
-              </VeitButton>
-            )}
-          </div>
-        </div>
-      </aside>
+        </VeitStepperSwipeArea>
+      )}
     </div>
+  );
+
+  // Profi: Werte → Fertig; Einfach: die vier Schritte. Zurück fehlt am Anfang.
+  const back = expert ? (done ? { onClick: () => setStep("form") } : undefined) : nav.canPrev ? { onClick: nav.prev } : undefined;
+  const primary = done ? (
+    <VeitButton disabled={busy || !valid} onClick={() => void save()}>
+      {user ? <Save className="size-4" aria-hidden /> : <LogIn className="size-4" aria-hidden />}
+      {busy ? t("saving") : user ? t("save") : t("signInToSave")}
+    </VeitButton>
+  ) : (
+    <VeitButton onClick={expert ? () => setStep("done") : nav.next}>
+      {tf("stepNext", { step: t(STEP_LABEL[expert ? "done" : STEPS[nav.index + 1]]) })}
+    </VeitButton>
+  );
+
+  return (
+    <VeitWorkspace
+      surfaceMode="top"
+      stage={{ compact: "sticky", expandable: true }}
+      surface={stage}
+      end={{
+        title: source.editing ? t("editorEditTitle") : source.remix ? t("editorRemixTitle") : t("editorNewTitle"),
+        actions: modeSwitch,
+        ariaLabel: t("editorInspector"),
+        compact: "inline",
+        content: inspector,
+      }}
+      footer={<VeitPageActionBar align="stretch" locale={locale} error={saveError} back={back} primary={primary} />}
+      footerIn="end"
+      locale={locale}
+    />
   );
 }

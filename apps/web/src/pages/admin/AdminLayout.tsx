@@ -14,6 +14,7 @@ export function AdminLayout() {
       <VeitAdminLayout
         loginUrl={LOGIN_URL}
         locale={locale}
+        width="default"
         items={[
           { path: "/admin/benutzer", label: t("adminUsers") },
           { path: "/admin/lampen", label: t("adminLamps") },

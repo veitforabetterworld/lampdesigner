@@ -53,7 +53,16 @@ export type LampDetail = LampSummary & { params: LampParams };
 
 export type LampList = { lamps: LampSummary[]; total: number };
 
-export type ListOptions = { scope?: "gallery" | "mine"; sort?: "new" | "top" | "old"; q?: string; limit?: number; offset?: number };
+/** Filter der Listen; `visibility` und `hidden` wirken nur bei eigenen Lampen und im Adminbereich. */
+export type ListOptions = {
+  scope?: "gallery" | "mine";
+  sort?: "new" | "top" | "old";
+  q?: string;
+  visibility?: Visibility;
+  hidden?: boolean;
+  limit?: number;
+  offset?: number;
+};
 
 export type LampInput = { name: string; params: LampParams; visibility: Visibility; remix_of?: string | null };
 
@@ -93,7 +102,7 @@ export const lampsApi = {
 const admin = <T>(path: string, method = "GET", body?: unknown) => api<T>(`/admin${path}`, method, body);
 
 export const adminApi = {
-  lamps: (options: { q?: string; limit?: number; offset?: number }) => admin<LampList>(`/lamps?${listQuery(options)}`),
+  lamps: (options: Omit<ListOptions, "scope">) => admin<LampList>(`/lamps?${listQuery(options)}`),
   setHidden: (id: string, hidden: boolean) => admin<LampDetail>(`${lampPath(id)}/hidden`, "PUT", { hidden }),
   mail: () => admin<{ smtp_from_env: boolean }>("/mail"),
 };

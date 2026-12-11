@@ -1,5 +1,5 @@
 import { useId, type ReactNode } from "react";
-import { Info } from "lucide-react";
+import { CircleAlert, CircleCheck, Info } from "lucide-react";
 import {
   applyHoles,
   applyPattern,
@@ -12,7 +12,7 @@ import {
   type Shape,
   type SimpleSettings,
 } from "@lampdesigner/lamp";
-import { ChoiceButton, VeitColorInput, VeitInput, VeitRange, VeitSwitch } from "@veit/react-controls";
+import { VeitColorInput, VeitField, VeitGrid, VeitInput, VeitNumberField, VeitSettingsToggleRow, WizardChoiceTile } from "@veit/react-controls";
 import { useI18n, type MessageKey } from "../../i18n";
 import type { EditorState } from "./EditorPanel";
 
@@ -58,19 +58,15 @@ function ChoiceTiles<T extends string>({ tiles, value, onChange, customText }: {
   const { t } = useI18n();
   return (
     <div className="flex flex-col gap-2">
-      <div className="grid grid-cols-4 gap-2">
-        {tiles.map((tile) => {
-          const on = tile.value === value;
-          return (
-            <ChoiceButton
-              key={tile.value}
-              active={on}
-              variant="compact"
-              aria-pressed={on}
-              onClick={() => onChange(tile.value)}
-              className="flex min-h-20 cursor-pointer flex-col items-center justify-center gap-1.5"
-            >
-              <svg width="34" height="40" viewBox="0 0 34 40" aria-hidden className={on ? "text-primary" : "text-muted-foreground"}>
+      <VeitGrid item="choice">
+        {tiles.map((tile) => (
+          <WizardChoiceTile
+            key={tile.value}
+            layout="stack-center"
+            pressed={tile.value === value}
+            onClick={() => onChange(tile.value)}
+            icon={
+              <svg width="34" height="40" viewBox="0 0 34 40" aria-hidden>
                 <path
                   d={tile.icon}
                   fill={tile.filled ? "currentColor" : "none"}
@@ -79,34 +75,20 @@ function ChoiceTiles<T extends string>({ tiles, value, onChange, customText }: {
                   strokeLinecap="round"
                 />
               </svg>
-              {t(tile.label)}
-            </ChoiceButton>
-          );
-        })}
-      </div>
-      {value === "custom" && <p className="m-0 text-xs text-muted-foreground">{customText}</p>}
+            }
+          >
+            {t(tile.label)}
+          </WizardChoiceTile>
+        ))}
+      </VeitGrid>
+      {value === "custom" && <p className="m-0 text-sm text-muted-foreground">{customText}</p>}
     </div>
   );
 }
 
-/** Regler mit Beschriftung und Wert in Worten. */
-function SimpleSlider({ label, valueText, value, min, max, step = 1, onChange }: { label: string; valueText: string; value: number; min: number; max: number; step?: number; onChange: (value: number) => void }) {
-  const id = useId();
-  return (
-    <div className="flex flex-col gap-2">
-      <div className="flex items-baseline justify-between gap-3">
-        <label htmlFor={id} className="text-base font-medium">
-          {label}
-        </label>
-        <span className="font-display text-base font-semibold tabular-nums">{valueText}</span>
-      </div>
-      <VeitRange id={id} value={Math.min(max, Math.max(min, value))} min={min} max={max} step={step} onValueChange={onChange} />
-    </div>
-  );
-}
-
+/** Überschrift eines Schritts. */
 function StepTitle({ children }: { children: ReactNode }) {
-  return <h2 className="m-0 font-display text-xl font-semibold tracking-tight">{children}</h2>;
+  return <h2 className="m-0 text-base font-semibold">{children}</h2>;
 }
 
 /** Felder rundherum und von unten nach oben so, dass Löcher etwa so hoch wie breit sind. */
@@ -118,9 +100,8 @@ function roundHoles(params: LampParams, cntX: number): LampParams {
 }
 
 export function StepEditor({ step, state, onChange }: { step: Step; state: EditorState; onChange: (state: EditorState) => void }) {
-  const { t, tf, formatNumber } = useI18n();
+  const { t, tf, formatNumber, locale } = useI18n();
   const nameId = useId();
-  const galleryId = useId();
   const p = state.params;
   const s = readSimple(p);
   const setParams = (params: LampParams) => onChange({ ...state, params });
@@ -142,17 +123,23 @@ export function StepEditor({ step, state, onChange }: { step: Step; state: Edito
         <>
           <StepTitle>{t("formTitle")}</StepTitle>
           <ChoiceTiles tiles={SHAPE_TILES} value={s.shape} customText={t("shapeCustom")} onChange={(shape) => setParams(applyShape(p, shape))} />
-          <SimpleSlider
+          <VeitNumberField
+            variant="simple"
+            locale={locale}
             label={t("simpleHeight")}
-            valueText={tf("simpleCm", { value: cm(p.height) })}
+            step={1}
+            valueText={(v) => tf("simpleCm", { value: cm(v * 10) })}
             value={p.height / 10}
             min={8}
             max={30}
             onChange={(v) => setParams({ ...p, height: v * 10 })}
           />
-          <SimpleSlider
+          <VeitNumberField
+            variant="simple"
+            locale={locale}
             label={t("simpleWidth")}
-            valueText={tf("simpleCm", { value: cm(p.radius * 2) })}
+            step={1}
+            valueText={(v) => tf("simpleCm", { value: cm(v * 10) })}
             value={(p.radius * 2) / 10}
             min={4}
             max={20}
@@ -167,12 +154,34 @@ export function StepEditor({ step, state, onChange }: { step: Step; state: Edito
           <ChoiceTiles tiles={PATTERN_TILES} value={s.pattern} customText={t("patternCustom")} onChange={(pattern) => patternWith({ pattern, depth: s.depth || 4 })} />
           {s.pattern !== "none" && (
             <>
-              <SimpleSlider label={t("patternCount")} valueText={formatNumber(s.count, 0)} value={s.count} min={2} max={24} onChange={(count) => patternWith({ count })} />
-              <SimpleSlider label={t("patternDepth")} valueText={depthText} value={s.depth} min={0} max={10} onChange={(depth) => patternWith({ depth })} />
+              <VeitNumberField
+                variant="simple"
+                locale={locale}
+                label={t("patternCount")}
+                valueText={(v) => formatNumber(v, 0)}
+                value={s.count}
+                min={2}
+                max={24}
+                step={1}
+                onChange={(count) => patternWith({ count })}
+              />
+              <VeitNumberField
+                variant="simple"
+                locale={locale}
+                label={t("patternDepth")}
+                valueText={() => depthText}
+                value={s.depth}
+                min={0}
+                max={10}
+                step={1}
+                onChange={(depth) => patternWith({ depth })}
+              />
               {s.pattern === "spiral" && (
-                <SimpleSlider
+                <VeitNumberField
+                  variant="simple"
+                  locale={locale}
                   label={t("patternTwist")}
-                  valueText={tf("twistValue", { value: formatNumber(s.twist, 2) })}
+                  valueText={(v) => tf("twistValue", { value: formatNumber(v, 2) })}
                   value={s.twist}
                   min={0}
                   max={1}
@@ -191,17 +200,22 @@ export function StepEditor({ step, state, onChange }: { step: Step; state: Edito
           <ChoiceTiles tiles={HOLE_TILES} value={s.holes} customText={t("holesCustom")} onChange={(holes) => holesWith(holes, s.holes === "none" ? 5 : s.holeSize)} />
           {s.holes !== "none" && (
             <>
-              <SimpleSlider
+              <VeitNumberField
+                variant="simple"
+                locale={locale}
                 label={t("holeSize")}
-                valueText={sizeText}
+                step={1}
+                valueText={() => sizeText}
                 value={s.holeSize}
                 min={1}
                 max={10}
                 onChange={(size) => holesWith(s.holes === "custom" ? "dots" : s.holes, size)}
               />
-              <SimpleSlider
+              <VeitNumberField
+                variant="simple"
+                locale={locale}
                 label={t("holeCount")}
-                valueText={formatNumber(p.circles[0].holes.cntX, 0)}
+                valueText={(v) => formatNumber(v, 0)}
                 value={p.circles[0].holes.cntX}
                 min={12}
                 max={72}
@@ -220,25 +234,23 @@ export function StepEditor({ step, state, onChange }: { step: Step; state: Edito
       {step === "done" && (
         <>
           <StepTitle>{t("doneTitle")}</StepTitle>
-          <div className="flex flex-col gap-1.5">
-            <label htmlFor={nameId} className="text-base font-medium">
-              {t("fieldName")}
-            </label>
+          <VeitField label={t("fieldName")} htmlFor={nameId}>
             <VeitInput id={nameId} maxLength={80} value={state.name} placeholder={t("namePlaceholder")} onChange={(e) => onChange({ ...state, name: e.target.value })} />
-          </div>
+          </VeitField>
           <VeitColorInput label={t("basicColor")} customLabel={t("basicColorCustom")} swatches={COLORS} value={p.color} onChange={(color) => setParams({ ...p, color })} />
-          <div className="flex items-center justify-between gap-4">
-            <label htmlFor={galleryId} className="flex flex-col gap-0.5">
-              <span className="text-base font-medium">{t("showInGallery")}</span>
-              <span className="text-sm text-muted-foreground">{t("showInGalleryHint")}</span>
-            </label>
-            <VeitSwitch
-              id={galleryId}
-              checked={state.visibility === "public"}
-              onCheckedChange={(on) => onChange({ ...state, visibility: on ? "public" : "private" })}
-            />
-          </div>
-          <p className="m-0 text-sm text-muted-foreground">
+          <VeitSettingsToggleRow
+            variant="embed"
+            label={t("showInGallery")}
+            description={t("showInGalleryHint")}
+            checked={state.visibility === "public"}
+            onCheckedChange={(on) => onChange({ ...state, visibility: on ? "public" : "private" })}
+          />
+          <p className="m-0 flex items-start gap-2 text-sm text-muted-foreground">
+            {largest <= PRINT_BED ? (
+              <CircleCheck className="mt-0.5 size-4 shrink-0 text-success" aria-hidden />
+            ) : (
+              <CircleAlert className="mt-0.5 size-4 shrink-0 text-warning" aria-hidden />
+            )}
             {tf("printSize", { height: cm(p.height), width: cm(p.radius * 2) })} · {largest <= PRINT_BED ? t("printFits") : t("printTooBig")}
           </p>
         </>

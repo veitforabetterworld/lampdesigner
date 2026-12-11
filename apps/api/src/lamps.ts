@@ -117,6 +117,10 @@ export type ListQuery = {
   scope: "gallery" | "mine" | "all";
   sort: "new" | "top" | "old";
   q: string;
+  /** Eigene Lampen und Admin: nach Sichtbarkeit filtern (die Galerie zeigt immer nur öffentliche). */
+  visibility?: Visibility;
+  /** Eigene Lampen und Admin: nur ausgeblendete (`true`) bzw. nur nicht ausgeblendete (`false`). */
+  hidden?: boolean;
   limit: number;
   offset: number;
 };
@@ -136,6 +140,13 @@ export async function listLamps(query: ListQuery, viewer: Viewer): Promise<{ lam
     params.push(viewer.id);
     where.push(`l.user_id = $${params.length}::bigint`);
   } else if (!viewer?.isAdmin) throw new HttpError(403, "auth.admin_required");
+  if (query.scope !== "gallery") {
+    if (query.visibility) {
+      params.push(query.visibility);
+      where.push(`l.visibility = $${params.length}`);
+    }
+    if (query.hidden !== undefined) where.push(query.hidden ? "l.hidden_at IS NOT NULL" : "l.hidden_at IS NULL");
+  }
   if (query.q.trim()) {
     params.push(`%${query.q.trim().replace(/[\\%_]/g, (c) => `\\${c}`)}%`);
     where.push(`(l.name ILIKE $${params.length} OR u.first_name ILIKE $${params.length})`);
