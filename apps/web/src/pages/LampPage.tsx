@@ -120,7 +120,7 @@ function LampView({ lamp, onChange }: { lamp: LampDetail; onChange: (lamp: LampD
   );
 
   const inspector = (
-    <div className="flex flex-col gap-4 p-4">
+    <div className="flex flex-col gap-4">
       <div className="flex flex-col gap-2">
         <div className="flex flex-wrap items-center gap-1.5">
           <VeitBackButton onBack={() => navigate("/")} ariaLabel={t("navGallery")} label={t("navGallery")} />

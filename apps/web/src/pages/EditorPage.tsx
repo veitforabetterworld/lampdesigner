@@ -258,7 +258,7 @@ function EditorView({ source }: { source: Source }) {
   );
 
   const inspector = (
-    <div className="flex flex-col gap-5 p-4">
+    <div className="flex flex-col gap-5">
       {source.remix && (
         <p className="m-0 flex items-center gap-1.5 text-sm text-muted-foreground">
           <GitFork className="size-3.5" aria-hidden />
