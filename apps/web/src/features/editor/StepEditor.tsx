@@ -58,7 +58,7 @@ function ChoiceTiles<T extends string>({ tiles, value, onChange, customText }: {
   const { t } = useI18n();
   return (
     <div className="flex flex-col gap-2">
-      <VeitGrid item="choice">
+      <VeitGrid item="choice-icon">
         {tiles.map((tile) => (
           <WizardChoiceTile
             key={tile.value}
