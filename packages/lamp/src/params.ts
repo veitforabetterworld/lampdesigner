@@ -1,5 +1,9 @@
 import { z } from "zod";
 
+// Ohne JIT: zod 4 prüft sonst per Function(""), ob es Code erzeugen darf. Unter der CSP der Web-App (kein
+// 'unsafe-eval') schlägt das zwar abgefangen fehl, Chrome meldet die Verletzung aber jedes Mal in der Konsole.
+z.config({ jitless: true });
+
 /**
  * Parameter einer Lampe, wie sie in der Datenbank (lamps.params, jsonb) und im Editor stehen.
  *
