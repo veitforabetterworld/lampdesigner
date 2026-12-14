@@ -122,13 +122,17 @@ function LampView({ lamp, onChange }: { lamp: LampDetail; onChange: (lamp: LampD
   const inspector = (
     <div className="flex flex-col gap-4">
       <div className="flex flex-col gap-2">
-        <div className="flex flex-wrap items-center gap-1.5">
-          <VeitBackButton onBack={() => navigate("/")} ariaLabel={t("navGallery")} label={t("navGallery")} />
-          <span className="flex-1" />
-          <LampStatusBadges lamp={lamp} />
-          {lamp.legacy && <VeitStatusBadge variant="info">{t("legacyBadge")}</VeitStatusBadge>}
-        </div>
+        {/* Zurück vor dem Titel, Abzeichen neben ihm: keine eigene Zeile über dem Kopf */}
         <VeitPageHeader
+          leading={<VeitBackButton onBack={() => navigate("/")} ariaLabel={t("backToGallery")} />}
+          badge={
+            lamp.visibility === "private" || lamp.hidden || lamp.legacy ? (
+              <>
+                <LampStatusBadges lamp={lamp} />
+                {lamp.legacy && <VeitStatusBadge variant="info">{t("legacyBadge")}</VeitStatusBadge>}
+              </>
+            ) : undefined
+          }
           title={lamp.name}
           description={tf("byAuthorOn", { name: lamp.author.name, date: formatDate(lamp.created_at) })}
           locale={locale}

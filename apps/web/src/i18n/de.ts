@@ -25,6 +25,7 @@ export const de = {
   navMine: "Meine Lampen",
   navAdmin: "Admin",
   navAccount: "Konto",
+  backToGallery: "Zurück zur Galerie",
   newLamp: "Neue Lampe",
   login: "Anmelden",
   logout: "Abmelden",
@@ -49,7 +50,6 @@ export const de = {
   remixBadge: "Remix",
 
   mineTitle: "Meine Lampen",
-  mineIntro: "Deine Entwürfe, öffentliche und private.",
   galleryCount: "{count} Lampen",
   galleryCountOne: "1 Lampe",
   filterLabel: "Sichtbarkeit",

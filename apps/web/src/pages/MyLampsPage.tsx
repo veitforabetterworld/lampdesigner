@@ -26,7 +26,7 @@ function MyLamps() {
   const filtered = q !== "" || filter !== "all";
 
   return (
-    <VeitPage width="wide" title={t("mineTitle")} description={t("mineIntro")} locale={locale}>
+    <VeitPage width="wide" title={t("mineTitle")} locale={locale}>
       <div className="flex flex-col gap-4">
         <VeitFilterBar
           sticky

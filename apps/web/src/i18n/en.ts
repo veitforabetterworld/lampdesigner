@@ -27,6 +27,7 @@ export const en: Record<MessageKey, string> = {
   navMine: "My lamps",
   navAdmin: "Admin",
   navAccount: "Account",
+  backToGallery: "Back to the gallery",
   newLamp: "New lamp",
   login: "Sign in",
   logout: "Sign out",
@@ -51,7 +52,6 @@ export const en: Record<MessageKey, string> = {
   remixBadge: "Remix",
 
   mineTitle: "My lamps",
-  mineIntro: "Your designs, public and private.",
   galleryCount: "{count} lamps",
   galleryCountOne: "1 lamp",
   filterLabel: "Visibility",

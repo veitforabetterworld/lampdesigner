@@ -1,13 +1,31 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Plus } from "lucide-react";
-import { VeitButton, VeitFilterBar, VeitPage } from "@veit/react-controls";
+import { useVeitContainerStage, VeitButton, VeitFilterBar, VeitPage } from "@veit/react-controls";
 import { authClient, useAccount } from "../api";
 import { LampEmpty, LampGrid, LampSortChoice, useLampCount } from "../features/lamps/LampGrid";
 import type { LampSort } from "../features/lamps/lampFilters";
 import { useLampList } from "../features/lamps/useLampList";
 import { useI18n } from "../i18n";
 import { Layout } from "./Layout";
+
+/**
+ * Großer Einstieg „Eigene Lampe gestalten“ im Seitenkopf – für alle: gestalten geht ohne Konto, angemeldet wird erst
+ * beim Speichern (EditorPage). Auf kompaktem Container nicht: dort steht „Neue Lampe“ schon fest in der Kopfzeile, und
+ * der Knopf bräuchte eine eigene Zeile.
+ */
+function DesignOwnAction() {
+  const { t } = useI18n();
+  if (useVeitContainerStage() === "compact") return null;
+  return (
+    <VeitButton asChild size="lg">
+      <Link to="/neu" className="no-underline">
+        <Plus className="size-4" aria-hidden />
+        {t("designOwn")}
+      </Link>
+    </VeitButton>
+  );
+}
 
 /** Startseite: alle öffentlichen Lampen, groß, mit Suche, Sortierung und Trefferzahl. */
 export function GalleryPage() {
@@ -24,17 +42,9 @@ export function GalleryPage() {
         width="wide"
         title={t("galleryTitle")}
         headerSize="display"
-        description={t("galleryIntro")}
+        description={<span className="line-clamp-2" title={t("galleryIntro")}>{t("galleryIntro")}</span>}
         locale={locale}
-        actions={
-          // Einstieg für alle: gestalten geht ohne Konto, angemeldet wird erst beim Speichern (EditorPage)
-          <VeitButton asChild size="lg">
-            <Link to="/neu" className="no-underline">
-              <Plus className="size-4" aria-hidden />
-              {t("designOwn")}
-            </Link>
-          </VeitButton>
-        }
+        actions={<DesignOwnAction />}
       >
         <div className="flex flex-col gap-4">
           <VeitFilterBar

@@ -10,7 +10,7 @@ export type LampListState = ReturnType<typeof useLampList>;
 /** Bild der Leerzustände: eine Lampe auf der Bühne. */
 export function LampEmptyMedia() {
   return (
-    <div className="aspect-4/3 w-40 overflow-hidden rounded-xl bg-stage">
+    <div className="aspect-4/3 w-28 overflow-hidden rounded-xl bg-stage">
       <LampPlaceholder color="var(--primary)" />
     </div>
   );
@@ -69,13 +69,13 @@ export function LampGrid({ list, empty, own, first }: { list: LampListState; emp
     );
   if (!lamps)
     return (
-      <div className="grid place-items-center py-24">
+      <div className="grid place-items-center py-10">
         <VeitSpinner size="lg" label={t("loading")} />
       </div>
     );
   if (lamps.length === 0 && !first) return <>{empty}</>;
   return (
-    <div className="flex flex-col gap-8">
+    <div className="flex flex-col gap-4">
       <VeitGrid item="media" as="ul" ariaLabel={t("adminLamps")} busy={list.busy}>
         {first}
         {lamps.map((lamp) => (
