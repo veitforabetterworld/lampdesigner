@@ -25,7 +25,9 @@ jobs:
       instance: lampdesigner
       environment: pi
       install-command: pnpm install --frozen-lockfile
-      build-command: pnpm build:deps && pnpm build
+      # Framework-Pakete einmal je Stand bauen, danach aus dem Actions-Cache (veit-framework/.github/actions/build-framework).
+      deps-command: pnpm build:framework
+      build-command: pnpm --filter @lampdesigner/lamp run build && pnpm build
       force: ${{ inputs.force || false }}
       dry-run: ${{ inputs.dry-run || false }}
       i18n-app: lampdesigner
