@@ -7,7 +7,7 @@ import { LampEmpty, LampGrid, LampSortChoice, useLampCount } from "../features/l
 import type { LampSort } from "../features/lamps/lampFilters";
 import { useLampList } from "../features/lamps/useLampList";
 import { useI18n } from "../i18n";
-import { Layout } from "./Layout";
+import { Layout, LegalFooter } from "./Layout";
 
 /**
  * Großer Einstieg „Eigene Lampe gestalten“ im Seitenkopf – für alle: gestalten geht ohne Konto, angemeldet wird erst
@@ -79,6 +79,7 @@ export function GalleryPage() {
           />
         </div>
       </VeitPage>
+      <LegalFooter />
     </Layout>
   );
 }

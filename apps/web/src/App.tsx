@@ -4,8 +4,10 @@ import { veitAuthT, veitSsoRoutes } from "@veit/react-auth";
 import { VeitSpinner, VeitToastProvider } from "@veit/react-controls";
 import { ACCOUNT_URL, AuthProvider, LOGIN_URL } from "./api";
 import { I18nProvider, useI18n } from "./i18n";
+import { PRIVACY_PATH } from "./legal";
 import { GalleryPage } from "./pages/GalleryPage";
 import { Layout } from "./pages/Layout";
+import { PrivacyPage } from "./pages/PrivacyPage";
 import { AdminLayout } from "./pages/admin/AdminLayout";
 
 /**
@@ -72,6 +74,8 @@ export function App() {
         <Toasts>
           <Routes>
             <Route path="/" element={<GalleryPage />} />
+            {/* Öffentlich, ohne Anmeldung. */}
+            <Route path={PRIVACY_PATH} element={<PrivacyPage />} />
             <Route path="/lampe/:id" element={<Page><LampPage /></Page>} />
             <Route path="/lampe/:id/bearbeiten" element={<Page><EditorPage /></Page>} />
             <Route path="/neu" element={<Page><EditorPage /></Page>} />

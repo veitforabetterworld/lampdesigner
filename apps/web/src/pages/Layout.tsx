@@ -2,13 +2,14 @@ import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { LogIn, Plus } from "lucide-react";
 import { ProtectedRoute, useVeitSsoLoginHref } from "@veit/react-auth";
-import { AppShell, VeitHeaderAction, VeitHeaderBar, VeitHeaderBrand, VeitSpinner } from "@veit/react-controls";
+import { AppShell, VeitAppFooter, VeitHeaderAction, VeitHeaderBar, VeitHeaderBrand, VeitSpinner } from "@veit/react-controls";
 import { useVeitMenuNav } from "@veit/react-navigation";
 import { LOGIN_URL, useAccount, type AccountUser } from "../api";
 import { VeitLocaleSwitch } from "@veit/react-i18n";
 import { VeitThemeSwitch } from "@veit/react-theme";
 import { clearLampListCache } from "../features/lamps/useLampList";
 import { useI18n } from "../i18n";
+import { IMPRINT_URL, PRIVACY_PATH } from "../legal";
 
 /** Textlinks wie in den anderen Apps. */
 export const linkClass = "text-primary no-underline hover:underline";
@@ -65,6 +66,17 @@ export function Layout({ children }: { children: ReactNode }) {
                 description: user.email,
                 leading: user.picture_url ? <img className="size-full object-cover" alt="" src={user.picture_url} /> : undefined,
                 href: "/konto",
+                items: [
+                  {
+                    id: "legal",
+                    label: t("legalGroup"),
+                    items: [
+                      // Impressum zentral bei plenivo.de (extern, daher nicht über onNavigate).
+                      { id: "imprint", label: t("imprint"), onSelect: () => window.location.assign(IMPRINT_URL) },
+                      { id: "privacy", label: t("privacy"), href: PRIVACY_PATH },
+                    ],
+                  },
+                ],
                 onLogout: () => {
                   clearLampListCache();
                   void logout();
@@ -77,6 +89,23 @@ export function Layout({ children }: { children: ReactNode }) {
         {children}
       </main>
     </AppShell>
+  );
+}
+
+/** Fußzeile der öffentlichen Startseite: Impressum (zentral bei plenivo.de) und Datenschutz, auch ohne Anmeldung. */
+export function LegalFooter() {
+  const { t } = useI18n();
+  return (
+    <VeitAppFooter>
+      <nav aria-label={t("legalGroup")} className="flex flex-wrap justify-center gap-4">
+        <a href={IMPRINT_URL} className={linkClass}>
+          {t("imprint")}
+        </a>
+        <Link to={PRIVACY_PATH} className={linkClass}>
+          {t("privacy")}
+        </Link>
+      </nav>
+    </VeitAppFooter>
   );
 }
 
