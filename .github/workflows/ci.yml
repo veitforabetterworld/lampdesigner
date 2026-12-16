@@ -15,7 +15,7 @@ env:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
     services:
       postgres:
         image: postgres:17
@@ -62,7 +62,7 @@ jobs:
 
   # Migrationen mit veit-db-migrate: frische Datenbank, Altbestand mit eigenem Konto, zweiter Lauf leer.
   migrate:
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
     services:
       postgres:
         image: postgres:17
@@ -92,7 +92,7 @@ jobs:
   # Echter Durchlauf von release.sh mit deploy/release.conf (Archiv, pnpm install --prod, Migration, pm2, Health,
   # Bindung 127.0.0.1, Schlüssel-Datei, WEB_ROOT, STL, Rollback). PostgreSQL 16 passt zu pg_dump auf dem Runner.
   release:
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
     services:
       postgres:
         image: postgres:16-alpine
