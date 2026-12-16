@@ -9,3 +9,4 @@ pnpm typecheck
 pnpm lint
 pnpm check:secrets
 pnpm test
+sh veit-framework/scripts/git-hooks/pre-commit

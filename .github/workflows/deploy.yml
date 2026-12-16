@@ -28,6 +28,7 @@ jobs:
       build-command: pnpm build:deps && pnpm build
       force: ${{ inputs.force || false }}
       dry-run: ${{ inputs.dry-run || false }}
+      i18n-app: lampdesigner
       archive-exclude: |
         branding
         apps/web/src
@@ -37,3 +38,4 @@ jobs:
       SSH_USER: ${{ secrets.SSH_USER }}
       SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
       SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+      VEIT_I18N_SYNC_KEY: ${{ secrets.VEIT_I18N_SYNC_KEY }}

@@ -50,8 +50,8 @@ function PageLoading() {
 
 /** Texte der Anmeldeseiten in der Sprache der App. */
 function useAuthT() {
-  const { locale } = useI18n();
-  return useMemo(() => veitAuthT(locale), [locale]);
+  const { baseLocale } = useI18n();
+  return useMemo(() => veitAuthT(baseLocale), [baseLocale]);
 }
 
 /** Seite, die erst beim Aufruf nachlädt. */

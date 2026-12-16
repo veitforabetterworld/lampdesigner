@@ -23,7 +23,7 @@ function accountName(user: AccountUser): string {
  * darunter die Seite.
  */
 export function Layout({ children }: { children: ReactNode }) {
-  const { t, locale } = useI18n();
+  const { t, locale, baseLocale } = useI18n();
   const { user, logout } = useAccount();
   const loginHref = useVeitSsoLoginHref(LOGIN_URL);
   const nav = useVeitMenuNav([
@@ -49,7 +49,7 @@ export function Layout({ children }: { children: ReactNode }) {
         menuAriaLabel={t("mainNavigation")}
         actions={
           <>
-            <VeitThemeSwitch locale={locale} />
+            <VeitThemeSwitch locale={baseLocale} />
             <VeitLocaleSwitch />
             {!user && (
               <VeitHeaderAction icon={<LogIn className="size-4" />} label={t("login")} iconOnly onClick={() => window.location.assign(loginHref)} />

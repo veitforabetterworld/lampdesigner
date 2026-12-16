@@ -15,9 +15,9 @@ export function AccountPage() {
 }
 
 function AccountSettings() {
-  const { t, locale } = useI18n();
+  const { t, locale, baseLocale } = useI18n();
   const { user } = useAccount();
-  const authT = veitAuthT(locale);
+  const authT = veitAuthT(baseLocale);
   if (!user) return null;
 
   return (
@@ -25,7 +25,7 @@ function AccountSettings() {
       <VeitSsoAccountSettings
         client={accountClient}
         user={{ firstName: user.first_name, lastName: user.last_name, email: user.email, pictureUrl: user.picture_url }}
-        texts={veitAccountTexts[locale]}
+        texts={veitAccountTexts[baseLocale]}
         errorText={(err: unknown) => veitAuthErrorText(err, authT)}
         manageUrl={ACCOUNT_URL}
       />
