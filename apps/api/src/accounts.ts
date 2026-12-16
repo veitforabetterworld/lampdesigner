@@ -3,6 +3,7 @@ import { createPgAuthStore } from "@veit/auth-server/pg";
 import { createSecretBox } from "@veit/secret-box";
 import { pool } from "./db/client.js";
 import { env } from "./env.js";
+import { deleteLampsOfUser } from "./lamps.js";
 import { smtpMailer } from "./mail.js";
 import { MFA_TOTP_CONTEXT } from "./secrets.js";
 import { appSettings } from "./settings.js";
@@ -29,6 +30,11 @@ export const authService = new AuthService({
   // Seiten von apps/web.
   verifyEmailUrl: (token, origin) => `${env.publicUrl || origin}/e-mail-bestaetigen?token=${encodeURIComponent(token)}`,
   resetPasswordUrl: (token, origin) => `${env.publicUrl || origin}/passwort-neu?token=${encodeURIComponent(token)}`,
+  // Konto löschen (Adminbereich oder „Konto löschen“): Lampen und ihre Vorschaubilder zuerst, sonst blieben die
+  // Bilddateien nach dem ON DELETE CASCADE der Zeilen liegen.
+  beforeDeleteUser: async (userId) => {
+    await deleteLampsOfUser(String(userId));
+  },
   afterRegister: async (userId) => {
     await pool.query(
       `UPDATE users SET email_verified_at = NOW(), email_verification_token = NULL, email_verification_expires_at = NULL WHERE id = $1`,

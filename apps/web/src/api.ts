@@ -39,7 +39,7 @@ export type LampSummary = {
   hidden: boolean;
   created_at: string;
   updated_at: string;
-  author: { id: string; name: string };
+  author: { name: string };
   is_own: boolean;
   rating: { average: number | null; count: number };
   my_rating: number | null;

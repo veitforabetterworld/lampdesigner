@@ -23,7 +23,8 @@ export type LampSummary = {
   hidden: boolean;
   created_at: string;
   updated_at: string;
-  author: { id: string; name: string };
+  /** Nur der Anzeigename (Vorname + Initial); die interne Konto-ID bleibt auf dem Server. */
+  author: { name: string };
   is_own: boolean;
   rating: { average: number | null; count: number };
   my_rating: number | null;
@@ -94,7 +95,7 @@ function toSummary(row: Row, viewer: Viewer): LampSummary {
     hidden: row.hidden_at !== null,
     created_at: row.created_at.toISOString(),
     updated_at: row.updated_at.toISOString(),
-    author: { id: row.user_id, name: displayName(row.first_name, row.last_name) },
+    author: { name: displayName(row.first_name, row.last_name) },
     is_own: viewer?.id === row.user_id,
     rating: { average: row.rating_avg === null ? null : Math.round(Number(row.rating_avg) * 10) / 10, count: row.rating_count },
     my_rating: row.my_rating,
@@ -241,6 +242,20 @@ export async function deleteLamp(id: string, viewer: Viewer): Promise<void> {
   if (row.user_id !== viewer.id && !viewer.isAdmin) throw new HttpError(403, "lamp.not_owner");
   await pool.query("DELETE FROM lamps WHERE id = $1", [id]);
   if (row.preview_file) rmSync(join(previewDir(), row.preview_file), { force: true });
+}
+
+/**
+ * Löscht alle Lampen eines Kontos samt Vorschaubildern (vor dem Löschen des Kontos, AuthService.beforeDeleteUser).
+ * Die Zeilen fielen sonst per ON DELETE CASCADE weg, die Bilddateien blieben aber im Speicher liegen. Bewertungen
+ * des Kontos löscht die Datenbank (ON DELETE CASCADE); Remixe anderer behalten nur den Namen der Vorlage.
+ */
+export async function deleteLampsOfUser(userId: string): Promise<number> {
+  const { rows } = await pool.query<{ preview_file: string | null }>(
+    "DELETE FROM lamps WHERE user_id = $1::bigint RETURNING preview_file",
+    [userId],
+  );
+  for (const row of rows) if (row.preview_file) rmSync(join(previewDir(), row.preview_file), { force: true });
+  return rows.length;
 }
 
 export async function setHidden(id: string, hidden: boolean, viewer: Viewer): Promise<LampDetail> {

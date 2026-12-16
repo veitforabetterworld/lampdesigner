@@ -158,6 +158,7 @@ describe("http contract", { skip: databaseUrl ? false : "DATABASE_URL (…_test)
     const lamp = (await created.json()) as Lamp;
     assert.equal(lamp.is_own, true);
     assert.equal(lamp.author.name, "Test m.");
+    assert.deepEqual(Object.keys(lamp.author), ["name"], "no account id in lamp responses");
     assert.equal((await call(`/v1/lamps/${lamp.id}`)).status, 404);
     assert.equal((await call(`/v1/lamps/${lamp.id}`, { cookie: otherCookie })).status, 404);
     assert.equal((await call(`/v1/lamps/${lamp.id}`, { cookie: adminCookie })).status, 200);
@@ -228,6 +229,44 @@ describe("http contract", { skip: databaseUrl ? false : "DATABASE_URL (…_test)
     assert.equal((await image.arrayBuffer()).byteLength, 128);
     const notImage = await call(`/v1/lamps/${lamp.id}/preview`, { cookie: memberCookie, method: "PUT", body: Buffer.alloc(100), type: "image/png" });
     assert.equal(notImage.status, 400);
+
+    // Privat gestellt: das Bild gibt es nur noch für Besitzer und Admins, auch unter der bekannten URL.
+    const hiddenUrl = saved.preview_url!.replace("/api", "");
+    await call(`/v1/lamps/${lamp.id}`, { cookie: memberCookie, method: "PUT", body: json({ visibility: "private" }) });
+    assert.equal((await call(hiddenUrl)).status, 404);
+    assert.equal((await call(hiddenUrl, { cookie: otherCookie })).status, 404);
+    const ownImage = await call(hiddenUrl, { cookie: memberCookie });
+    assert.equal(ownImage.status, 200);
+    assert.match(ownImage.headers.get("cache-control") ?? "", /^private/);
+    await call(`/v1/lamps/${lamp.id}`, { cookie: memberCookie, method: "PUT", body: json({ visibility: "public" }) });
+  });
+
+  it("deletes an account with its lamps and their preview files", async () => {
+    const { pool } = await import("../db/client.js");
+    const { previewDir } = await import("../paths.js");
+    await pool.query(
+      `INSERT INTO users (email, first_name, last_name, password_hash, email_verified_at) VALUES ($1, 'Test', 'leaver', $2, NOW())`,
+      [`leaver@${DOMAIN}`, await bcrypt.hash(password, 4)],
+    );
+    const leaverCookie = await login("leaver");
+    const lamp = (await (await call("/v1/lamps", {
+      cookie: leaverCookie,
+      method: "POST",
+      body: json({ name: "Abschied", params: defaultLampParams(), visibility: "private" }),
+    })).json()) as Lamp;
+    const png = Buffer.alloc(128);
+    png.set([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+    await call(`/v1/lamps/${lamp.id}/preview`, { cookie: leaverCookie, method: "PUT", body: png, type: "image/png" });
+    const { rows } = await pool.query<{ id: string; preview_file: string }>(
+      "SELECT u.id::text, l.preview_file FROM lamps l JOIN users u ON u.id = l.user_id WHERE l.id = $1",
+      [lamp.id],
+    );
+    const file = join(previewDir(), rows[0].preview_file);
+    assert.ok(existsSync(file));
+    const removed = await call(`/v1/admin/users/${rows[0].id}`, { cookie: adminCookie, method: "DELETE" });
+    assert.ok(removed.ok, `delete account: ${removed.status}`);
+    assert.equal(existsSync(file), false, "preview file removed");
+    assert.equal((await call(`/v1/lamps/${lamp.id}`, { cookie: adminCookie })).status, 404);
   });
 
   it("lets admins see everything and hide lamps", async () => {
