@@ -1,7 +1,13 @@
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import { veitThemeBoot } from "@veit/react-theme/vite";
+import { veitLinkPreview } from "@veit/link-preview/vite";
 import { defineConfig } from "vite";
+import { buildLinkPreviewManifest, LINK_PREVIEW_ORIGIN } from "./src/i18n/linkPreview";
+
+// Linkvorschau beim Teilen: link-preview.json im Build und die Vorschau der Galerie in index.html; die API setzt die
+// Tags je URL ein (apps/api/src/linkPreview.ts). Origin wie PUBLIC_URL auf dem Pi.
+const linkPreviewManifest = buildLinkPreviewManifest(process.env.PUBLIC_URL || LINK_PREVIEW_ORIGIN);
 
 // Wie nginx auf dem Pi: /api/… geht ohne Präfix an die API (apps/api, Port 3060).
 const proxy = {

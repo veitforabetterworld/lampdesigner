@@ -10,7 +10,8 @@
     "assets": "veit-app-icons --config ../../branding/app-icons.json --only web",
     "typecheck": "node scripts/no-custom-css.mjs && node ../../veit-framework/scripts/check-theme-logic.mjs --src src --strict && node ../../veit-framework/scripts/check-page-loc.mjs --root src/pages --warn 400 --fail 600 && node ../../veit-framework/scripts/check-i18n-hardcodes.mjs && node ../../veit-framework/scripts/check-i18n-literals.mjs && node ../../veit-framework/scripts/check-i18n-central.mjs --src src && node ../../veit-framework/scripts/check-sheet-dismiss.mjs && tsc -b --noEmit",
     "lint": "eslint src",
-    "test": "vitest run"
+    "test": "vitest run",
+    "og": "node scripts/link-preview-cards.mjs"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",
@@ -45,6 +46,7 @@
     "@types/react-dom": "^19.0.2",
     "@types/three": "^0.186.0",
     "@veit/app-icons": "workspace:*",
+    "@veit/link-preview": "workspace:*",
     "@vitejs/plugin-react": "^6.3.0",
     "eslint": "^9.17.0",
     "eslint-plugin-react-hooks": "^5.1.0",

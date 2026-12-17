@@ -304,6 +304,15 @@ export const de = {
   privRightsText2: "Du kannst dich bei einer Datenschutz-Aufsichtsbehörde beschweren (Art. 77 DSGVO), zuständig ist das Bayerische Landesamt für Datenschutzaufsicht (BayLDA), Promenade 18, 91522 Ansbach.",
   privContactTitle: "Kontakt per E-Mail",
   privContactText: "Schreibst du an {email}, verarbeitet der Betreiber deine Nachricht, um sie zu beantworten. Das Postfach liegt bei Gmail; Google (Google Ireland Limited bzw. Google LLC) verarbeitet die Mails und kann Daten auch in den USA verarbeiten.",
+
+  // Linkvorschau beim Teilen (Meta-Tags, src/i18n/linkPreview.ts; Bild: pnpm --filter @lampdesigner/web og)
+  lpHomeTitle: "Lampdesigner: Lampen aus dem 3D-Drucker",
+  lpSiteDescription: "Lampen in 3D entwerfen, teilen und als STL für den 3D-Druck herunterladen.",
+  lpHomeImage: "Lampenschirm mit Wellen und warmem Licht",
+  lpNewDescription: "Lampenschirm aus Wellen, Löchern und Kreisen entwerfen und als STL für den 3D-Drucker herunterladen.",
+  lpLampTitle: "Lampe „{name}“",
+  lpLampDescription: "Von {author} im Lampdesigner: in 3D ansehen, abwandeln und als STL für den 3D-Drucker herunterladen.",
+  lpLampImage: "Vorschau der Lampe „{name}“",
 };
 
 export type MessageKey = keyof typeof de;

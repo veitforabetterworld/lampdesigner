@@ -8,6 +8,7 @@ import { registerAdminRoutes } from "./admin.js";
 import { pool } from "./db/client.js";
 import { env } from "./env.js";
 import { registerBodyParsers, registerErrorHandlers } from "./http.js";
+import { registerLinkPreview } from "./linkPreview.js";
 import { registerLampRoutes } from "./routes/lamps.js";
 import { registerSso } from "./sso.js";
 
@@ -52,5 +53,7 @@ export async function createApp(): Promise<FastifyInstance> {
 
   registerAdminRoutes(app, PREFIX, auth);
   registerLampRoutes(app, PREFIX);
+  // index.html mit Meta-Tags je URL für Crawler (nginx: Seitenaufrufe von Linkvorschau-Bots, deploy/nginx-instance.conf).
+  registerLinkPreview(app, PREFIX);
   return app;
 }

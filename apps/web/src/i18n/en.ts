@@ -306,4 +306,13 @@ export const en: Record<MessageKey, string> = {
   privRightsText2: "You can lodge a complaint with a data protection supervisory authority (Art. 77 GDPR); the competent authority is the Bavarian State Office for Data Protection Supervision (BayLDA), Promenade 18, 91522 Ansbach, Germany.",
   privContactTitle: "Contact by email",
   privContactText: "If you write to {email}, the operator processes your message to answer it. The mailbox is hosted by Gmail; Google (Google Ireland Limited or Google LLC) processes the emails and may also process data in the USA.",
+
+  // Link preview when sharing (meta tags, src/i18n/linkPreview.ts; image: pnpm --filter @lampdesigner/web og)
+  lpHomeTitle: "Lampdesigner: lamps from the 3D printer",
+  lpSiteDescription: "Design lamps in 3D, share them and download them as STL for 3D printing.",
+  lpHomeImage: "Lampshade with waves and warm light",
+  lpNewDescription: "Design a lampshade from waves, holes and circles and download it as STL for your 3D printer.",
+  lpLampTitle: "Lamp “{name}”",
+  lpLampDescription: "By {author} in the Lampdesigner: view it in 3D, remix it and download it as STL for your 3D printer.",
+  lpLampImage: "Preview of the lamp “{name}”",
 };
