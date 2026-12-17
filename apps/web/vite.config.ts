@@ -21,6 +21,7 @@ export default defineConfig({
   plugins: [
     tailwindcss(),
     react(),
+    veitLinkPreview({ manifest: linkPreviewManifest }),
     // Hell/Dunkel vor React setzen (Boot-Skript aus @veit/react-theme), theme-color wie src/brand.css; der alte Key
     // des eigenen Theme-Codes wird einmal übernommen.
     veitThemeBoot({ themeColors: { light: "#fbf8f3", dark: "#16121c" }, legacyStorageKeys: ["lampdesigner-theme"] }),
