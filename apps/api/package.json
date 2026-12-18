@@ -20,6 +20,7 @@
     "@veit/app-settings": "workspace:*",
     "@veit/auth-server": "workspace:*",
     "@veit/db": "workspace:*",
+    "@veit/groups": "workspace:*",
     "@veit/link-preview": "workspace:*",
     "@veit/node-server": "workspace:*",
     "@veit/oidc-client": "workspace:*",

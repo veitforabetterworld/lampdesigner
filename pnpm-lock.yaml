@@ -45,6 +45,9 @@ importers:
       '@veit/db':
         specifier: workspace:*
         version: link:../../veit-framework/packages/db
+      '@veit/groups':
+        specifier: workspace:*
+        version: link:../../veit-framework/packages/groups
       '@veit/link-preview':
         specifier: workspace:*
         version: link:../../veit-framework/packages/link-preview
