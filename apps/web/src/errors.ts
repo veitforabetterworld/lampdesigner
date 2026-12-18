@@ -12,6 +12,8 @@ export const { errorText, codeText } = errorTexts({
     "lamp.rate_own": "errRateOwn",
     "lamp.rate_private": "errRatePrivate",
     "lamp.preview_invalid": "errPreview",
+    // Vorschaubild-Route von @veit/file-storage: kein PNG/JPEG/WebP oder zu klein (415).
+    invalid_image: "errPreview",
     "lamp.too_complex": "errTooComplex",
   },
   fields: {

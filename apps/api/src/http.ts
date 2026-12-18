@@ -72,10 +72,7 @@ export function registerBodyParsers(app: FastifyInstance): void {
       done(error, undefined);
     }
   });
-  // Vorschaubilder kommen roh (PUT /lamps/:id/preview), höchstens PREVIEW_MAX_BYTES.
-  app.addContentTypeParser(["image/png", "image/jpeg", "image/webp"], { parseAs: "buffer", bodyLimit: PREVIEW_MAX_BYTES }, (_req, body, done) =>
-    done(null, body),
-  );
+  // Vorschaubilder (PUT /lamps/:id/preview) liest die Route von @veit/file-storage selbst roh (routes/lamps.ts).
   app.removeContentTypeParser("text/plain");
   app.addContentTypeParser("*", (_req, payload, done) => {
     payload.resume();

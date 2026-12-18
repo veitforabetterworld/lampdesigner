@@ -2,6 +2,7 @@ import helmet from "@fastify/helmet";
 import type { FastifyInstance } from "fastify";
 import { registerFastifyAuth } from "@veit/auth-server/fastify";
 import { checkDatabase } from "@veit/db";
+import { storageHealthCheck } from "@veit/file-storage/fastify";
 import { createApp as createVeitApp, rateLimit, registerHealthRoutes } from "@veit/node-server";
 import { AUTH_COOKIE, authService } from "./accounts.js";
 import { registerAdminRoutes } from "./admin.js";
@@ -9,6 +10,7 @@ import { pool } from "./db/client.js";
 import { env } from "./env.js";
 import { registerBodyParsers, registerErrorHandlers } from "./http.js";
 import { registerLinkPreview } from "./linkPreview.js";
+import { storageDir } from "./paths.js";
 import { registerLampRoutes } from "./routes/lamps.js";
 import { registerSso } from "./sso.js";
 
@@ -33,7 +35,22 @@ export async function createApp(): Promise<FastifyInstance> {
 
   // Lebt: GET /v1/health { ok: true }; bereit (Datenbank erreichbar): GET /v1/health/ready, prüft release.sh. Dazu
   // GET /health ohne Präfix für den Host-Check auf dem Pi (veit-health, Standard des Frameworks).
-  registerHealthRoutes(app, { serviceName: "lampdesigner-api", prefix: PREFIX, checks: { db: () => checkDatabase(pool) } });
+  // Der Dateispeicher (Vorschaubilder) wird mitgeprüft, aber nur gewarnt: wenig Platz oder fehlendes Schreibrecht steht
+  // im Log und in der Antwort, ein Release scheitert nicht daran.
+  const storageCheck = storageHealthCheck(storageDir(), app.log);
+  registerHealthRoutes(app, {
+    serviceName: "lampdesigner-api",
+    prefix: PREFIX,
+    checks: {
+      db: () => checkDatabase(pool),
+      storage: () =>
+        storageCheck().catch((error: unknown) => {
+          const message = error instanceof Error ? error.message : String(error);
+          app.log.warn({ path: storageDir(), err: message }, "storage: not ready");
+          return { warning: message };
+        }),
+    },
+  });
   app.get("/health", async () => ({ ok: true as const }));
 
   app.addHook("preHandler", async (req, reply) => {
@@ -52,7 +69,7 @@ export async function createApp(): Promise<FastifyInstance> {
   registerSso(app, auth, PREFIX, env.publicUrl);
 
   registerAdminRoutes(app, PREFIX, auth);
-  registerLampRoutes(app, PREFIX);
+  await registerLampRoutes(app, PREFIX);
   // index.html mit Meta-Tags je URL für Crawler (nginx: Seitenaufrufe von Linkvorschau-Bots, deploy/nginx-instance.conf).
   registerLinkPreview(app, PREFIX);
   return app;

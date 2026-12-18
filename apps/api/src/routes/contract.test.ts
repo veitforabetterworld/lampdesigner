@@ -228,10 +228,22 @@ describe("http contract", { skip: databaseUrl ? false : "DATABASE_URL (…_test)
     assert.equal(image.headers.get("content-type"), "image/png");
     assert.equal((await image.arrayBuffer()).byteLength, 128);
     const notImage = await call(`/v1/lamps/${lamp.id}/preview`, { cookie: memberCookie, method: "PUT", body: Buffer.alloc(100), type: "image/png" });
-    assert.equal(notImage.status, 400);
+    assert.equal(notImage.status, 415);
+    assert.equal(((await notImage.json()) as { code: string }).code, "invalid_image");
+    const tiny = await call(`/v1/lamps/${lamp.id}/preview`, { cookie: memberCookie, method: "PUT", body: png.subarray(0, 40), type: "image/png" });
+    assert.equal(tiny.status, 415, "images under 64 bytes are no real preview");
+    // Neue Bilder: previews/<uuid>.png im Speicher, die Zeile hält nur den Dateinamen; das alte Bild ist weg.
+    const { pool } = await import("../db/client.js");
+    const { previewDir } = await import("../paths.js");
+    const firstFile = (await pool.query<{ preview_file: string }>("SELECT preview_file FROM lamps WHERE id = $1", [lamp.id])).rows[0].preview_file;
+    assert.match(firstFile, /^[0-9a-f-]{36}\.png$/);
+    assert.ok(existsSync(join(previewDir(), firstFile)));
+    const second = (await (await call(`/v1/lamps/${lamp.id}/preview`, { cookie: memberCookie, method: "PUT", body: png, type: "application/octet-stream" })).json()) as Lamp;
+    assert.notEqual(second.preview_url, saved.preview_url);
+    assert.equal(existsSync(join(previewDir(), firstFile)), false, "replaced preview deleted");
 
     // Privat gestellt: das Bild gibt es nur noch für Besitzer und Admins, auch unter der bekannten URL.
-    const hiddenUrl = saved.preview_url!.replace("/api", "");
+    const hiddenUrl = second.preview_url!.replace("/api", "");
     await call(`/v1/lamps/${lamp.id}`, { cookie: memberCookie, method: "PUT", body: json({ visibility: "private" }) });
     assert.equal((await call(hiddenUrl)).status, 404);
     assert.equal((await call(hiddenUrl, { cookie: otherCookie })).status, 404);

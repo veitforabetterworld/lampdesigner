@@ -1,5 +1,3 @@
-import { createReadStream, existsSync } from "node:fs";
-import { extname, join } from "node:path";
 import type { FastifyInstance, FastifyRequest, preHandlerAsyncHookHandler } from "fastify";
 import { z } from "zod";
 import {
@@ -11,21 +9,22 @@ import {
   writeBinaryStl,
 } from "@lampdesigner/lamp";
 import { getAuthUser } from "@veit/auth-server/fastify";
-import { HttpError, parse } from "../http.js";
+import { registerFastifyRawImageRoute } from "@veit/file-storage/fastify";
+import { HttpError, parse, PREVIEW_MAX_BYTES } from "../http.js";
 import {
   createLamp,
   deleteLamp,
   getLamp,
   lampForDownload,
   listLamps,
-  PREVIEW_CONTENT_TYPES,
   rateLamp,
-  savePreview,
+  requirePreviewWrite,
   setHidden,
+  swapPreviewFile,
   updateLamp,
   type Viewer,
 } from "../lamps.js";
-import { previewDir } from "../paths.js";
+import { fileStorage, previewFileOfKey, previewKey } from "../storage.js";
 
 /** Wer fragt; Admin ist, wer die Rolle `admin` im zentralen Konto hat (users.is_admin, bei jedem Login gesetzt). */
 export async function viewerOf(req: FastifyRequest): Promise<Viewer> {
@@ -71,7 +70,7 @@ function downloadName(lampName: string, ext: string): string {
 }
 
 /** Lampen ({prefix}/lamps): Galerie, eigene Lampen, Bearbeiten, Remix, Bewertung, Vorschau, STL. */
-export function registerLampRoutes(app: FastifyInstance, prefix: string): void {
+export async function registerLampRoutes(app: FastifyInstance, prefix: string): Promise<void> {
   const base = `${prefix}/lamps`;
 
   app.get(base, async (req, reply) => {
@@ -107,19 +106,31 @@ export function registerLampRoutes(app: FastifyInstance, prefix: string): void {
 
   app.delete(`${base}/:id/rating`, async (req) => rateLamp(idOf(req), null, await signedIn(req)));
 
-  app.put(`${base}/:id/preview`, async (req) => {
-    if (!Buffer.isBuffer(req.body)) throw new HttpError(415, "lamp.preview_invalid");
-    return savePreview(idOf(req), req.body, await signedIn(req));
-  });
-
-  app.get(`${base}/:id/preview`, async (req, reply) => {
-    const lamp = await lampForDownload(idOf(req), await viewerOf(req));
-    const file = lamp.previewFile ? join(previewDir(), lamp.previewFile) : "";
-    if (!file || !existsSync(file)) throw new HttpError(404, "lamp.no_preview");
-    const type = PREVIEW_CONTENT_TYPES[extname(file).slice(1)] ?? "application/octet-stream";
+  // Vorschaubild (aus dem Canvas des Browsers), @veit/file-storage: PUT nur Besitzer, Typ nach Magic Bytes (PNG,
+  // JPEG, WebP, mindestens 64 Bytes, sonst 415 invalid_image), höchstens PREVIEW_MAX_BYTES; ersetzt das alte Bild
+  // atomar und löscht es; Antwort die Lampe mit neuer preview_url. GET für alle, die die Lampe sehen dürfen.
+  const publicPreview = new WeakMap<FastifyRequest, boolean>();
+  await registerFastifyRawImageRoute(app, {
+    path: `${base}/:id/preview`,
+    storage: fileStorage(),
+    maxBytes: PREVIEW_MAX_BYTES,
+    authorize: async (req) => {
+      const viewer = await signedIn(req);
+      await requirePreviewWrite(idOf(req), viewer);
+      return viewer;
+    },
+    replace: async (_viewer, key, req) => {
+      const old = await swapPreviewFile(idOf(req), previewFileOfKey(key), { touch: true });
+      return old ? previewKey(old) : null;
+    },
+    respond: (viewer, _key, req) => getLamp(idOf(req), viewer),
+    load: async (req) => {
+      const lamp = await lampForDownload(idOf(req), await viewerOf(req));
+      publicPreview.set(req, lamp.isPublic);
+      return lamp.previewFile ? previewKey(lamp.previewFile) : null;
+    },
     // Die URL trägt die Version (?v=…); öffentliche Bilder dürfen Browser und nginx lange halten.
-    void reply.header("cache-control", lamp.isPublic ? "public, max-age=604800" : "private, max-age=604800");
-    return reply.type(type).send(createReadStream(file));
+    cacheControl: (req) => (publicPreview.get(req) ? "public, max-age=604800" : "private, max-age=604800"),
   });
 
   app.get(`${base}/:id/stl`, async (req, reply) => {

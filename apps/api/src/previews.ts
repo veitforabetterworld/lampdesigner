@@ -1,17 +1,20 @@
 import { createHash } from "node:crypto";
-import { appendFileSync, copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { appendFileSync, copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import type { LampParams } from "@lampdesigner/lamp";
+import { backupFolder, deleteObjectsAfterCommit, replaceSingleFile } from "@veit/file-storage";
 import { pool } from "./db/client.js";
-import { previewFileName, previewImageType } from "./lamps.js";
+import { swapPreviewFile } from "./lamps.js";
 import { previewDir, storageDir } from "./paths.js";
+import { fileStorage, previewFileOfKey, previewImageMime, previewKey } from "./storage.js";
 
 /**
  * Massen-Neuexport der Vorschaubilder (CLI: src/cli/previews.ts, Ablauf: docs in scripts/previews-neu-export.sh).
  *
  * 1. `exportLamps`: alle Lampen mit Parametern als JSON (Eingabe für apps/web/scripts/render-previews.mjs).
  * 2. Der Renderer erzeugt je Lampe ein Bild mit der Szene des Editors und eine manifest.json.
- * 3. `importPreviews`: sichert erst alle bisherigen Bilder samt Zuordnung (storage/preview-backups/<zeit>/), ersetzt
+ * 3. `importPreviews`: sichert erst alle bisherigen Bilder samt Zuordnung (storage/preview-backups/<zeit>/, Ordner von
+ *    `backupFolder` aus @veit/file-storage, Löschfrist nach docs/datenschutz-fristen.md des Frameworks), ersetzt
  *    dann die Bilder. Idempotent: gleiche Bytes werden übersprungen, ebenso Lampen, die seit dem Export geändert wurden
  *    (die haben beim Speichern im Editor schon ein neues Bild bekommen).
  * 4. `restorePreviews`: stellt die Zuordnung und die Dateien einer Sicherung wieder her.
@@ -41,11 +44,6 @@ export type ImportReport = {
 
 const sha256 = (data: Buffer) => createHash("sha256").update(data).digest("hex");
 
-/** Ordner der Sicherungen vor einem Import: <storage>/preview-backups. */
-export function previewBackupRoot(): string {
-  return resolve(storageDir(), "preview-backups");
-}
-
 export async function exportLamps(): Promise<ExportedLamp[]> {
   const { rows } = await pool.query<{
     id: string;
@@ -67,13 +65,9 @@ export async function exportLamps(): Promise<ExportedLamp[]> {
   }));
 }
 
-function stamp(): string {
-  return new Date().toISOString().replace(/[:.]/g, "-");
-}
-
 /** Sichert alle Bilder und die Zuordnung Lampe → Datei; gibt den Ordner der Sicherung zurück. */
 export async function backupPreviews(log: PreviewLog): Promise<string> {
-  const dir = join(previewBackupRoot(), stamp());
+  const dir = await backupFolder(storageDir(), "preview");
   mkdirSync(join(dir, "files"), { recursive: true });
   const { rows } = await pool.query<{ id: string; preview_file: string | null }>(
     "SELECT id::text, preview_file FROM lamps ORDER BY created_at, id",
@@ -137,8 +131,8 @@ export async function importPreviews(sourceDir: string, options: { dryRun?: bool
       continue;
     }
     const image = readFileSync(imageFile);
-    const ext = previewImageType(image);
-    if (!ext) {
+    const mime = previewImageMime(image);
+    if (!mime) {
       skip(entry.id, "kein PNG/JPEG/WebP");
       continue;
     }
@@ -149,14 +143,21 @@ export async function importPreviews(sourceDir: string, options: { dryRun?: bool
     }
     if (options.dryRun) {
       report.replaced.push(entry.id);
-      log(`würde ersetzen ${entry.id}: ${row.preview_file ?? "(kein Bild)"} -> neues ${ext}`);
+      log(`würde ersetzen ${entry.id}: ${row.preview_file ?? "(kein Bild)"} -> neues ${mime}`);
       continue;
     }
-    const file = previewFileName(entry.id, ext);
-    writeFileSync(join(dir, file), image);
     // updated_at bleibt: die Lampe selbst ist unverändert; die URL-Version enthält den neuen Dateinamen.
-    await pool.query("UPDATE lamps SET preview_file = $2 WHERE id::text = $1", [entry.id, file]);
-    if (current && row.preview_file !== file) rmSync(current, { force: true });
+    const { key } = await replaceSingleFile(
+      fileStorage(),
+      image,
+      mime,
+      async (newKey) => {
+        const old = await swapPreviewFile(entry.id, previewFileOfKey(newKey), { touch: false });
+        return old ? previewKey(old) : null;
+      },
+      { prefix: "previews" },
+    );
+    const file = previewFileOfKey(key);
     report.replaced.push(entry.id);
     log(`ersetzt ${entry.id}: ${row.preview_file ?? "(kein Bild)"} -> ${file}`);
   }
@@ -185,7 +186,7 @@ export async function restorePreviews(backupDir: string, log: PreviewLog): Promi
       copyFileSync(saved, join(dir, entry.preview_file));
     }
     await pool.query("UPDATE lamps SET preview_file = $2 WHERE id::text = $1", [entry.id, entry.preview_file]);
-    if (row.preview_file) rmSync(join(dir, row.preview_file), { force: true });
+    if (row.preview_file) await deleteObjectsAfterCommit(fileStorage(), [previewKey(row.preview_file)]);
     restored += 1;
     log(`wiederhergestellt ${entry.id}: ${row.preview_file ?? "(kein Bild)"} -> ${entry.preview_file ?? "(kein Bild)"}`);
   }

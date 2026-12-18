@@ -1,10 +1,8 @@
-import { randomBytes } from "node:crypto";
-import { mkdirSync, rmSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
 import { lampParamsSchema, type LampParams } from "@lampdesigner/lamp";
+import { deleteObjectsAfterCommit } from "@veit/file-storage";
 import { pool } from "./db/client.js";
 import { HttpError } from "./http.js";
-import { previewDir } from "./paths.js";
+import { fileStorage, previewKey } from "./storage.js";
 
 /**
  * Lampen: Galerie, eigene Lampen, Bearbeiten, Bewertungen, Remix, Vorschaubilder. SQL direkt über den Pool, weil die
@@ -240,8 +238,8 @@ export async function deleteLamp(id: string, viewer: Viewer): Promise<void> {
   if (!viewer) throw new HttpError(401, "auth.unauthenticated");
   const row = await rowById(id, viewer, false);
   if (row.user_id !== viewer.id && !viewer.isAdmin) throw new HttpError(403, "lamp.not_owner");
-  await pool.query("DELETE FROM lamps WHERE id = $1", [id]);
-  if (row.preview_file) rmSync(join(previewDir(), row.preview_file), { force: true });
+  const { rows } = await pool.query<{ preview_file: string | null }>("DELETE FROM lamps WHERE id = $1 RETURNING preview_file", [id]);
+  await deleteObjectsAfterCommit(fileStorage(), rows.map((r) => r.preview_file && previewKey(r.preview_file)));
 }
 
 /**
@@ -254,7 +252,7 @@ export async function deleteLampsOfUser(userId: string): Promise<number> {
     "DELETE FROM lamps WHERE user_id = $1::bigint RETURNING preview_file",
     [userId],
   );
-  for (const row of rows) if (row.preview_file) rmSync(join(previewDir(), row.preview_file), { force: true });
+  await deleteObjectsAfterCommit(fileStorage(), rows.map((r) => r.preview_file && previewKey(r.preview_file)));
   return rows.length;
 }
 
@@ -282,37 +280,29 @@ export async function rateLamp(id: string, stars: number | null, viewer: Viewer)
   return getLamp(id, viewer);
 }
 
-const IMAGE_TYPES: Array<{ ext: string; magic: Array<[offset: number, bytes: number[]]> }> = [
-  { ext: "png", magic: [[0, [0x89, 0x50, 0x4e, 0x47]]] },
-  { ext: "jpg", magic: [[0, [0xff, 0xd8, 0xff]]] },
-  // RIFF....WEBP
-  { ext: "webp", magic: [[0, [0x52, 0x49, 0x46, 0x46]], [8, [0x57, 0x45, 0x42, 0x50]]] },
-];
-
-/** Dateiendung eines Vorschaubilds nach seinen ersten Bytes (png, jpg, webp), sonst null. */
-export function previewImageType(image: Buffer): string | null {
-  if (image.length < 64) return null;
-  const type = IMAGE_TYPES.find((t) => t.magic.every(([offset, bytes]) => bytes.every((byte, i) => image[offset + i] === byte)));
-  return type?.ext ?? null;
+/** Schreibrecht für ein neues Vorschaubild: nur der Besitzer (401 ohne Anmeldung, 403 fremd, 404 unsichtbar). */
+export async function requirePreviewWrite(id: string, viewer: Viewer): Promise<void> {
+  await ownRow(id, viewer);
 }
 
-/** Neuer Dateiname eines Vorschaubilds: Lampen-ID, Zufallsteil (Version in der URL), Endung. */
-export function previewFileName(id: string, ext: string): string {
-  return `${id}-${randomBytes(4).toString("hex")}.${ext}`;
-}
-
-export const PREVIEW_CONTENT_TYPES: Record<string, string> = { png: "image/png", jpg: "image/jpeg", webp: "image/webp" };
-
-/** Neues Vorschaubild (aus dem Canvas des Browsers); das alte wird gelöscht. */
-export async function savePreview(id: string, image: Buffer, viewer: Viewer): Promise<LampDetail> {
-  const row = await ownRow(id, viewer);
-  const ext = previewImageType(image);
-  if (!ext) throw new HttpError(400, "lamp.preview_invalid");
-  const dir = previewDir();
-  mkdirSync(dir, { recursive: true });
-  const file = previewFileName(id, ext);
-  writeFileSync(join(dir, file), image);
-  await pool.query("UPDATE lamps SET preview_file = $2, updated_at = NOW() WHERE id = $1", [id, file]);
-  if (row.preview_file && row.preview_file !== file) rmSync(join(dir, row.preview_file), { force: true });
-  return getLamp(id, viewer);
+/**
+ * Setzt `lamps.preview_file` und liefert den bisherigen Dateinamen, atomar (Zeile gesperrt): bei gleichzeitigen
+ * Uploads löscht jeder genau das Bild, das er ersetzt hat (`replaceSingleFile` aus @veit/file-storage). `touch` setzt
+ * `updated_at` (Editor); der Neuexport (previews.ts) lässt es, die Lampe selbst ist unverändert.
+ */
+export async function swapPreviewFile(id: string, file: string, options: { touch: boolean }): Promise<string | null> {
+  const client = await pool.connect();
+  try {
+    await client.query("BEGIN");
+    const { rows } = await client.query<{ preview_file: string | null }>("SELECT preview_file FROM lamps WHERE id = $1 FOR UPDATE", [id]);
+    if (!rows[0]) throw new HttpError(404, "lamp.not_found");
+    await client.query(`UPDATE lamps SET preview_file = $2${options.touch ? ", updated_at = NOW()" : ""} WHERE id = $1`, [id, file]);
+    await client.query("COMMIT");
+    return rows[0].preview_file;
+  } catch (error) {
+    await client.query("ROLLBACK").catch(() => undefined);
+    throw error;
+  } finally {
+    client.release();
+  }
 }
