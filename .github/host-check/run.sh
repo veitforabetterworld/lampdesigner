@@ -1,14 +1,20 @@
 set -u
-U=/etc/systemd/system; B=/root/veit-translate-units-backup; mkdir -p $B; cp -an $U/veit-translate.service $U/veit-translate-proxy.service $B/
-date; uptime; free -m | sed -n 2,3p; df -h /srv | tail -1
-echo "== vorher"; grep -nE "ExecCondition|ExecStartPre|TimeoutStartSec|Requires|BindsTo" $U/veit-translate.service $U/veit-translate-proxy.service
-sed -i -E "s#^ExecCondition=(/bin/sh -c .*)flock -n #ExecStartPre=\1flock -w 7200 #; s/^TimeoutStartSec=330$/TimeoutStartSec=7530/" $U/veit-translate.service
-sed -i -E "s/^Requires=veit-translate.service veit-translate-proxy.socket$/BindsTo=veit-translate.service\nRequires=veit-translate-proxy.socket/" $U/veit-translate-proxy.service
-echo "== nachher"; grep -nE "ExecCondition|ExecStartPre|TimeoutStartSec|Requires|BindsTo" $U/veit-translate.service $U/veit-translate-proxy.service
-systemd-analyze verify $U/veit-translate.service $U/veit-translate-proxy.service 2>&1 | grep translate | head -5
-systemctl daemon-reload
-systemctl stop veit-translate-proxy.service; systemctl restart veit-translate-proxy.socket
-systemctl is-active veit-translate-proxy.socket veit-translate-proxy.service veit-translate.service
-flock -n /srv/gh-runner/.ci-job.lock true && echo "Sperre frei" || echo "CI-Job läuft"
-T0=$(date +%s); curl -sS -m 50 -H 'content-type: application/json' -d '{"q":["Save changes?"],"source":"en","target":"fr","format":"text"}' http://127.0.0.1:5005/translate; echo " nach $(( $(date +%s)-T0 )) s"
-systemctl is-active veit-translate-proxy.service veit-translate.service; docker ps --format '{{.Names}} {{.Status}}' | grep translate
+M=/srv/veit/translate/model; install -d -m 755 $M; cat > /root/tl-bench.sh <<'B'
+#!/bin/bash
+D=sha256:df0fd4ee07072c607c29a0a1cb4f98918426cca12f45a2776bdd6ee6d09a4de3; M=/srv/veit/translate/model; F=$M/gemma-4-e4b-it-qat-q4.gguf; IMG=ghcr.io/ggml-org/llama.cpp@sha256:997afcc08f53e946733e60c3677171103c47cd0d588b68375f30eca3978a5647
+if [ ! -s $F ]; then T=$(curl -fsS "https://auth.docker.io/token?service=registry.docker.io&scope=repository:ai/gemma4:pull" | python3 -c "import json,sys;print(json.load(sys.stdin)['token'])"); curl -fsSL --retry 3 -H "Authorization: Bearer $T" -o $F.part https://registry-1.docker.io/v2/ai/gemma4/blobs/$D; echo "${D#sha256:}  $F.part" | sha256sum -c && mv $F.part $F; fi
+docker pull -q $IMG; ls -la $M; date
+exec 8>>/srv/gh-runner/.ci-job.lock; flock -w 5400 8 || exit 1
+docker stop veit-translate 2>/dev/null
+for t in 4 2; do echo "== $t Threads $(date)"; free -m | sed -n 2,3p
+docker run -d --rm --name veit-tl-bench --memory 4g --memory-swap 4g --cpus $t --cpu-shares 256 -p 127.0.0.1:5007:8080 -v $M:/m:ro $IMG -m /m/gemma-4-e4b-it-qat-q4.gguf -c 4096 -np 1 -t $t --no-webui --jinja --host 0.0.0.0
+S=$(date +%s); for i in $(seq 90); do curl -fsS -o /dev/null http://127.0.0.1:5007/health 2>/dev/null && break; sleep 1; done; echo "bereit nach $(($(date +%s)-S)) s"
+curl -sS -m 200 -H 'content-type: application/json' -d @/root/tl-req.json http://127.0.0.1:5007/v1/chat/completions | python3 -c "import json,sys;d=json.load(sys.stdin);print(d['choices'][0]['message']['content'] if 'choices' in d else d);print(d.get('timings'))"
+docker stats --no-stream --format '{{.MemUsage}}' veit-tl-bench; cat /sys/fs/cgroup/system.slice/docker-$(docker inspect -f '{{.Id}}' veit-tl-bench).scope/memory.stat | grep -E '^(anon|file) '; free -m | sed -n 2,3p; vcgencmd measure_temp 2>/dev/null
+docker logs veit-tl-bench 2>&1 | tail -3; docker stop veit-tl-bench; done; date; echo FERTIG
+B
+chmod 700 /root/tl-bench.sh; cat > /root/tl-req.json <<'B'
+{"messages": [{"role": "system", "content": "You are a professional software localizer and native Czech speaker. Translate the user interface texts of an app from German to Czech. For each text you get: the key (a hint where it appears), \"de\" (the original, authoritative) and \"en\" (an existing translation, to clear up ambiguity).\nRules: Write correct, idiomatic Czech as in well-known apps. Buttons, menu items and labels stay as short as the original. Address the user informally (like German \"du\"). Copy placeholders like {name}, HTML tags, URLs and product names unchanged. Keep the same end punctuation.\nAnswer with a JSON array holding only the Czech translations, in the same order."}, {"role": "user", "content": "1. {\"key\": \"invoice.budget_expense_by_category\", \"de\": \"Ausgaben je Kategorie\", \"en\": \"Expenses by category\"}\n2. {\"key\": \"geodataAssetKostraHint\", \"de\": \"DWD-Bemessungsniederschläge für alle Dauerstufen — D8-Bemessungsabfluss ohne Auto-Download.\", \"en\": \"DWD design rainfall for all durations — D8 design discharge without auto-download.\"}\n3. {\"key\": \"lpXmasDescription\", \"de\": \"Trompete, Horn, Euphonium, Bassposaune und Tuba spielen Weihnachtslieder auf dem Weihnachtsmarkt, echt simuliert. Kälte, Blasdruck und Können einstellen und hören, was passiert.\", \"en\": \"Trumpet, horn, euphonium, bass trombone and tuba play Christmas carols at the Christmas market, truly simulated. Set the cold, the breath pressure and the skill and hear what happens.\"}\n4. {\"key\": \"admin.db_backup_last_job\", \"de\": \"Letzter Start\", \"en\": \"Last job started\"}\n5. {\"key\": \"notifications.type.protocol.vote_started\", \"de\": \"Protokolle · Abstimmung\", \"en\": \"Minutes · Vote\"}\n6. {\"key\": \"galleryEmpty\", \"de\": \"Noch keine öffentlichen Lampen.\", \"en\": \"No public lamps yet.\"}\n7. {\"key\": \"privRecipientsBrowserLead\", \"de\": \"Im Browser bzw. in der App:\", \"en\": \"In the browser or the app:\"}\n8. {\"key\": \"privDataLampsLead\", \"de\": \"Lampen.\", \"en\": \"Lamps.\"}"}], "temperature": 0, "max_tokens": 1500, "chat_template_kwargs": {"enable_thinking": false}, "response_format": {"type": "json_schema", "json_schema": {"name": "t", "strict": true, "schema": {"type": "array", "items": {"type": "string"}, "minItems": 8, "maxItems": 8}}}}
+B
+systemctl reset-failed tl-bench 2>/dev/null; systemd-run --unit tl-bench --property=StandardOutput=file:/root/tl-bench.log --property=StandardError=file:/root/tl-bench.log /root/tl-bench.sh
+sleep 60; cat /root/tl-bench.log; ls -la $M; lscpu | grep -E "Model name|^CPU\(s\)"
