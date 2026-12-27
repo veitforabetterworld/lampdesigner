@@ -1,7 +1,6 @@
-docker ps -a --filter ancestor=libretranslate/libretranslate:v1.7.3 --format '{{.Names}}'; docker rmi libretranslate/libretranslate:v1.7.3 2>&1 | tail -1
-exec 2>/dev/null
-echo "## disk"; df -h / | tail -1; timeout 40 du -xh --max-depth=2 / | sort -h | tail -32
-echo "## docker"; docker system df; docker images --format '{{.Repository}}:{{.Tag}} {{.ID}} {{.Size}} {{.CreatedSince}}'; docker ps -a --format '{{.Names}} | {{.Image}} | {{.Status}}'; docker volume ls -q | cut -c1-60; docker network ls --format '{{.Name}}' | tr '\n' ' '
-echo "## srv"; timeout 25 du -h --max-depth=2 /srv/veit /srv/gh-runner | sort -h | tail -45
-echo "## releases"; for d in /srv/veit/*/releases; do echo "$d $(ls $d | wc -l) aktuell $(readlink $(dirname $d)/current | sed 's/.*\///' | cut -c1-10)"; done
-echo "## rest"; journalctl --disk-usage; du -sh /var/cache/apt /tmp /var/tmp /root /var/lib/systemd/coredump /home/*; ls -la /root | cut -c1-140; find / -xdev \( -name 'core.[0-9]*' -o -name '*.part' -o -name '*.core' \) -size +10M -exec ls -la {} \; ; systemctl --failed --no-legend; apt-get -s autoremove | grep ^Remv | wc -l
+exec 2>&1
+echo "## volumes (ohne Container)"; cd /var/lib/docker/volumes; for v in $(docker volume ls -qf dangling=true); do d=$v/_data; pg=$(cat $d/PG_VERSION 2>/dev/null || cat $d/*/docker/PG_VERSION 2>/dev/null | head -1); n=$(ls $d/base 2>/dev/null | wc -l); echo "$(du -sm $d | cut -f1) $(stat -c %y $v | cut -c1-10) pg${pg:-?} dbs$n lbl:$(docker volume inspect -f '{{len .Labels}}' $v) ${v:0:10} $([ -z "$pg" ] && ls $d | head -4 | tr '\n' ',')"; done > /tmp/vols; wc -l < /tmp/vols; echo "Verteilung MB/pg/dbs:"; awk '{print int($1/10)*10, $3, $4, $5}' /tmp/vols | sort | uniq -c | sort -rn | head -20; echo "Größte und Älteste:"; sort -rn /tmp/vols | head -8; sort -k2 /tmp/vols | head -8; grep "pg?" /tmp/vols | head; docker volume ls -qf dangling=false | cut -c1-12
+echo "## backup"; systemctl status veit-backup@backup-local --no-pager | head -8; journalctl -u veit-backup@backup-local -n 14 --no-pager | cut -c1-190; systemctl list-timers --all --no-pager | grep -iE "backup|desec" | cut -c1-150; ls -la /var/backups | head -30; du -h --max-depth=2 /var/backups | sort -h | tail -12
+echo "## desec"; journalctl -u veit-desec-plenivo -u veit-desec-hochwasserdienst -n 8 --no-pager | cut -c1-190
+echo "## man-db"; journalctl -u man-db -n 4 --no-pager | cut -c1-160
+rm -f /tmp/vols
