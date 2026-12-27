@@ -17,13 +17,13 @@ import { AdminLayout } from "./pages/admin/AdminLayout";
  */
 function lazyPage(load: () => Promise<ComponentType>) {
   return lazy(async () => {
-    const [Content, { UnsavedConfirm }] = await Promise.all([load(), import("./components/UnsavedConfirm")]);
+    const [Content, { PopupTexts }] = await Promise.all([load(), import("./components/PopupTexts")]);
     return {
       default: function LazyPage() {
         return (
-          <UnsavedConfirm>
+          <PopupTexts>
             <Content />
-          </UnsavedConfirm>
+          </PopupTexts>
         );
       },
     };

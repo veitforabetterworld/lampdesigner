@@ -213,8 +213,6 @@ function LampView({ lamp, onChange }: { lamp: LampDetail; onChange: (lamp: LampD
                 title: t("deleteTitle"),
                 message: tf("deleteText", { name: lamp.name }),
                 confirmLabel: t("delete"),
-                cancelLabel: t("cancel"),
-                destructive: true,
               }}
               onClick={() =>
                 void run(async () => {
