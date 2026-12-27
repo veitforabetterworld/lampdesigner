@@ -273,7 +273,7 @@ export const de = {
   privDataAdminLead: "Verwaltung.",
   privDataAdminText: "Admins können alle Lampen sehen und Lampen in der Galerie ausblenden; in der Benutzerliste sehen sie Konten mit der Zahl ihrer Lampen.",
   privThirdTitle: "Drittanbieter und Empfänger",
-  privThirdBrowser: "Im Browser: Der Lampdesigner lädt Schriften und Programmcode nur vom eigenen Server. Oberflächentexte lädt dein Browser von account.plenivo.de (derselbe Betreiber); dabei kommt deine IP-Adresse dort an. Die Übersetzungen erzeugt ein selbst betriebenes LibreTranslate, nur für Oberflächentexte, nie für deine Inhalte. Dein Profilbild lädt der Browser von der Adresse, die das zentrale Konto dafür angibt.",
+  privThirdBrowser: "Im Browser: Der Lampdesigner lädt Schriften und Programmcode nur vom eigenen Server. Oberflächentexte lädt dein Browser von account.plenivo.de (derselbe Betreiber); dabei kommt deine IP-Adresse dort an. Die Übersetzungen erzeugt ein selbst betriebenes Sprachmodell, nur für Oberflächentexte, nie für deine Inhalte. Dein Profilbild lädt der Browser von der Adresse, die das zentrale Konto dafür angibt.",
   privThirdServer: "Auf dem Server: Der Lampdesigner gibt keine Daten an Drittanbieter weiter. Es gibt keine Werbung, keine Analyse- oder Tracking-Dienste und keine eingebetteten Inhalte fremder Anbieter.",
   privStorageTitle: "Cookies und Speicher im Browser",
   privStorageCookies: "Cookies (nur technisch notwendig): ld_session (deine Sitzung, nicht per Skript lesbar), veit_sso_pending (laufende Anmeldung, 10 Minuten) und veit_sso_checked (merkt sich, dass die stille Anmeldung schon versucht wurde).",

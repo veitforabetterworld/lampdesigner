@@ -275,7 +275,7 @@ export const en: Record<MessageKey, string> = {
   privDataAdminLead: "Administration.",
   privDataAdminText: "Admins can see all lamps and hide lamps from the gallery; in the user list they see accounts with the number of their lamps.",
   privThirdTitle: "Third parties and recipients",
-  privThirdBrowser: "In the browser: Lampdesigner loads fonts and program code only from its own server. Your browser loads interface texts from account.plenivo.de (same operator), which receives your IP address. Translations are produced by a self-hosted LibreTranslate, only for interface texts, never for your content. Your browser loads your profile picture from the address the central account provides for it.",
+  privThirdBrowser: "In the browser: Lampdesigner loads fonts and program code only from its own server. Your browser loads interface texts from account.plenivo.de (same operator), which receives your IP address. Translations are produced by a self-hosted language model, only for interface texts, never for your content. Your browser loads your profile picture from the address the central account provides for it.",
   privThirdServer: "On the server: Lampdesigner does not pass any data to third parties. There is no advertising, no analytics or tracking service and no embedded content from other providers.",
   privStorageTitle: "Cookies and browser storage",
   privStorageCookies: "Cookies (strictly necessary only): ld_session (your session, not readable by scripts), veit_sso_pending (sign-in in progress, 10 minutes) and veit_sso_checked (remembers that the silent sign-in was already tried).",
