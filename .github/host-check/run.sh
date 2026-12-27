@@ -1,5 +1,5 @@
-date; systemctl is-active veit-translate.service veit-translate-proxy.service; docker logs --tail 400 veit-translate 2>&1 | grep -E "print_timing.*(prompt_per|tokens per|prompt processing|eval)" | tail -6 | cut -c1-200; docker stats --no-stream --format '{{.CPUPerc}} {{.MemUsage}}' veit-translate; free -m; uptime
-cd /; Q(){ runuser -u postgres -- psql -qAt -d account -c "$1"; }
-Q "select count(*), count(*) filter (where failed_at is not null) from konto_i18n_queue"; Q "select left(last_error,120),count(*) from konto_i18n_queue where last_error is not null group by 1 order by 2 desc limit 5"; Q "select app,locale,count(*),min(updated_at)::time(0),max(updated_at)::time(0) from konto_i18n_translations where origin='machine' group by 1,2 order by 3 desc limit 12"
-Q "select date_trunc('minute',updated_at)::time, count(*) from konto_i18n_translations where origin='machine' group by 1 order by 1 desc limit 30" | tr '\n' ' '
-Q "select t.locale,k.key,left(k.de,70),left(t.text,90) from konto_i18n_translations t join konto_i18n_keys k using(app,key) where t.origin='machine' order by t.updated_at desc limit 40"
+date; journalctl -u veit-translate -u veit-translate-proxy.service -u veit-translate-proxy.socket --since "17:35" --no-pager -o short | grep -E "systemd\[|wait|frei" | cut -c1-170 | tail -40
+echo; journalctl --since "17:40" --no-pager | grep -iE "Running job|completed with|CI-Sperre|Job .* " | cut -c1-170 | tail -20
+ls -t /srv/gh-runner/*/_diag/Worker_* 2>/dev/null | head -6 | xargs ls -la --time-sync 2>/dev/null; ls -lat /srv/gh-runner/*/_diag/Worker_* | head -6 | cut -c20-200
+cd /; runuser -u postgres -- psql -qAt -d account -c "select count(*),min(next_at),max(next_at) from konto_i18n_queue where next_at>now()" -c "select count(distinct (hash,locale)) from konto_i18n_queue" -c "select left(last_error,60),max(next_at) from konto_i18n_queue where last_error is not null group by 1"
+cat /proc/locks | grep -c FLOCK; fuser -v /srv/gh-runner/.ci-job.lock 2>&1 | head
