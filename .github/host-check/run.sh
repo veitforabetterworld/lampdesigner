@@ -1,6 +1,21 @@
-exec 2>&1; cd /var/lib/docker/volumes
-# Volumes mit nicht eindeutig als Test benannten Datenbanken: Größe, Entstehung, letzte Änderung, Lebensdauer
-for v in $(docker volume ls -qf dangling=true); do g=$(ls -d $v/_data/global $v/_data/*/docker/global 2>/dev/null | head -1); [ -n "$g" ] || { echo "ohne-PG $(du -sk $v/_data | cut -f1)K dateien=$(find $v/_data -type f | wc -l) $(find $v/_data -type f | head -2 | xargs -r -n1 basename | tr '\n' ',')"; continue; }
-n=$(strings -n 3 $g/1262 | grep -E '^[a-z_][a-z0-9_-]+$' | grep -vE '^(postgres|template)' | sort -u | tr '\n' ','); c=$(stat -c %W $v); m=$(stat -c %Y $g/pg_control); echo "${n:0:40} lebte=$(( (m-c)/60 ))min $(date -d @$c +%m-%d) $(du -sm $v | cut -f1)MB"; done > /tmp/v
-awk '{split($2,a,"[=m]"); k=$1; if($1!="ohne-PG"){c[k]++; if(a[2]>x[k])x[k]=a[2]; if(!(k in f)||$3<f[k])f[k]=$3; s=$4+0; if(s>z[k])z[k]=s}} END{for(k in c) print c[k], k, "längste Lebensdauer", x[k], "min, ältestes", f[k], "größtes", z[k], "MB"}' /tmp/v | sort -rn
-grep ohne-PG /tmp/v | sort | uniq -c; rm /tmp/v
+exec 2>&1; df -h / | tail -1; cd /var/lib/docker/volumes; now=$(date +%s); n=0; k=0
+for v in $(docker volume ls -qf dangling=true); do c=$(stat -c %W $v); [ $((now-c)) -gt 3600 ] || continue
+g=$(ls -d $v/_data/global $v/_data/*/docker/global 2>/dev/null | head -1)
+if [ -n "$g" ]; then m=$(stat -c %Y $g/pg_control); [ $((m-c)) -lt 900 ] || { k=$((k+1)); continue; }; elif [ "$(find $v/_data -type f | wc -l)" != 0 ]; then k=$((k+1)); continue; fi
+docker volume rm $v >/dev/null && n=$((n+1)); done; echo "Volumes gelöscht $n, behalten $k"
+docker image prune -f | tail -1; docker images --format '{{.Repository}}:{{.Tag}}' | tr '\n' ' '; echo
+apt-get clean; rm -rf /root/veit-translate-units-backup /root/setup-translate.sh; systemctl reset-failed 'veit-idle-plenivo-dev-wake@*'; timeout 40 systemctl start man-db
+H=$(ls /srv/gh-runner/hooks/job-started.sh /usr/local/lib/*/job-started.sh 2>/dev/null; find /srv/gh-runner /opt /usr/local -maxdepth 4 -name job-started.sh 2>/dev/null); H=$(echo "$H" | sort -u | head -1); echo "Hook $H"
+if [ -f "$H" ] && ! grep -q "volume prune" "$H"; then python3 - "$H" <<'P'
+import sys
+p=sys.argv[1]; s=open(p).read(); assert s.rstrip().endswith("exit 0")
+i=s.rstrip().rindex("exit 0")
+s=s[:i]+'''# Der Runner löscht Service-Container (Postgres) ohne ihre Volumes, rund 60 MB je Lauf. Unter der Sperre läuft kein anderer
+# Job; ohne --all trifft es nur namenlose Volumes ohne Container.
+docker volume prune -f >/dev/null 2>&1 || true
+'''+s[i:]
+open(p,"w").write(s)
+P
+fi; bash -n "$H" && tail -9 "$H"
+systemctl --failed --no-legend | awk '{print $2}'; docker volume ls -q | wc -l; docker ps --format '{{.Names}} {{.Status}}'; df -h / | tail -1
+for u in account.plenivo.de plenivo.de; do curl -s -m 8 -o /dev/null -w "$u %{http_code}\n" https://$u/; done
