@@ -1,7 +1,84 @@
-node -v; ls /root/.nvm/versions/node 2>/dev/null; command -v java pmtiles osmium docker; free -m | sed -n 2,3p; uptime; df -h / /srv /mnt 2>/dev/null
-for u in https://brouter.de/brouter/segments4/E5_N45.rd5 https://download.geofabrik.de/europe/germany/saarland-latest.osm.pbf https://download.geofabrik.de/index-v1-nogeom.json https://btrfs.openfreemap.com/files.txt; do echo "$u"; curl -sI -m 15 "$u" | grep -iE '^HTTP|content-length|last-mod|accept-ranges'; done
-curl -s -m 20 https://brouter.de/brouter/segments4/ | grep -oE 'rd5">|[0-9]+(\.[0-9]+)?[MKG]? *$' | grep -v rd5 | awk '{v=$1; if(v~/M/)s+=v; else if(v~/K/)s+=v/1024; else if(v~/G/)s+=v*1024; else s+=v/1048576; n++} END{print "rd5 gesamt MB",s,"Dateien",n}'
-curl -s -m 20 https://brouter.de/brouter/segments4/ | head -12
-curl -s -m 30 https://btrfs.openfreemap.com/files.txt | grep planet | tail -6
-ls -d /home/*/actions-runner* /root/veit* /opt/* /srv/* 2>/dev/null | head -30
-# offline 1
+T=$(mktemp -d); trap 'rm -rf "$T"' EXIT; mkdir -p $T/src $T/assets/profiles $T/seg; cd $T
+B=https://raw.githubusercontent.com/veitforabetterworld/veit-framework/518815c/packages/brouter/assets
+for f in router.wasm wasm-runtime.js profiles/lookups.dat profiles/car-vario.brf profiles/trekking.brf profiles/hiking-mountain.brf; do curl -sfL -m 20 $B/$f -o assets/$f || echo "fehlt $f"; done
+echo '{"type":"module"}' > package.json
+base64 -d > src/node.mjs <<'X'
+aW1wb3J0e2Nsb3NlU3luYyBhcyBPLGZzdGF0U3luYyBhcyB4LG9wZW5TeW5jIGFzIGsscmVhZEZp
+bGVTeW5jIGFzIFIscmVhZFN5bmMgYXMgRn1mcm9tIm5vZGU6ZnMiO2ltcG9ydHtqb2luIGFzIE19
+ZnJvbSJub2RlOnBhdGgiO2ltcG9ydHtmaWxlVVJMVG9QYXRoIGFzIFN9ZnJvbSJub2RlOnVybCI7
+aW1wb3J0e3NldEZsYWdzRnJvbVN0cmluZyBhcyBFfWZyb20ibm9kZTp2OCI7dmFyIHM9Y2xhc3Mg
+ZXh0ZW5kcyBFcnJvcntjb2RlO3NlZ21lbnQ7Y29uc3RydWN0b3Iocix0LG4pe3N1cGVyKGAke3J9
+OiAke3R9YCksdGhpcy5uYW1lPSJSb3V0ZUVycm9yIix0aGlzLmNvZGU9cix0aGlzLnNlZ21lbnQ9
+bn19LHk9ezE6InN0cmFpZ2h0IiwyOiJsZWZ0IiwzOiJzbGlnaHRfbGVmdCIsNDoic2hhcnBfbGVm
+dCIsNToicmlnaHQiLDY6InNsaWdodF9yaWdodCIsNzoic2hhcnBfcmlnaHQiLDg6ImtlZXBfbGVm
+dCIsOToia2VlcF9yaWdodCIsMTA6InVfdHVybiIsMTE6InVfdHVybiIsMTM6InJvdW5kYWJvdXQi
+LDE0OiJyb3VuZGFib3V0IiwxNToidV90dXJuIiwxNjoiYmVlbGluZSIsMTc6ImV4aXRfbGVmdCIs
+MTg6ImV4aXRfcmlnaHQifTtmdW5jdGlvbiBiKGUpe2xldCByPS9kYXRhZmlsZSAoXFMrKSBub3Qg
+Zm91bmQvLmV4ZWMoZSk7cmV0dXJuIHI/bmV3IHMoInJlZ2lvbl9taXNzaW5nIixlLHJbMV0pOi9w
+b3NpdGlvbiBub3QgbWFwcGVkLy50ZXN0KGUpP25ldyBzKCJwb2ludF9vZmZfcm9hZCIsZSk6L2lz
+bGFuZCBkZXRlY3RlZHxubyB0cmFjayBmb3VuZC8udGVzdChlKT9uZXcgcygibm9fcm91dGUiLGUp
+Oi9tZW1vcnkgbGltaXR8d2F0Y2hkb2cvLnRlc3QoZSk/bmV3IHMoInRvb19jb21wbGV4IixlKTov
+dmVyc2lvbiBtaXNtYXRjaHxjaGVja3N1bXx0b28gc2hvcnQvLnRlc3QoZSk/bmV3IHMoImRhdGFf
+b3V0ZGF0ZWQiLGUpOm5ldyBzKCJmYWlsZWQiLGUpfWZ1bmN0aW9uIGgoZSl7bGV0IHI9e307Zm9y
+KGxldCB0IG9mIGUuc3BsaXQoIiAiKSl7bGV0IG49dC5pbmRleE9mKCI9Iik7bj4wJiYoclt0LnNs
+aWNlKDAsbildPXQuc2xpY2UobisxKSl9cmV0dXJuIHJ9ZnVuY3Rpb24gZChlKXtpZihlLnN0YXJ0
+c1dpdGgoIkVSUiAiKSl0aHJvdyBiKGUuc2xpY2UoNCkpO2xldCByPUpTT04ucGFyc2UoZSkuZmVh
+dHVyZXNbMF0sdD1yLnByb3BlcnRpZXMsW249W10sLi4uaV09dC5tZXNzYWdlcz8/W10sbz1uLmlu
+ZGV4T2YoIkRpc3RhbmNlIikscD1uLmluZGV4T2YoIldheVRhZ3MiKTtyZXR1cm57Y29vcmRpbmF0
+ZXM6ci5nZW9tZXRyeS5jb29yZGluYXRlcyxkaXN0YW5jZU1ldGVyczpOdW1iZXIodFsidHJhY2st
+bGVuZ3RoIl0pLGR1cmF0aW9uU2Vjb25kczpOdW1iZXIodFsidG90YWwtdGltZSJdKSxhc2NlbnRN
+ZXRlcnM6TnVtYmVyKHRbImZpbHRlcmVkIGFzY2VuZCJdKSx0aW1lczp0LnRpbWVzPz9bXSx0dXJu
+czoodC52b2ljZWhpbnRzPz9bXSkuZmxhdE1hcCgoW3UsYSxtLGZdKT0+e2xldCBsPXlbYV07cmV0
+dXJuIGw/W3traW5kOmwsaW5kZXg6dSxkaXN0YW5jZU1ldGVyczpmLC4uLmw9PT0icm91bmRhYm91
+dCI/e2V4aXQ6TWF0aC5hYnMobSl9Ont9fV06W119KSx3YXlzOmkubWFwKHU9Pih7ZGlzdGFuY2VN
+ZXRlcnM6TnVtYmVyKHVbb10pLHRhZ3M6aCh1W3BdPz8iIil9KSl9fXZhciBfPXtjYXI6ImNhci12
+YXJpbyIsYmlrZToidHJla2tpbmciLGZvb3Q6Imhpa2luZy1tb3VudGFpbiJ9LHc9MTI4O2FzeW5j
+IGZ1bmN0aW9uIGcoZSl7bGV0e2V4cG9ydHM6cn09YXdhaXQgZS5ydW50aW1lLmxvYWQoZS53YXNt
+KSx0PW5ldyBNYXA7cmV0dXJuIHIuaW5pdChuPT57bGV0IGk9dC5nZXQobik7aWYoaSlyZXR1cm4g
+aTtsZXQgbz1lLm9wZW4obik7cmV0dXJuIG8mJnQuc2V0KG4sbyksb30pLHtyb3V0ZToobixpKT0+
+ZChyLnJvdXRlKF9baV0sRmxvYXQ2NEFycmF5LmZyb20obi5mbGF0KCkpLHcpKX19dmFyIGM9bmV3
+IFVSTCgiLi4vYXNzZXRzLyIsaW1wb3J0Lm1ldGEudXJsKTtmdW5jdGlvbiBUKGUpe3JldHVybiBy
+PT57bGV0W3Qsbl09ci5zcGxpdCgiLyIpO2lmKCFufHx0IT09InByb2ZpbGVzIiYmdCE9PSJzZWdt
+ZW50cyIpcmV0dXJuIG51bGw7bGV0IGk9dD09PSJwcm9maWxlcyI/UyhuZXcgVVJMKHIsYykpOk0o
+ZSxuKSxvO3RyeXtvPWsoaSwiciIpfWNhdGNoe3JldHVybiBudWxsfWxldHtzaXplOnB9PXgobyk7
+dD09PSJwcm9maWxlcyImJk8obyk7bGV0IHU9dD09PSJwcm9maWxlcyI/UihpKTpudWxsO3JldHVy
+bntzaXplOnAscmVhZChhLG0pe2xldCBmPW5ldyBVaW50OEFycmF5KGEuYnVmZmVyLGEuYnl0ZU9m
+ZnNldCxhLmxlbmd0aCk7cmV0dXJuIHU/dS5jb3B5KGYsMCxtKTpGKG8sZiwwLGYubGVuZ3RoLG0p
+fX19fWFzeW5jIGZ1bmN0aW9uIEsoZSl7TnVtYmVyKHByb2Nlc3MudmVyc2lvbnMubm9kZS5zcGxp
+dCgiLiIpWzBdKTwyNCYmRSgiLS1saWZ0b2ZmLW9ubHkiKTtsZXQgcj1hd2FpdCBpbXBvcnQobmV3
+IFVSTCgid2FzbS1ydW50aW1lLmpzIixjKS5ocmVmKTtyZXR1cm4gZyh7cnVudGltZTpyLHdhc206
+UihuZXcgVVJMKCJyb3V0ZXIud2FzbSIsYykpLG9wZW46VChlKX0pfWV4cG9ydHtLIGFzIGNyZWF0
+ZU5vZGVSb3V0ZXIsVCBhcyBvcGVuTm9kZUZpbGVzfTsK
+X
+base64 -d > bench.mjs <<'X'
+aW1wb3J0IHsgY3JlYXRlTm9kZVJvdXRlciB9IGZyb20gJy4vc3JjL25vZGUubWpzJzsKY29uc3Qg
+UCA9IHsgbnVlcm5iZXJnOiBbMTEuMDc3LCA0OS40NTJdLCBtdWVuY2hlbjogWzExLjU3NSwgNDgu
+MTM3XSwgYXVnc2J1cmc6IFsxMC44OTgsIDQ4LjM3MV0sIHJlZ2Vuc2J1cmc6IFsxMi4xLCA0OS4w
+MTddLCBpbm5zYnJ1Y2s6IFsxMS40LCA0Ny4yNjddLCBwYXNzYXU6IFsxMy40NiwgNDguNTc0XSwg
+YmFtYmVyZzogWzEwLjg5LCA0OS44OV0sIGZ1ZXJ0aDogWzEwLjk5LCA0OS40NzddIH07CmNvbnN0
+IFIgPSBbWydudWVybmJlcmcnLCdmdWVydGgnXSxbJ251ZXJuYmVyZycsJ2JhbWJlcmcnXSxbJ251
+ZXJuYmVyZycsJ3JlZ2Vuc2J1cmcnXSxbJ251ZXJuYmVyZycsJ211ZW5jaGVuJ10sWydhdWdzYnVy
+ZycsJ3Bhc3NhdSddLFsnbnVlcm5iZXJnJywnaW5uc2JydWNrJ11dOwpjb25zdCByb3V0ZXIgPSBh
+d2FpdCBjcmVhdGVOb2RlUm91dGVyKHByb2Nlc3MuYXJndlsyXSk7CmZvciAoY29uc3QgW2EsIGJd
+IG9mIFIpIHsKICBsZXQgbCA9IGEgKyAnLScgKyBiOyBjb25zdCB0ID0gcGVyZm9ybWFuY2Uubm93
+KCk7CiAgdHJ5IHsgY29uc3QgciA9IHJvdXRlci5yb3V0ZShbUFthXSwgUFtiXV0sICdjYXInKTsg
+bCArPSBgIEJSICR7KHIuZGlzdGFuY2VNZXRlcnMvMTAwMCkudG9GaXhlZCgxKX1rbSAkeyhyLmR1
+cmF0aW9uU2Vjb25kcy82MCkudG9GaXhlZCgwKX1taW4gJHtyLnR1cm5zLmxlbmd0aH1IaW53ZWlz
+ZSByZWNobmVuICR7TWF0aC5yb3VuZChwZXJmb3JtYW5jZS5ub3coKS10KX1tc2A7CiAgICBjb25z
+dCBtdyA9IHIud2F5cy5maWx0ZXIodyA9PiAvXm1vdG9yd2F5Ly50ZXN0KHcudGFncy5oaWdod2F5
+ID8/ICcnKSkucmVkdWNlKChzLCB3KSA9PiBzICsgdy5kaXN0YW5jZU1ldGVycywgMCk7IGwgKz0g
+YCBBQiAke01hdGgucm91bmQoMTAwKm13L3IuZGlzdGFuY2VNZXRlcnMpfSVgOyB9IGNhdGNoIChl
+KSB7IGwgKz0gJyBCUiAnICsgZS5tZXNzYWdlOyB9CiAgdHJ5IHsgY29uc3QgbyA9IChhd2FpdCAo
+YXdhaXQgZmV0Y2goYGh0dHBzOi8vcm91dGVyLnByb2plY3Qtb3NybS5vcmcvcm91dGUvdjEvZHJp
+dmluZy8ke1BbYV19OyR7UFtiXX0/b3ZlcnZpZXc9ZmFsc2VgLCB7IHNpZ25hbDogQWJvcnRTaWdu
+YWwudGltZW91dCg4MDAwKSB9KSkuanNvbigpKS5yb3V0ZXNbMF07IGwgKz0gYCB8IE9TUk0gJHso
+by5kaXN0YW5jZS8xMDAwKS50b0ZpeGVkKDEpfWttICR7KG8uZHVyYXRpb24vNjApLnRvRml4ZWQo
+MCl9bWluYDsgfSBjYXRjaCAoZSkgeyBsICs9ICcgfCBPU1JNICcgKyBlLm1lc3NhZ2U7IH0KICBj
+b25zb2xlLmxvZyhsLCAnUkFNJywgTWF0aC5yb3VuZChwcm9jZXNzLm1lbW9yeVVzYWdlKCkucnNz
+IC8gMWU2KSk7Cn0KcHJvY2Vzcy5leGl0KCk7Cg==
+X
+curl -sf -m 90 https://brouter.de/brouter/segments4/E10_N45.rd5 -o seg/E10_N45.rd5 -w 'Kachel %{size_download} Bytes in %{time_total}s\n' && nice -n 15 timeout 70 node bench.mjs $T/seg 2>&1 | cut -c1-250
+curl -s -m 15 https://brouter.de/brouter/segments4/ | awk '/\.rd5"/{s+=$NF;n++} END{printf "rd5 gesamt %.1f GB, %d Dateien\n",s/1e9,n}'
+curl -sI -m 10 https://btrfs.openfreemap.com/areas/planet/20261220_080001_pt/tiles.pmtiles | grep -iE '^HTTP|length|ranges'
+curl -sIL -m 10 https://download.geofabrik.de/europe/germany-latest.osm.pbf | grep -iE '^HTTP|content-length'
+# offline 2
