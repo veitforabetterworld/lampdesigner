@@ -1,3 +1,2 @@
-date; cat /root/tl-test.log; systemctl is-active tl-test veit-translate; journalctl -u veit-translate --since -20min --no-pager | grep -E "systemd\[" | tail -12 | cut -c1-150
+date; /usr/local/sbin/veit-translate-wait & sleep 2; kill $! 2>/dev/null; ps -eo etime,args | grep -E "[f]lock|[t]ranslate-wait"; journalctl -t veit-translate-wait -t veit-translate --since -30min --no-pager | tail -4; grep MemAv /proc/meminfo; rm -f /root/tl-test.*
 cd /; runuser -u postgres -- psql -qAt -d account -c "select count(*),count(*) filter (where failed_at is not null) from konto_i18n_queue" -c "select app,locale,count(*) from konto_i18n_translations where origin='machine' group by 1,2"
-# Sun Dec 27 17:21:57 UTC 2026
