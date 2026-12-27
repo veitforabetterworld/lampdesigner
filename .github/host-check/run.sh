@@ -1,21 +1,5 @@
-exec 2>&1; df -h / | tail -1; cd /var/lib/docker/volumes; now=$(date +%s); n=0; k=0
-for v in $(docker volume ls -qf dangling=true); do c=$(stat -c %W $v); [ $((now-c)) -gt 3600 ] || continue
-g=$(ls -d $v/_data/global $v/_data/*/docker/global 2>/dev/null | head -1)
-if [ -n "$g" ]; then m=$(stat -c %Y $g/pg_control); [ $((m-c)) -lt 900 ] || { k=$((k+1)); continue; }; elif [ "$(find $v/_data -type f | wc -l)" != 0 ]; then k=$((k+1)); continue; fi
-docker volume rm $v >/dev/null && n=$((n+1)); done; echo "Volumes gelöscht $n, behalten $k"
-docker image prune -f | tail -1; docker images --format '{{.Repository}}:{{.Tag}}' | tr '\n' ' '; echo
-apt-get clean; rm -rf /root/veit-translate-units-backup /root/setup-translate.sh; systemctl reset-failed 'veit-idle-plenivo-dev-wake@*'; timeout 40 systemctl start man-db
-H=$(ls /srv/gh-runner/hooks/job-started.sh /usr/local/lib/*/job-started.sh 2>/dev/null; find /srv/gh-runner /opt /usr/local -maxdepth 4 -name job-started.sh 2>/dev/null); H=$(echo "$H" | sort -u | head -1); echo "Hook $H"
-if [ -f "$H" ] && ! grep -q "volume prune" "$H"; then python3 - "$H" <<'P'
-import sys
-p=sys.argv[1]; s=open(p).read(); assert s.rstrip().endswith("exit 0")
-i=s.rstrip().rindex("exit 0")
-s=s[:i]+'''# Der Runner löscht Service-Container (Postgres) ohne ihre Volumes, rund 60 MB je Lauf. Unter der Sperre läuft kein anderer
-# Job; ohne --all trifft es nur namenlose Volumes ohne Container.
-docker volume prune -f >/dev/null 2>&1 || true
-'''+s[i:]
-open(p,"w").write(s)
-P
-fi; bash -n "$H" && tail -9 "$H"
-systemctl --failed --no-legend | awk '{print $2}'; docker volume ls -q | wc -l; docker ps --format '{{.Names}} {{.Status}}'; df -h / | tail -1
-for u in account.plenivo.de plenivo.de; do curl -s -m 8 -o /dev/null -w "$u %{http_code}\n" https://$u/; done
+exec 2>&1
+echo "## backup"; journalctl _SYSTEMD_INVOCATION_ID=7b414ed3c4be43148bfd3d8303d55b50 --no-pager | tail -12 | cut -c1-200; journalctl --list-boots --no-pager | tail -1; journalctl --no-pager | head -2 | cut -c1-90; grep -vE "KEY|PASS|SECRET|TOKEN" /etc/veit/backup-local.env | cut -c1-120; . /etc/veit/backup-local.env; export $(grep -oE '^(export )?RESTIC[A-Z_]*' /etc/veit/backup-local.env | sed 's/export //' ) >/dev/null; timeout 30 restic snapshots --no-lock --latest 1 | tail -8 | cut -c1-150
+echo "## desec"; journalctl -u veit-desec-plenivo --since -40min --no-pager | grep -E "Finished|Failed to start" | awk '{print $3,$6,$7}' | tail -14; sed -n 1,60p /usr/local/bin/veit-desec-plenivo | sed -E 's/(Token|token)[ =:]+[A-Za-z0-9_-]{12,}/\1 ***/g'
+for h in dev.plenivo.de plenivo.de account.plenivo.de hochwasserdienst.de; do echo "$h $(getent ahostsv4 $h | awk 'NR==1{print $1}' | md5sum | cut -c1-6)"; done
+echo "## alte Ordner"; cd /root; for r in plenivo hochwasserdienst sprachassistent tracker konto-tools; do echo "== $r"; find $r -type f ! -path '*/node_modules/*' ! -path '*/.git/*' -printf '%TY-%Tm-%Td %s %p\n' | sort -r | head -3; du -sm $r/{data,db,models,uploads,node_modules,.git} 2>/dev/null | tr '\n' ' '; echo; done; ls -la plenivo-* 2>/dev/null; find .cache/geokachel | head -4; find .cache/geokachel -type f -printf '%TY-%Tm-%Td\n' | sort | sed -n '1p;$p'; grep -rl geokachel /usr/local/bin /etc/systemd/system /etc/cron* 2>/dev/null; ls -la /var/backups/veit/hochwasserdienst-umstellung /var/cache/veit | cut -c1-120
