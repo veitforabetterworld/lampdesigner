@@ -1121,6 +1121,9 @@ importers:
       '@veit/react-controls':
         specifier: workspace:*
         version: link:../react-controls
+      '@veit/react-dialog':
+        specifier: workspace:*
+        version: link:../react-dialog
       maplibre-gl:
         specifier: ^6.4.1
         version: 6.17.0
