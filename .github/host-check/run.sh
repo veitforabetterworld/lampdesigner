@@ -1,2 +1,84 @@
-ls -la /srv/veit/translate /srv/veit/translate/data; find /srv/veit/translate/data -maxdepth 5 | head -40; du -h --max-depth=4 /srv/veit/translate/data | sort -h | tail -12; find /srv/veit/translate/data -type f ! -path '*argos*' | head -20
-docker ps -a --format '{{.Names}} {{.Image}}' | grep -i libre; docker images --format '{{.Repository}}:{{.Tag}} {{.Size}}' | grep -i -E "libre|llama"; docker inspect $(docker ps -aq) --format '{{.Name}} {{range .Mounts}}{{.Source}} {{end}}' | grep translate; ls -la /root/tl-* /root/setup-translate.sh; systemctl is-active tl-bench tl-bench2
+base64 -d > /root/setup-translate.sh.gz <<'B'
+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
+ZV3YmNMKzTLQxv0fyY5hiAwgAAA=
+B
+gunzip -f /root/setup-translate.sh.gz; echo "d5d5d612a1c39b375e0ca8fa43e26569ec07ede481b1a115783b71d81cfd25a5  /root/setup-translate.sh" | sha256sum -c && timeout 60 bash /root/setup-translate.sh
+systemctl show veit-translate -p StartLimitIntervalUSec -p NeedDaemonReload; systemctl cat veit-translate | grep ExecStartPost
+rm -rf /srv/veit/translate/data; ls /srv/veit/translate; rm -f /root/tl-bench.sh /root/tl-bench2.sh /root/tl-bench.log /root/tl-req.json /root/tl-req2.json; df -h /srv | tail -1
+cat > /root/tl-test.sh <<'T'
+#!/bin/bash
+# bricht den Übersetzer einmal beim Laden ab und schreibt mit, wie schnell er wieder anläuft
+for i in $(seq 3600); do
+  if [ "$(docker inspect -f '{{.State.Running}}' veit-translate)" = true ] && [ "$(systemctl is-active veit-translate)" = activating ]; then
+    sleep 3; [ "$(systemctl is-active veit-translate)" = activating ] || continue
+    echo "Abbruch $(date +%T)"; docker kill veit-translate; for j in $(seq 40); do echo "$(date +%T) $(systemctl show veit-translate -p ActiveState -p SubState --value | tr '\n' ' ') $(docker inspect -f '{{.State.Running}}' veit-translate)"; sleep 3; done | uniq -f1; echo FERTIG; exit; fi
+  sleep 1; done; echo FERTIG ohne Test
+T
+chmod 700 /root/tl-test.sh; systemd-run --unit tl-test --property=StandardOutput=file:/root/tl-test.log --property=StandardError=file:/root/tl-test.log /root/tl-test.sh
+systemctl is-active veit-translate veit-translate-proxy.socket
