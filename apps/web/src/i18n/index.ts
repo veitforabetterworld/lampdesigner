@@ -1,4 +1,5 @@
 import { createVeitI18n } from "@veit/react-i18n";
+import { aliases } from "./aliases";
 import { de } from "./de";
 import { en } from "./en";
 
@@ -8,5 +9,6 @@ export type { MessageKey } from "./de";
 export const { I18nProvider, useI18n, tr, trFormat, errorTexts, getActiveLocale, getBaseLocale } = createVeitI18n({
   app: "lampdesigner",
   catalogs: { de, en },
+  aliases,
   legacyStorageKeys: ["lampdesigner-locale"],
 });

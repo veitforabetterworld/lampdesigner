@@ -9,9 +9,9 @@ import { useI18n } from "../../i18n";
 const ALL = "__all__";
 
 export const TYPE_LABEL: Record<ModulationType, MessageKey> = {
-  radius: "modTypeRadius",
-  radiusX: "modTypeRadiusX",
-  radiusY: "modTypeRadiusY",
+  radius: "simpleWidth",
+  radiusX: "vaseRadiusX",
+  radiusY: "vaseRadiusY",
   offsetX: "modTypeOffsetX",
   offsetY: "modTypeOffsetY",
   rot: "modTypeRot",

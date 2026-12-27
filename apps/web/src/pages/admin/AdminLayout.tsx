@@ -17,7 +17,7 @@ export function AdminLayout() {
         width="default"
         items={[
           { path: "/admin/benutzer", label: t("adminUsers") },
-          { path: "/admin/lampen", label: t("adminLamps") },
+          { path: "/admin/lampen", label: t("specLamps") },
           { path: "/admin/einstellungen", label: t("adminSettings") },
         ]}
       >

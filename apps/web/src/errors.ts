@@ -18,8 +18,8 @@ export const { errorText, codeText } = errorTexts({
   },
   fields: {
     name: "fieldName",
-    params: "fieldParams",
-    visibility: "fieldVisibility",
+    params: "stepForm",
+    visibility: "filterLabel",
   },
 });
 

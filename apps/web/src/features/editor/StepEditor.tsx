@@ -126,7 +126,7 @@ export function StepEditor({ step, state, onChange }: { step: Step; state: Edito
           <VeitNumberField
             variant="simple"
             locale={locale}
-            label={t("simpleHeight")}
+            label={t("specHeight")}
             step={1}
             valueText={(v) => tf("simpleCm", { value: cm(v * 10) })}
             value={p.height / 10}
@@ -180,7 +180,7 @@ export function StepEditor({ step, state, onChange }: { step: Step; state: Edito
                 <VeitNumberField
                   variant="simple"
                   locale={locale}
-                  label={t("patternTwist")}
+                  label={t("modTypeRot")}
                   valueText={(v) => tf("twistValue", { value: formatNumber(v, 2) })}
                   value={s.twist}
                   min={0}

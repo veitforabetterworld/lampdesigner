@@ -44,9 +44,9 @@ export function EditorPanel({ state, onChange }: { state: EditorState; onChange:
           title={t("editorBasics")}
           subtitle={tf("basicsSummary", { height: tf("mm", { value: formatNumber(p.height) }), border: tf("mm", { value: formatNumber(p.border, 2) }) })}
         >
-          <VeitNumberField locale={locale} label={t("basicHeight")} hint={t("basicHeightHint")} value={p.height} min={10} max={350} step={1} hardMin={1} hardMax={2000} unit="mm" onChange={(height) => setParams({ height })} />
-          <VeitNumberField locale={locale} label={t("basicRadius")} hint={t("basicRadiusHint")} value={p.radius} min={1} max={150} step={0.5} hardMin={0} hardMax={2000} unit="mm" onChange={(radius) => setParams({ radius })} />
-          <VeitNumberField locale={locale} label={t("basicBorder")} hint={t("basicBorderHint")} value={p.border} min={0} max={5} step={0.05} hardMax={50} unit="mm" onChange={(border) => setParams({ border })} />
+          <VeitNumberField locale={locale} label={t("specHeight")} hint={t("basicHeightHint")} value={p.height} min={10} max={350} step={1} hardMin={1} hardMax={2000} unit="mm" onChange={(height) => setParams({ height })} />
+          <VeitNumberField locale={locale} label={t("basicRadius")} hint={t("basicHeightHint")} value={p.radius} min={1} max={150} step={0.5} hardMin={0} hardMax={2000} unit="mm" onChange={(radius) => setParams({ radius })} />
+          <VeitNumberField locale={locale} label={t("specBorder")} hint={t("basicBorderHint")} value={p.border} min={0} max={5} step={0.05} hardMax={50} unit="mm" onChange={(border) => setParams({ border })} />
           <VeitNumberField locale={locale} label={t("basicRot")} value={p.rot} min={0} max={1} step={0.01} hardMin={-10} hardMax={10} onChange={(rot) => setParams({ rot })} />
         </VeitDisclosure>
       </VeitDisclosureGroup>

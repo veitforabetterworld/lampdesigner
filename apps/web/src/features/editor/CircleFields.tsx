@@ -16,7 +16,7 @@ export function CircleFields({ circle, onChange }: { circle: Circle; onChange: (
 
   return (
     <>
-      <VeitField label={t("circleName")} htmlFor={nameId}>
+      <VeitField label={t("fieldName")} htmlFor={nameId}>
         <VeitInput id={nameId} maxLength={80} value={c.name} onChange={(e) => setCircle({ name: e.target.value })} />
       </VeitField>
       <VeitNumberField locale={locale} label={t("circleCnt")} hint={t("circleCntHint")} value={c.cnt} min={1} max={50} step={1} hardMax={100} integer onChange={(cnt) => setCircle({ cnt })} />

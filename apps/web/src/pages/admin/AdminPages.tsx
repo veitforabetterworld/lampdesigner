@@ -17,7 +17,7 @@ export function AdminUsersPage() {
       columns={[
         {
           id: "lamps",
-          header: t("adminLamps"),
+          header: t("specLamps"),
           align: "right",
           sortable: true,
           sortValue: (user) => Number(user.lamp_count ?? 0),

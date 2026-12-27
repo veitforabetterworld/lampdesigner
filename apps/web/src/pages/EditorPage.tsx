@@ -203,7 +203,7 @@ function EditorView({ source }: { source: Source }) {
       } catch {
         toast.show("warning", t("previewFailed"));
       }
-      toast.show("success", t("saved"));
+      toast.show("success", t("msgSaved"));
       navigate(`/lampe/${saved.id}`, { replace: Boolean(source.editing) });
     } catch (e) {
       setSaveError(errorText(e));
@@ -300,7 +300,7 @@ function EditorView({ source }: { source: Source }) {
       stage={{ compact: "sticky", expandable: true }}
       surface={stage}
       end={{
-        title: source.editing ? t("editorEditTitle") : source.remix ? t("editorRemixTitle") : t("editorNewTitle"),
+        title: source.editing ? t("editorEditTitle") : source.remix ? t("remix") : t("newLamp"),
         actions: modeSwitch,
         ariaLabel: t("editorInspector"),
         compact: "inline",

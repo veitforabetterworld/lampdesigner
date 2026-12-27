@@ -164,7 +164,7 @@ function LampView({ lamp, onChange }: { lamp: LampDetail; onChange: (lamp: LampD
                 ariaLabel={t("ratingAsk")}
                 locale={locale}
                 onChange={(stars) =>
-                  void run(() => (stars === null ? lampsApi.unrate(lamp.id) : lampsApi.rate(lamp.id, stars)), stars ? t("ratingSaved") : t("ratingRemoved"))
+                  void run(() => (stars === null ? lampsApi.unrate(lamp.id) : lampsApi.rate(lamp.id, stars)), stars ? t("msgSaved") : t("ratingRemoved"))
                 }
               />
             </>

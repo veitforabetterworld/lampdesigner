@@ -76,7 +76,7 @@ export function LampGrid({ list, empty, own, first }: { list: LampListState; emp
   if (lamps.length === 0 && !first) return <>{empty}</>;
   return (
     <div className="flex flex-col gap-4">
-      <VeitGrid item="media" as="ul" ariaLabel={t("adminLamps")} busy={list.busy}>
+      <VeitGrid item="media" as="ul" ariaLabel={t("specLamps")} busy={list.busy}>
         {first}
         {lamps.map((lamp) => (
           <LampCard key={lamp.id} lamp={lamp} own={own} />

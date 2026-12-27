@@ -48,7 +48,7 @@ export function LampCard({ lamp, own = false }: { lamp: LampSummary; own?: boole
       link={<Link to={`/lampe/${lamp.id}`} />}
       title={lamp.name}
       locale={locale}
-      badges={lamp.remix_of ? <GitFork className="size-3.5 text-muted-foreground" aria-label={t("remixBadge")} /> : undefined}
+      badges={lamp.remix_of ? <GitFork className="size-3.5 text-muted-foreground" aria-label={t("remix")} /> : undefined}
       media={{
         src: lamp.preview_url ?? undefined,
         alt: tf("previewOf", { name: lamp.name }),
