@@ -1,9 +1,10 @@
-for p in api/v1/health api/v1/health/ready loading.svg ""; do printf '%s ' "/$p"; curl -s -m 15 -o /dev/null -w '%{http_code} %{size_download} %{time_total}\n' https://mapvesa.plenivo.de/$p; done
-curl -s -m 15 https://mapvesa.plenivo.de/loading.svg | head -c 200; echo
-pm2 jlist | python3 -c 'import json,sys
-for p in json.load(sys.stdin):
-  if p["name"].startswith("mapvesa"): print(p["name"],p["pm2_env"]["status"],p["pm2_env"]["restart_time"],p["monit"])'
-tail -3 /srv/veit/mapvesa/releases.log; pm2 logs mapvesa-api --lines 15 --nostream 2>&1 | tail -20 | cut -c1-200
-ls -la /srv/gh-runner/.ci-job.lock; which flock ionice; du -sh /srv/veit/mapvesa/*
-grep -rn "srv/veit" /etc/systemd/system/*backup* /usr/local/bin/*backup* /usr/local/sbin/*backup* 2>/dev/null | head
-systemctl list-timers --all --no-pager | cut -c1-150 | head -30
+T=$(mktemp -d /var/tmp/mapx.XXXX); trap 'rm -rf "$T"' EXIT; cd $T
+curl -sfL -m 40 https://github.com/protomaps/go-pmtiles/releases/download/v1.31.2/go-pmtiles_1.31.2_Linux_arm64.tar.gz | tar xz pmtiles
+U=https://btrfs.openfreemap.com/areas/planet/20261227_080001_pt/tiles.pmtiles
+nice ./pmtiles extract $U n.pmtiles --bbox=11.06,49.44,11.09,49.46 --minzoom=5 2>&1 | tail -1
+(S=$(date +%s); nice timeout 100 ./pmtiles extract $U w.pmtiles --maxzoom=6 --download-threads=4 2>&1 | tail -1; echo "welt6 $(( $(date +%s)-S )) s $(stat -c %s w.pmtiles)") 
+(nice timeout 60 ./pmtiles extract $U w5.pmtiles --maxzoom=5 2>&1 | tail -1; stat -c '%s welt5' w5.pmtiles)
+ls -la; python3 -c "
+import base64
+s=base64.b64encode(open('n.pmtiles','rb').read()).decode()
+for i in range(0,len(s),180): print('X'+s[i:i+180])"
